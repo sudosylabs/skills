@@ -1,0 +1,1 @@
+Cold opening and scrolling must cost at most the number of visible documents plus four content reads and as many renders per call. An empty page requires zero content reads and renders. No persistent writes are permitted.

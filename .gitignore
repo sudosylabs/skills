@@ -1,0 +1,28 @@
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.venv/
+node_modules/
+.DS_Store
+.idea/
+.vscode/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local agent installations and private working material
+/.agents/
+/.claude/
+/.codex/
+/skills-lock.json
+/private/
+/scratch/
+/runs/
+/outputs/
+/evaluations/runs/
+*.log
+*.jsonl
+*.zip

@@ -1,0 +1,29 @@
+# Research and attribution
+
+This collection grew out of [Jyn's essay on open-source design work](https://jyn.dev/open-source-is-about-interface-design/). A recurring question is how much a contributor must know to make a safe change. Jyn's [session-history example](https://jyn.dev/open-source-is-about-interface-design/#llms-are-not-lazy) informs [Problem Framing](../skills/problem-framing/SKILL.md). The [colliding backups account](https://github.com/jyn514/dotfiles/blob/dev/skills/holistic-writing/references/reading-examples.md#an-investigation-handoff) informs [Explaining Software](../skills/explaining-software/SKILL.md).
+
+The skills use constructed examples and simplified adaptations to teach a decision. A real issue can motivate an example without establishing a universal rule. The links below identify the source of a case or the work behind a distinction. External publications and upstream projects remain under their own terms. The [MIT license](../LICENSE) covers this project's original material.
+
+## Engineering judgment
+
+- [Robert Haas on contributing to PostgreSQL](https://rhaas.blogspot.com/2024/05/hacking-on-postgresql-is-really-hard.html) and [Sandi Metz on the wrong abstraction](https://sandimetz.com/blog/2016/1/20/the-wrong-abstraction) motivate looking beyond initial implementation cost.
+- [Amazon on fallback](https://aws.amazon.com/builders-library/avoiding-fallback-in-distributed-systems/), [retries](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/) and [idempotent APIs](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/) inform cases about interacting responsibilities, repeated work and duplicate intent.
+- [Google AIP-180](https://google.aip.dev/180) motivates the pagination example. [RFC 6709](https://www.rfc-editor.org/rfc/rfc6709.html) discusses designing protocol extension points.
+- The [Government Digital Service date-entry study](https://designnotes.blog.gov.uk/2013/12/05/asking-for-a-date-of-birth/) motivates choosing a control based on the task the user performs.
+
+## Human comprehension
+
+- [Sillito, Murphy and De Volder](https://www.cs.ubc.ca/~murphy/papers/other/asking-answering-fse06.pdf) studied questions developers ask during change tasks. [Letovsky and Soloway](https://www.cs.kent.edu/~jmaletic/cs69995-PC/papers/letovsky-1986-software.pdf) motivated the undo-counter illustration.
+- [Alexis King on parsing](https://lexi-lambda.github.io/blog/2019/11/05/parse-don-t-validate/), [the follow-up on names](https://lexi-lambda.github.io/blog/2020/11/01/names-are-not-type-safety/) and [Abseil on sentinel values](https://abseil.io/tips/171) inform the distinction between representing and enforcing a guarantee.
+- The [Go Reader contract](https://pkg.go.dev/io#Reader), [Go binary search](https://go.dev/src/sort/search.go) and [CPython's cache implementation](https://github.com/python/cpython/blob/3.13/Lib/functools.py#L559-L579) inform examples about partial results, search invariants and keeping a value alive during cache eviction.
+- The explicit flush example combines [Django ticket 32094](https://code.djangoproject.com/ticket/32094), [the repair](https://github.com/django/django/pull/13516) and [an analysis of a candidate fix](https://arxiv.org/html/2611.22835v1#S4.SS3).
+
+## Independent criticism
+
+- [AgentTrust's invoice specification](https://github.com/higorasilverio/agenttrust/blob/main/challenges/billing-calculator/SPEC.vague.md) and [adjudication](https://github.com/higorasilverio/agenttrust/blob/main/challenges/billing-calculator/hidden/vague-judgment.json) motivate the rounding example. [Apache Commons Lang LANG-786](https://issues.apache.org/jira/browse/LANG-786) motivates the character-sequence comparison.
+- [EvalPlus](https://arxiv.org/pdf/2305.01210#page=2), [John Hughes on QuickCheck](https://www.cs.tufts.edu/~nr/cs257/archive/john-hughes/quviq-testing.pdf), [pandas issue 50650](https://github.com/pandas-dev/pandas/issues/50650) and [a SQLite reproduction](https://sqlite.org/forum/info/4c490f2150a8ba733526ac54ab7e08095f8cfe5e80b23ee45058b866cb75b3bf) inform the intersection, circular queue, string operation and query reduction examples.
+- [The Go loop variable example](https://go.dev/wiki/LoopvarExperiment#what-is-the-problem-this-solves), [jsoup's formatting check](https://github.com/jhy/jsoup/commit/a349582236a7e69ce341f3b4ee913cb8cd19b955) and [Django's locking notes](https://docs.djangoproject.com/en/5.2/ref/models/querysets/#select-for-update) motivate checks for misleading test results.
+- [Rain's nextest account](https://sunshowers.io/posts/nextest-install-scripts/), [Django ticket 30399](https://code.djangoproject.com/ticket/30399), [uv issue 8200](https://github.com/astral-sh/uv/issues/8200), [cargo-contract review 1213](https://github.com/use-ink/cargo-contract/pull/1213), and the [cattrs](https://deepswe.datacurve.ai/data/v1.1/tasks/cattrs-partial-structuring-recovery) and [FastAPI](https://deepswe.datacurve.ai/data/v1.1/tasks/fastapi-implicit-head-options) tasks inform cases about defaults, downstream interpretation, packaging, library ownership and inherited settings.
+- [Sentry's chart alert discussion](https://github.com/getsentry/sentry/pull/105249#discussion_r2631979974), [the OpenHands import review](https://github.com/OpenHands/OpenHands/pull/5493#discussion_r1892559719), [Clippy issue 16875](https://github.com/rust-lang/rust-clippy/issues/16875) and [React's effect cleanup guide](https://react.dev/learn/synchronizing-with-effects) illustrate why the accuracy of a finding and the suitability of a remedy require separate judgments.
+
+Further sources appear beside the relevant [skill examples](../README.md#engineering-collection). These sources motivate the guidance. They do not measure its effect on a particular model.
