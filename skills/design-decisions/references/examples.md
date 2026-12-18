@@ -134,3 +134,23 @@ A caller-provided operation identifier could distinguish retries from independen
 This introduces additional storage, coordination and lifecycle responsibilities. Those costs may be justified because the system must distinguish two legitimate operations that appear identical when examining their parameters alone.
 
 **Teaching objective:** Establish which information determines the required behavior before selecting a seemingly convenient mechanism.
+
+## Comparing a shared execution mechanism with direct calls
+
+An application uses a command dispatcher for opening, renaming, deleting and exporting documents.
+
+A contributor proposes replacing it with direct function calls because the dispatcher requires registration and several intermediate types.
+
+Trace what a direct call would need to preserve.
+
+Opening a document may require only selecting the correct handler. Renaming and deleting may participate in undo history, keyboard shortcuts, menus and scripting. Exporting may run asynchronously and support cancellation.
+
+A direct function is a credible replacement for an operation that needs none of the dispatcher's additional capabilities.
+
+If several entry points depend on command availability, undo registration and consistent execution, removing the dispatcher could distribute those decisions across the application.
+
+Consider whether the dispatcher can retain its useful responsibilities while individual operations become easier to implement and understand.
+
+If the dispatcher's only remaining responsibility is calling a function already available to its single consumer, removing it may be the complete improvement.
+
+Establish which complexity belongs to the supported behavior and which follows from the chosen mechanism.

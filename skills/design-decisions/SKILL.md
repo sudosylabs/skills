@@ -19,6 +19,14 @@ Consider whether the problem can be addressed by removing unnecessary work, simp
 
 Include retaining the current approach when it remains a credible option. Account for the consequences of leaving the problem unresolved.
 
+When an existing mechanism appears more complicated than its purpose requires, reconstruct the simplest credible implementation that preserves the required behavior. Use it to identify which responsibilities account for the difference.
+
+Include the cost of restoring guarantees that the existing mechanism already provides. An alternative that omits failure handling, coordination, recovery or a supported use case cannot establish that the same outcome is achievable more simply.
+
+A small comparison may be sufficient. Avoid building competing implementations when following the operation and its consequences settles the decision.
+
+See [comparing a shared execution mechanism with direct calls](references/examples.md#comparing-a-shared-execution-mechanism-with-direct-calls).
+
 Consider an application that stores a selected document, its identifier and its title as independently updated state. Occasionally, changing the selection leaves the displayed title inconsistent with the selected document.
 
 Additional listeners and synchronization logic could keep these values aligned. Another approach is to retain the selected identifier and derive the document and its title from the existing collection.

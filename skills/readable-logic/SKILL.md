@@ -98,6 +98,14 @@ If archived records must instead be reported, counted or processed differently, 
 
 Avoid reducing nesting by combining unrelated conditions into a difficult expression, introducing obscure state flags or extracting fragments that require the reader to reconstruct the original control flow across multiple locations.
 
+When behavior is divided among callbacks, hooks, decorators or deferred functions, examine whether the reader can determine their execution order, conditions, inputs and effects.
+
+Keep consequential decisions visible at a level where their relationship can be understood. Extract details that can be understood independently. Avoid requiring the reader to reconstruct the operation by following several small functions whose primary purpose is to continue the same sequence.
+
+A callback can express a useful boundary when the surrounding operation provides a recognizable guarantee, such as a resource lifetime or transaction. Make any possibility of repeated execution, deferred execution or execution after the caller returns apparent where it affects the supplied behavior.
+
+See [following an operation through callbacks](references/examples.md#following-an-operation-through-callbacks).
+
 ## Make evaluation and effects apparent
 
 Identify [expressions that modify state](references/examples.md#a-mutation-embedded-in-an-expression), initiate work, consume information, acquire resources, perform external operations or produce observable effects.

@@ -103,6 +103,26 @@ Establish what returning from a function, resolving a promise, receiving a respo
 
 Allow readers to stop following an operation at a boundary whose guarantees establish what they need to know. Expose implementation details when they materially affect the surrounding behavior or the change being made.
 
+### Establish when a decision applies
+
+When behavior depends on changing conditions, establish which observation governs the decision and when that observation must be made.
+
+A condition can change while an operation waits, even when nobody modifies the underlying record. A scheduled start can arrive, a lease can expire or a deadline can pass.
+
+Distinguish the time an operation was requested, the time a fact became effective, the time a decision was made and the time its outcome was recorded where those distinctions affect behavior.
+
+Establish which participant can reliably determine the relevant condition. Different participants may observe different times, revisions or states. A timestamp that correctly records an event may be unsuitable for deciding whether another operation is currently permitted.
+
+Preserve deliberate snapshots and historical observations. Use a fresh observation where the operation depends on current conditions. Establish how long that observation remains sufficient and what provides the required coordination.
+
+A worker waits for exclusive access to a resource before starting a job. Its permission to start expires during the wait.
+
+A check performed before waiting cannot establish permission at the eventual start if the contract requires permission at that instant.
+
+A report requested for the end of yesterday presents a different requirement. Replacing the report's cutoff with the current time would change the question it answers.
+
+See [a decision that changes while waiting](references/examples.md#a-decision-that-changes-while-waiting).
+
 ## Preserve the identity of an operation over time
 
 Distinguish information captured when work begins from information observed when it completes.
@@ -154,6 +174,12 @@ An editor that prevents modification while saving may have no need for this addi
 Suppose a save based on revision 12 succeeds at 13, but its reply is lost. A colleague edits the document at 14. An authorized retry with the same command identity should recover the original receipt if that is the contract. Returning 14 as the outcome of the save invents history. Applying the change to 14 could overwrite the colleague's work.
 
 Keep the submitted values, expected revision and retry identity together. Recheck current authority before disclosing a retained outcome. Evaluate a new change against authoritative state. Keep the client's newer view when an older receipt arrives.
+
+Establish whether the original target must still exist for a completed outcome to be recovered. A later deletion, replacement or expiration may prevent a new operation while leaving an earlier result meaningful.
+
+Distinguish permission to perform a new operation from permission to retrieve information about an earlier one. Apply the relevant disclosure rules before returning retained information.
+
+See [recovering an outcome after the target disappears](references/examples.md#recovering-an-outcome-after-the-target-disappears).
 
 Follow each consequential interruption. What might have completed, what evidence survives and how can someone recover? A timeout while committing leaves a different question from a confirmed rollback. A missing update on screen can also mean [a later refresh replaced it](references/examples.md#a-notification-overwritten-by-refresh).
 

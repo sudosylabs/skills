@@ -129,6 +129,12 @@ Check whether setup supplies a legitimate prerequisite or fulfills a responsibil
 
 A fake can verify what a caller supplied. A fake that decides whether to replay a write cannot establish the real store's behavior under contention. Check the responsible implementation where that distinction matters. See [a transaction supplied by the test](references/examples.md#a-transaction-supplied-by-the-test) and [a notification substitute](references/examples.md#what-the-notification-double-establishes).
 
+When a verification fails, establish whether execution reached the behavior being evaluated. A fixture, substitute, initialization step or environmental constraint can fail under the same conditions intended to expose a product defect.
+
+Determine which guarantees the setup must preserve for the comparison to remain meaningful. Correct an invalid setup without weakening the behavior under examination. If the setup reproduces a condition that supported callers can also encounter, investigate that condition as a possible product defect.
+
+See [a clock-skew test that fails before the operation begins](references/examples.md#a-clock-skew-test-that-fails-before-the-operation-begins).
+
 ## Verify failure, absence and incomplete work
 
 Inspect the state a failed operation was meant to preserve. Suppose an attempt record must survive rollback, while a draft change, its success audit and its receipt must commit together. In an isolated test, interrupt after the draft write but before retaining the receipt. An error response alone would also fit a partial commit. Inspect the draft, audit and receipt through an independent read.

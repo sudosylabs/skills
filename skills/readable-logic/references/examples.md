@@ -10,6 +10,7 @@ Choose a case by the question you need to resolve.
 - [An unnecessary chain of intermediate variables](#an-unnecessary-chain-of-intermediate-variables)
 - [Numerical rounding and reordered arithmetic](#numerical-rounding-and-reordered-arithmetic)
 - [Repeated alternatives versus a generic helper](#repeated-alternatives-versus-a-generic-helper)
+- [Following an operation through callbacks](#following-an-operation-through-callbacks)
 
 ## Equivalent Boolean expressions and De Morgan's laws
 
@@ -166,3 +167,59 @@ The parallel comparisons make a deliberate asymmetry visible. A helper such as `
 If many callers need the same classification, a single operation such as `classifyObservationTime` may let each caller rely on the complete rule. Keep the two comparisons visible inside that operation. For a nonempty window, an observation at the start belongs inside and an observation at the end belongs after.
 
 **Teaching objective:** Preserve repetition that helps readers compare alternatives. Share a meaningful decision when consumers depend on the same rule.
+
+## Following an operation through callbacks
+
+A service updates an account and returns the committed receipt. An unchanged update returns its receipt without notifying connected clients. Notifications are best-effort refresh hints. Delivery happens independently, and delivery failure does not invalidate a committed update.
+
+In the existing implementation, `withAccount`, `withPermission` and `withUpdate` return the result of their respective callbacks. After commitment, `afterUpdate` invokes its callback only for a change and always returns the receipt. The callback submits a hint through `refreshHints.enqueue`, a synchronous operation that never throws. Establish where each guarantee survives the simplification.
+
+```typescript
+return withAccount(id, account =>
+  withPermission(account, actor, () =>
+    withUpdate(account, update, result =>
+      afterUpdate(result, () =>
+        refreshHints.enqueue(result)
+      )
+    )
+  )
+);
+```
+
+Indentation is only one part of the difficulty. The reader needs to discover which function acquires resources, which one persists the update, whether a callback can run repeatedly and whether notification occurs before or after commitment.
+
+Suppose loading and permission selection can happen explicitly, while the repository enforces the final update authority and commits the change.
+
+```typescript
+const account = await accounts.get(id);
+
+await authorizeUpdate(actor, account);
+
+const result = await accounts.update(actor, account, update);
+
+if (result.changed) {
+  refreshHints.enqueue(result);
+}
+
+return result;
+```
+
+The caller can now see when a hint is submitted and which value is returned. If the original operation waits for delivery, propagates delivery failures or guarantees eventual notification, this alternative changes the contract. Preserve those responsibilities before considering the simplification complete.
+
+A callback can clarify the persistence portion of the same operation. The following excerpt shows only that portion. Submission of any hint and the return of the receipt still follow a successful commit.
+
+```typescript
+const result = await database.transaction(async tx => {
+  const account = await accounts.lock(tx, id);
+
+  await authorizeUpdate(actor, account);
+
+  return accounts.apply(tx, account, update);
+});
+```
+
+Here the callback describes work that belongs to a transaction. The surrounding operation owns commitment and rollback.
+
+If the transaction can retry its body, an irreversible external action inside the callback could occur more than once. Keep such actions within an appropriate delivery mechanism.
+
+Compare the reader's ability to predict behavior in each arrangement. Flattening control flow at the expense of resource safety or transactional correctness is an unsuccessful simplification.

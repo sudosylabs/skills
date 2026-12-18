@@ -141,6 +141,14 @@ Follow [a realistic operation or modification](references/examples.md#a-maintain
 
 Identify where a contributor must rediscover a rule, coordinate related changes, remember an undocumented constraint or understand responsibilities unrelated to the change.
 
+When maintainability is an objective of a redesign, compare the work required to make a representative change before and after it. Identify what a contributor must discover, understand, modify and verify. Establish where an omission could escape detection and where apparently local changes affect unrelated behavior.
+
+Include work transferred to configuration, registration, generated artifacts, deployment, tests or other contributors. Distinguish mechanical obligations enforced by tools from decisions a contributor must remember and reproduce.
+
+Changes in file counts, function lengths, dependency counts or lines of code can help locate differences. Explain which responsibility became easier to understand, enforce or change.
+
+See [comparing the maintenance cost of two implementations](references/examples.md#comparing-the-maintenance-cost-of-two-implementations).
+
 A history of corrections across several independent writers can establish a shared maintenance problem. Check whether a correction reaches all relevant paths and whether an independent variation stays local. Distinguish shared policy from generated files, genuine public contracts and deliberately independent checks.
 
 A single file move and a batch of moves might already share the same path planner. The batch validates against the tree left by earlier moves and commits once. A single move can return the moved entry. Keep the planner and separate outcomes if a rule change reaches both and a change to the batch response affects only the batch. Consolidating both workflows further could hide those differences.
@@ -233,7 +241,11 @@ Keep straightforward findings concise.
 
 > `parseDate()` receives the display string here, although its contract requires the original ISO value. Dates formatted according to the user's locale can fail to parse.
 
-Distinguish changes necessary to fulfill the task from optional improvements and independent follow-up work.
+Distinguish defects that compromise acceptance, ordinary follow-up work and optional improvements. Explain why a remaining concern changes the acceptance decision when recommending further work.
+
+During a subsequent review, verify the corrections and examine their consequences. Reopen previously accepted areas when the change affects them, the earlier evidence is inadequate or new information challenges the conclusion.
+
+Avoid making acceptance depend on resolving every unrelated weakness discovered during the review. An appropriate solution can coexist with opportunities for further improvement.
 
 Recognize when no actionable problem has been established. [A clean review is a legitimate outcome](references/examples.md#an-appropriate-solution-that-deserves-a-clean-review).
 

@@ -146,6 +146,16 @@ Account for interruption, repeated execution, partial completion and recovery wh
 
 Consider what remains after reverting the implementation. Restoring an earlier executable does not necessarily restore the information, contracts or external effects that existed before a change.
 
+Consider operations that began under the previous implementation and remain unfinished, unacknowledged or eligible for retry when the new implementation takes over.
+
+A transition can preserve stored data while changing the interpretation of a pending operation, a retained outcome or a configuration document. Establish what the new implementation can recognize and what an operator or caller must do when recognition is impossible.
+
+When a coordinated transition is appropriate, make its prerequisites, interruption behavior and recovery procedure available to the people performing it. Avoid introducing permanent compatibility machinery when a bounded transition satisfies the actual commitments.
+
+A service changes how it identifies repeated requests. An operation completed under the previous version may still have a client waiting for its response. Rejecting that client's retry does not establish that the original operation failed.
+
+See [an operation crossing a deployment](references/examples.md#an-operation-crossing-a-deployment).
+
 ## Enable independent extension
 
 Consider an existing storage interface.

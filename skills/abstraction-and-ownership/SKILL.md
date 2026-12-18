@@ -154,6 +154,20 @@ Physical separation alone does not establish independence. Organizing code into 
 
 When useful, examine the individual behavior each consumer would require without the existing abstraction. Identify what would remain genuinely common and what the abstraction currently forces together.
 
+Consider the knowledge required to use the abstraction correctly. Can a contributor understand an ordinary operation without learning about unrelated capabilities, reconstructing an execution sequence or discovering which combinations of options are meaningful?
+
+Examine where the abstraction places decisions about ordering, failure, repetition and completion. A mechanism can remove repeated code while leaving every caller responsible for understanding the coordination it was intended to provide.
+
+Compare the existing arrangement with explicit operations and smaller shared helpers. Establish which guarantees each alternative enforces, which obligations remain with the caller and how an omission would be detected.
+
+A shared operation can justify substantial internal complexity when its consumers receive a clear and reliable guarantee. Conversely, a small abstraction can impose considerable difficulty when its behavior depends on knowledge scattered among its callers.
+
+Suppose several commands must acquire the same locks in the same order and verify authority after acquiring them. A shared operation that establishes these conditions before invoking a command's mutation can prevent a consequential omission.
+
+If another command needs only the common input validation, routing it through the complete operation may introduce irrelevant callbacks, options and failure behavior. Sharing the validation independently may better express what the commands have in common.
+
+See [choosing between shared orchestration and explicit operations](references/examples.md#choosing-between-shared-orchestration-and-explicit-operations).
+
 Respect the authorized scope of the work. The discovery of a broader architectural problem does not itself authorize a redesign.
 
 ## Evaluate the resulting boundaries

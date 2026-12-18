@@ -19,6 +19,7 @@ Choose a case by the question you need to resolve.
 - [A fixed field in a report](#a-fixed-field-in-a-report)
 - [A library that still speaks for one caller](#a-library-that-still-speaks-for-one-caller)
 - [An existing helper with a new caller](#an-existing-helper-with-a-new-caller)
+- [Comparing the maintenance cost of two implementations](#comparing-the-maintenance-cost-of-two-implementations)
 
 ## An intentional API removal with obsolete documentation
 
@@ -526,3 +527,29 @@ The appropriate correction may belong in the new caller. Requiring every existin
 Conversely, an unrelated defect discovered in an unchanged part of the application should not automatically be attributed to the proposed change.
 
 When reviewing a correction, consider whether a pre-existing problem remains part of the original obligation even if the corresponding implementation was left untouched.
+
+## Comparing the maintenance cost of two implementations
+
+A redesign replaces a collection of document-editing operations with a shared command framework. The implementation removes 1,200 lines and passes the existing tests.
+
+The original concern was that contributors repeatedly forgot to update the revision and audit behavior of individual operations.
+
+Examine two changes grounded in the application's history.
+
+**Correcting how unchanged edits are recorded**
+
+Previously, seven operations decided independently whether an unchanged edit should advance the revision. The new implementation establishes the rule once and verifies that all seven operations participate.
+
+A contributor can now correct that rule without finding seven separate implementations.
+
+**Adding information to the result of a file replacement**
+
+Previously, the contributor changed the replacement operation and its result. The new framework requires modifying a shared output type, updating unrelated consumers and introducing additional conditions into a generic serializer.
+
+Determine whether the additional coordination protects a shared guarantee or follows solely from the framework's representation.
+
+Retaining common revision and audit handling while allowing replacement-specific results may preserve the benefit of the redesign.
+
+If the framework already supports independently typed results and the remaining edits are generated automatically, the apparent coordination cost may be substantially smaller.
+
+Judge the redesign by the responsibilities it improves and the consequences of its remaining difficulties. Establish whether those difficulties prevent acceptance or warrant a later refinement.

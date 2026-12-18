@@ -152,3 +152,60 @@ Preserve shared guarantees when moving behavior. Replacing the conditionals with
 A centralized dispatch table can remain appropriate when it provides a clear, stable and deliberately centralized view of a small protocol.
 
 **Teaching objective:** Improve feature independence without introducing indirection solely to change the appearance of the architecture.
+
+## Choosing between shared orchestration and explicit operations
+
+An application supports renaming, replacing and moving documents. Its mutation framework handles authorization, auditing, transactions, retries, notifications and individual or batched changes.
+
+Renaming a document currently requires constructing a description of the operation.
+
+```go
+return mutations.Run(ctx, Operation{
+    Target:       documentID,
+    Permission:   RenameDocument,
+    Audit:        renameAudit(command),
+    Mutation:     renameDocument(command),
+    Notification: documentRenamed,
+    Batch:        nil,
+    Replacement:  nil,
+})
+```
+
+A contributor investigating an unchanged rename must discover whether the framework starts an audit, how the mutation reports that nothing changed, whether the transaction advances the revision and which condition suppresses the notification.
+
+Compare an implementation that makes the operation explicit.
+
+```go
+func (s *Service) Rename(ctx context.Context, cmd Rename) (Receipt, error) {
+    if err := s.authorizeRename(ctx, cmd); err != nil {
+        return Receipt{}, err
+    }
+
+    result, err := s.documents.Rename(ctx, cmd)
+    if err != nil {
+        return Receipt{}, err
+    }
+
+    if result.CommittedChange {
+        s.notifyRenamed(result.Receipt)
+    }
+
+    return result.Receipt, nil
+}
+```
+
+Here `CommittedChange` reports whether this invocation committed a new change. The receipt describes the original operation. If the reply is lost, an authorized retry can recover a receipt that says the name changed while `CommittedChange` is false. Recovering the receipt sends no second notification.
+
+The preliminary check must allow an authorized retry to reach outcome recovery even if the document has since changed or disappeared. Check permission to disclose the receipt before returning it. Enforce the requirements for a new rename when performing one.
+
+This alternative is credible if `Rename` in the document store enforces the required transactional authorization, revision, audit and retry guarantees, and the notification is a best-effort refresh hint. If delivery must survive interruption, the notification requires a durable arrangement.
+
+If consumers explicitly tolerate repeated refresh hints, duplicate delivery may be acceptable. Establish their requirements before adding coordination.
+
+Compare how each design handles a correction to the lock order and a change to the rename receipt.
+
+If every document mutation must follow the same lock order, preserve a common mechanism that establishes it. If replacing a document requires ownership and cleanup of an uploaded object, keep those decisions with the replacement operation.
+
+A shared runner may remain the better design when it makes the required sequence unavoidable and allows each command to supply a small, well-defined mutation.
+
+Choose the boundary by examining which mistakes become difficult to make and which ordinary changes become difficult to understand.

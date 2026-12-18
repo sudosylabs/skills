@@ -20,6 +20,7 @@ Choose a case by the question you need to resolve.
 - [Empty and malformed imports](#empty-and-malformed-imports)
 - [Reducing a numerical failure](#reducing-a-numerical-failure)
 - [Reducing a database regression](#reducing-a-database-regression)
+- [A permission that changes without a write](#a-permission-that-changes-without-a-write)
 
 ## An exact match that must preserve fallback behavior
 
@@ -576,3 +577,32 @@ A workload originally taking several seconds may be reduced to one that barely e
 Preserve the original representative occurrence when the reduced example no longer communicates the observed impact, reproduces the failure reliably or establishes behavior under the relevant operating conditions.
 
 Where appropriate, use a reduced case to investigate the mechanism and a representative case to verify the resulting correction.
+
+## A permission that changes without a write
+
+A service requires additional authentication when a user holds an active administrative role at the instant a new session is issued. The policy uses the service's authoritative time. Assume the user has no other role that independently requires additional authentication.
+
+A sign-in request waits while another transaction holds the relevant user record.
+
+Consider two possible mistakes.
+
+- The service reads the user's roles before waiting.
+- The service reads the roles after waiting but evaluates them against a time captured before the wait.
+
+A test that commits a newly granted role during the wait may detect the first mistake while allowing the second to survive.
+
+| Case | Condition during the wait | Expected decision under the stated rule |
+|---|---|---|
+| Existing role remains active | No change | Additional authentication required |
+| Existing role remains inactive | No change | Additional authentication unnecessary |
+| Role is granted | A writer commits a currently effective grant | Additional authentication required |
+| Scheduled role begins | Time advances without a record change | Additional authentication required |
+| Scheduled role ends | Time advances without a record change | Additional authentication unnecessary |
+
+Establish that the request is waiting at the relevant point. For the scheduled cases, confirm the initial condition, advance the clock that governs the policy and release the wait without editing the role.
+
+Where practical, exercise the test against an implementation that captures the decision time too early. Confirm that the scheduled cases fail because of the incorrect decision.
+
+If the policy deliberately applies at the beginning of a request, derive the expected decisions from that policy instead.
+
+Avoid reproducing this entire table for every operation. Select the cases that distinguish the mistakes relevant to the behavior under examination.

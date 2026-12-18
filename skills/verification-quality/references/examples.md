@@ -25,6 +25,7 @@ Choose a case by the question you need to resolve.
 - [An archive that only looks complete](#an-archive-that-only-looks-complete)
 - [Checking a storage migration](#checking-a-storage-migration)
 - [Sorting a changing workload](#sorting-a-changing-workload)
+- [A clock-skew test that fails before the operation begins](#a-clock-skew-test-that-fails-before-the-operation-begins)
 
 ## A release package tested through the source checkout
 
@@ -691,3 +692,35 @@ Establish that the operation produces the required result. Skipping work, return
 Compare equivalent workloads and account for ordinary variation before attributing a difference to the change.
 
 Distinguish a measurement of one operation from a conclusion about the complete user experience.
+
+## A clock-skew test that fails before the operation begins
+
+A test investigates whether registration works when the application clock is ahead of the database clock.
+
+During setup, the application creates a settings record. The test enables registration through a direct database update.
+
+```sql
+UPDATE settings
+SET registration_enabled = true,
+    updated_at = clock_timestamp();
+```
+
+The database requires the update time to be at least the creation time. The application created the record using its faster clock.
+
+The update fails before registration begins.
+
+Inspect the production settings operation. Suppose it already preserves the ordering of these timestamps. The fixture has omitted a guarantee provided by the actual writer.
+
+Use the production operation where practical, or preserve its relevant invariant in the fixture.
+
+```sql
+UPDATE settings
+SET registration_enabled = true,
+    updated_at = GREATEST(updated_at, clock_timestamp());
+```
+
+Confirm that setup succeeds, that registration executes under the intended clock difference and that the original registration assertions remain effective.
+
+If production performs the same failing update, correcting only the fixture conceals a real defect.
+
+A successful focused test establishes the behavior it exercised. Other operations involving timestamps require their own evidence when their guarantees differ.

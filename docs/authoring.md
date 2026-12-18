@@ -8,6 +8,14 @@ A developer needs a list of files changed during an editing session. If the avai
 
 The example teaches the reader to locate the actual missing capability. “Always filter on the client” would teach an accident of the example.
 
+## Preserve the guarantee behind the example
+
+When presenting a simpler implementation, identify the guarantees provided by the original and establish where the alternative preserves them. Avoid teaching an improvement through an example that silently removes a difficult responsibility.
+
+Include a nearby case in which retaining the original mechanism is appropriate when that distinction helps prevent an overly broad rule. Explain which fact changes the decision.
+
+Teach the relationships that make a design work, the observations that reveal when it fails and the circumstances that justify a different decision.
+
 ## Keep the package independent
 
 - Use `skills/<name>/SKILL.md` with lowercase hyphenated names and a short description of the situation in which the skill helps. In this repository, use two single-line plain-text fields in the frontmatter.

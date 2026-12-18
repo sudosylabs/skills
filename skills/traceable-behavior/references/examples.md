@@ -17,6 +17,8 @@ Choose a case by the question you need to resolve.
 - [When declarations run and when reports are ready](#when-declarations-run-and-when-reports-are-ready)
 - [A notification overwritten by refresh](#a-notification-overwritten-by-refresh)
 - [Cancelling an export](#cancelling-an-export)
+- [A decision that changes while waiting](#a-decision-that-changes-while-waiting)
+- [Recovering an outcome after the target disappears](#recovering-an-outcome-after-the-target-disappears)
 
 ## An implementation that is never registered
 
@@ -412,3 +414,53 @@ async function cancelExport() {
 ```
 
 If the export operation already owns its temporary resources and releases them when it terminates, the caller may only need to request cancellation. Duplicating cleanup in the caller could interfere with that responsibility.
+
+## A decision that changes while waiting
+
+A service grants temporary access to a resource. Starting an operation requires the permission to be effective when the service admits the operation.
+
+```go
+at := clock.Now()
+
+if err := acquireResource(ctx, resourceID); err != nil {
+    return err
+}
+
+return admit(userID, resourceID, at)
+```
+
+The resource is busy. The caller waits for 20 seconds. Its permission expires after 10 seconds.
+
+The permission record is unchanged throughout the operation. Reading it again after the wait still produces the wrong decision if eligibility is evaluated against the earlier instant.
+
+Where the service owns the relevant clock and admission coordination, the decision might instead use the instant established after acquiring the resource.
+
+```go
+if err := acquireResource(ctx, resourceID); err != nil {
+    return err
+}
+
+return admit(userID, resourceID, clock.Now())
+```
+
+Establish whether another wait or independent change can invalidate this observation before admission. The placement of a clock read alone does not establish atomicity.
+
+Now consider a reservation system that guarantees an accepted request its place in a queue until processing begins. Eligibility may deliberately depend on the acceptance instant. Rechecking an incoming request's eligibility at processing time could violate that guarantee.
+
+Determine what the service promised before choosing the observation.
+
+## Recovering an outcome after the target disappears
+
+A user replaces a shared file. The server commits the replacement, but the response is lost. A colleague subsequently removes the file.
+
+The original user retries with the same operation identifier.
+
+An implementation that begins by loading the current file reports that it no longer exists. That answer describes the present file and leaves the original replacement unresolved.
+
+If the service promises to retain completed outcomes, establish the caller's authority to recover the outcome, verify that the request corresponds to the original operation and recover its retained receipt.
+
+A new replacement against the deleted file should still fail. Reusing the identifier with different input should follow the conflict rules. A caller who has lost access may be unable to receive some or all of the retained information.
+
+If the service explicitly limits result recovery to the lifetime of the resource or a stated retention period, respect that boundary and communicate the remaining uncertainty.
+
+Avoid recreating a deleted resource merely to make the retry appear successful.

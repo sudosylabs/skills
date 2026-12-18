@@ -18,6 +18,7 @@ Choose a case by the question you need to resolve.
 - [What a batch limit can establish](#what-a-batch-limit-can-establish)
 - [The order of a returned collection](#the-order-of-a-returned-collection)
 - [An import contract that diverged](#an-import-contract-that-diverged)
+- [An upgrade instruction that never reaches the operator](#an-upgrade-instruction-that-never-reaches-the-operator)
 
 ## A returned buffer that becomes invalid on the next read
 
@@ -425,3 +426,19 @@ When correcting an example or usage instruction, examine what a reader would act
 Remove explanations that have become misleading or redundant. Retain knowledge that would otherwise be lost through the change.
 
 Keep related updates within the scope of the work. An opportunity to improve one explanation does not independently justify rewriting unrelated documentation.
+
+## An upgrade instruction that never reaches the operator
+
+An application removes an obsolete configuration field. Older configuration documents containing the field are rejected by the new reader.
+
+The implementation includes a precise error message. A private implementation report explains how to preserve customized settings before upgrading.
+
+An operator installs the new version through the normal release channel. The application cannot start with the existing configuration, and the operator cannot access the implementation report.
+
+The implementation decision may be appropriate. The information required to carry out the transition has been delivered to the wrong audience.
+
+Put the relevant preparation, recovery and verification instructions in the upgrade documentation or release material the operator receives. Keep the reason for strict configuration parsing near the implementation when future contributors need it.
+
+A development-only installation with one known operator may need only a short handoff. A supported upgrade across independently managed installations may require durable documentation and a tested recovery procedure.
+
+Avoid establishing a permanent migration mechanism solely because an internal development configuration once needed manual adjustment.

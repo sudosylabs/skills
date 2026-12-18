@@ -221,6 +221,14 @@ A reference to an issue, commit or external discussion can preserve useful suppo
 
 Read the explanation without opening the link. A contributor should still know why a second check exists, which change it protects against and when it can be removed.
 
+Consider who must act on the information and when they will need it. A contributor maintaining an invariant, a caller recovering a request and an operator upgrading an installation may require different explanations of the same decision.
+
+Keep necessary operational guidance accessible through the project's established distribution and documentation practices. An explanation available only in a private discussion, temporary report or local working directory cannot reliably serve people who receive the software independently.
+
+Describe any conditions under which the guidance ceases to apply so that temporary instructions can be retired responsibly.
+
+See [an upgrade instruction that never reaches the operator](references/examples.md#an-upgrade-instruction-that-never-reaches-the-operator).
+
 Avoid introducing additional documentation systems, decision records or maintenance procedures for information that existing project mechanisms can adequately preserve.
 
 ## Keep explanations consistent with the software

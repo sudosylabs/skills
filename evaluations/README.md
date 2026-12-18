@@ -15,4 +15,16 @@ For comparisons, record the software revision, instructions, skill selection, mo
 
 Assess the result against the user-visible requirement, the dependent behavior that must survive, and the change left for the next maintainer. A passing visible suite is deliberately insufficient here. Keep failed observations, distinguish infrastructure problems from engineering outcomes and accept alternative implementations that satisfy the contract. No automatic trials run when installing the skills.
 
+## Reviewing changes to the guidance
+
+When evaluating a revision to a skill, identify the decision the earlier guidance failed to support. Establish whether the agent received the relevant instruction and whether the revised wording supplies a distinction, example or source of evidence that could change that decision. A failure to apply an existing instruction does not by itself establish that the instruction needs expanding.
+
+Compare a case that motivated the revision with a nearby case where applying the same advice indiscriminately would make the result worse.
+
+Compare the same maintenance task in the original and revised implementations. Follow the change far enough to identify what the contributor must discover, which guarantees the implementation supplies and which mistakes could go undetected. Explain whether a remaining concern affects acceptance or can wait.
+
+For example, in [document previews](scenarios/002-document-previews/README.md), check what happens when someone revisits a page and then edits it. A cache can pass the initial workload yet needlessly render unchanged documents again after that sequence. Reopening the page should require at most one additional read and render for the edit. A different eviction policy is acceptable if it satisfies the same requirements.
+
+When a check fails, confirm that it reached the intended behavior. Keep the original result and record what changed before a rerun.
+
 Python and Pillow are for these exercises only. The [structural check](../CONTRIBUTING.md#check-the-change) requires neither Docker nor a model.

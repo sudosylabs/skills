@@ -9,6 +9,7 @@ Choose a case by the question you need to resolve.
 - [Human-readable output consumed by automation](#human-readable-output-consumed-by-automation)
 - [An incomplete dependency migration](#an-incomplete-dependency-migration)
 - [An incompatibility that should be introduced deliberately](#an-incompatibility-that-should-be-introduced-deliberately)
+- [An operation crossing a deployment](#an-operation-crossing-a-deployment)
 
 ## An unnecessary compatibility layer
 
@@ -178,3 +179,21 @@ Investigate the affected integrations, introduce an appropriate recovery path, e
 Updating the affected expectation may be part of the intended correction.
 
 **Teaching objective:** Compatibility is one engineering obligation among others. Preserving historical behavior can conflict with correctness and the user's actual interests.
+
+## An operation crossing a deployment
+
+A service imports documents and records the outcome associated with each request identifier.
+
+A new version changes the representation of retained outcomes. Existing documents remain readable, and the database schema requires no migration.
+
+An import completes immediately before deployment. The client loses the response and retries after the new version starts.
+
+Establish whether the new version can identify the earlier import and recover its outcome. An unrecognized request could cause a duplicate import. Rejecting the request could leave the client unable to determine whether the document exists.
+
+If independently updated clients are entitled to recover outcomes for seven days, preserve that capability for the promised interval or provide an equivalent recovery mechanism.
+
+If the system is an internal development installation whose participants can stop together, a coordinated transition may be sufficient. Stop new submissions, identify unresolved operations, reconcile their outcomes against durable records and establish how processing resumes.
+
+Describe what happens if the transition is interrupted or the previous implementation must be restored.
+
+Verify that the selected transition preserves the commitments that actually apply. The absence of a database migration establishes little about pending operations, configuration compatibility or recovery.

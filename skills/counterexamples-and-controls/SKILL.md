@@ -135,6 +135,16 @@ If a transfer should forward a partial result before the source closes, keep the
 
 Distinguish a sequence the system can produce from one made possible only by bypassing an established coordination guarantee.
 
+Separate a change caused by another participant from a change caused by the passage of time when the two would expose different mistakes.
+
+Establish that the operation reached the relevant point before changing the condition. A delay chosen in the hope that execution has progressed far enough may leave the important ordering untested.
+
+Prefer an observable synchronization point, a controllable clock or another existing mechanism that makes the intended sequence reproducible. Preserve the coordination guarantees that make the sequence possible in the actual system.
+
+A permission granted while a request waits can expose an outdated record lookup. A permission scheduled to begin during the same wait can expose an outdated decision time, even when the record is read correctly.
+
+Exercise the distinction when both mistakes are credible. See [a permission that changes without a write](references/examples.md#a-permission-that-changes-without-a-write).
+
 ## Select controls that make observations interpretable
 
 Choose a comparison according to the uncertainty it should resolve.

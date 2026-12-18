@@ -8,7 +8,7 @@ Ground decisions in actual use, existing capabilities, established commitments a
 
 Give complexity a reason to exist. Before copying a pattern, ask which corrections would have to reach every copy and which choices should evolve independently. Consider how a realistic subsequent modification would affect the design without implementing that modification. Identify what a contributor would need to discover, understand and coordinate. Introduce machinery for variation when existing needs, established constraints or the cost of deferral justify it.
 
-Write so that someone unfamiliar with the original conversation can recognize the concepts, follow the rule, predict important consequences and locate a safe place to make a change. Preserve reasoning they would otherwise have to rediscover.
+Write so that someone unfamiliar with the original conversation can recognize the concepts, follow the rule, predict important consequences and locate a safe place to make a change. Consider how much unrelated knowledge they must acquire to understand an ordinary operation. Preserve reasoning they would otherwise have to rediscover.
 
 Check the result against the original obligation. Seek evidence capable of exposing a mistake shared by the implementation, tests and review. Distinguish what the evidence establishes from what remains uncertain.
 
@@ -20,7 +20,9 @@ Before extending the work, ask what obligation remains, what decision further ev
 
 Scale effort to uncertainty, consequences and reversibility. Complete outstanding work and verification that remain necessary, authorized and reasonably achievable. When a consequential limitation cannot be resolved within the available scope, explain its consequence and what would settle it.
 
-When the outcome is achieved and the evidence is adequate, finish. Sometimes responsible use will teach more than further preparation.
+Distinguish accepting the work from exhausting the opportunities to improve it. Resolve remaining concerns within the authorized scope when they compromise the objective, an affected guarantee or a supported workflow. Identify consequential costs of deferral and explain which concerns can responsibly remain. A reason to recommend further work does not independently authorize it.
+
+Reopen an accepted decision when new evidence challenges its basis. When the outcome is achieved and the evidence is adequate, finish. Sometimes responsible use will teach more than further preparation.
 
 ## When to consult engineering skills
 
