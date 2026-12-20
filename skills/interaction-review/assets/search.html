@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Folio · Who answered the search?</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#1d2d35;background:#edf1f3;font:16px/1.45 -apple-system,BlinkMacSystemFont,Arial,sans-serif}
+[hidden]{display:none!important}
+main,aside{max-width:720px;margin:20px auto}
+main{background:#fff;border:1px solid #d5ddde;border-radius:12px}
+header{display:flex;justify-content:space-between;align-items:center;background:#193b3c;color:#fff;padding:14px 26px;border-radius:11px 11px 0 0}
+header b{font-size:19px}
+header span{font-size:14px}
+article{padding:22px 26px}
+h1,h2,p,ul{margin:0}
+h1{font-size:25px;letter-spacing:-.5px}
+h2{font-size:17px}
+p{color:#485b64}
+button,select{font:inherit;background:#fff;border:1px solid #85979b;color:#006955;padding:7px 13px;border-radius:7px}
+button{font-weight:600;cursor:pointer}
+.primary{background:#006955;border-color:#006955;color:#fff}
+[aria-disabled=true]{opacity:.6;cursor:default}
+:focus-visible{outline:3px solid #395bc3;outline-offset:3px}
+.line{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.spread{justify-content:space-between}
+aside{padding:0 12px 18px;font-size:15px}
+aside h2{font-size:13px;text-transform:uppercase;letter-spacing:1px;color:#435761}
+aside .line,aside p{margin-top:12px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.5 Menlo,monospace;margin:12px 0 0}
+label{display:block;font-weight:600;margin-top:16px}
+input{display:block;width:100%;margin-top:6px;font:inherit;padding:8px 12px;border:1px solid #85979b;border-radius:7px}
+ul{padding:0;list-style:none;margin-top:10px;min-height:188px}
+li{padding:11px 12px;border-radius:7px}
+li[aria-selected=true]{background:#dcece9}
+li small{font-size:14px;color:#485b64;margin-left:10px}
+#notice{min-height:24px;margin-top:8px}
+</style>
+<main><header><b>Folio</b><span>Local example</span></header>
+<article><h1>Share Quarterly plan</h1>
+<label>Person<input id="who" role="combobox" aria-expanded="true" aria-controls="people" autocomplete="off" spellcheck="false"></label>
+<ul id="people" role="listbox" aria-label="People"></ul>
+<p>Press Enter to share with the highlighted person.</p><p id="notice" role="status"></p></article></main>
+<aside aria-label="Exercise controls"><div class="line spread"><h2>Exercise controls</h2><button id="reset">Reset</button></div>
+<div class="line"><label style="margin:0;font-weight:400">Implementation <select id="version"><option>A</option><option>B</option></select></label>
+<button id="oldest">Answer oldest</button><button id="newest">Answer newest</button></div>
+<pre id="record"></pre></aside>
+<script>
+const $=id=>document.getElementById(id);
+const directory=[['Mara Quist','Guest, Northlight Press'],['Marcus Bell','Finance'],['Marie Okafor','Finance'],['Marit Dahl','Design']];
+let waiting,results,shared;
+const careful=()=>$('version').value==='B';
+function draw(){
+ $('people').replaceChildren(...results.map(([name,team],i)=>{
+  const row=document.createElement('li'),note=document.createElement('small');
+  row.setAttribute('role','option');row.setAttribute('aria-selected',String(i===0));
+  row.id='person-'+i;row.textContent=name;note.textContent=team;row.append(note);return row;
+ }));
+ results.length?$('who').setAttribute('aria-activedescendant','person-0'):$('who').removeAttribute('aria-activedescendant');
+ $('record').textContent='Unanswered searches   '+(waiting.join(', ')||'None')+'\nShared with           '+(shared.join(', ')||'Nobody');
+}
+$('who').oninput=()=>{
+ const text=$('who').value.trim().toLowerCase();
+ if(careful()||!text)results=[]; // A leaves the previous people in place.
+ if(text)waiting.push(text);
+ $('notice').textContent=text?'Searching…':'';draw();
+};
+$('who').onkeydown=event=>{
+ if(event.key!=='Enter'||!results.length)return;
+ shared.push(results[0][0]);$('notice').textContent='Shared with '+results[0][0]+'.';draw();
+};
+function answer(text){
+ if(!text)return;
+ const current=text===$('who').value.trim().toLowerCase();
+ if(current||!careful()){ // A accepts an answer to any earlier question.
+  results=directory.filter(([name])=>name.toLowerCase().startsWith(text));
+  $('notice').textContent=results.length?'':'Nobody matches.';
+ }
+ draw();
+}
+$('oldest').onclick=()=>answer(waiting.shift());
+$('newest').onclick=()=>answer(waiting.pop());
+function begin(){waiting=[];results=[];shared=[];$('who').value='';$('notice').textContent='';draw()}
+$('reset').onclick=$('version').onchange=begin;begin();
+</script></html>

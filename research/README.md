@@ -72,6 +72,30 @@ The [platform references](../skills/platform-conventions/SKILL.md) link the rele
 
 ## Independent UI criticism
 
+Several worked examples are adapted from public records. Names of individuals are omitted and the interfaces shown are redrawn or invented.
+
+| Example | Record | What was taken from it |
+| --- | --- | --- |
+| [A pale Delete button](../skills/visual-review/references/examples.md#a-pale-delete-button) | [Modrinth](https://github.com/modrinth/code/issues/4423), [Zedis](https://github.com/vicanso/zedis/issues/162), [Krypton Toolkit](https://github.com/Krypton-Suite/Standard-Toolkit/issues/1806) | Working commands drawn as unavailable, and one report that could not be reproduced |
+| [Two tabs and no answer](../skills/visual-review/references/specimens.md#two-tabs-and-no-answer) | [Daring Fireball on Safari 15](https://daringfireball.net/2021/10/the_tragedy_of_safari_15_quote_unquote_tabs) | The objection that two tabs remove the comparison. It is one writer's critique. |
+| [Two presses and twelve holds](../skills/interaction-review/references/examples.md#two-presses-and-twelve-holds) | [Trac 10138](https://trac.edgewall.org/ticket/10138), [Evergreen 1780298](https://bugs.launchpad.net/bugs/1780298) | Duplicate records from repeated submission, including a browser difference |
+| [Three approvals of one belief](../skills/interaction-review/references/examples.md#three-approvals-of-one-belief) | [Findings of fact, In re Citibank, 16 February 2021](https://www.nysd.uscourts.gov/sites/default/files/2021-02/20cv6539%20Citibank%20Opinion.pdf), pages 10 to 15 | The fields, the approvals and the warning. The example takes no position on who was entitled to the money. |
+| [The same question for a rehearsal](../skills/interaction-review/references/examples.md#the-same-question-for-a-rehearsal) | [FCC report, April 2018](https://docs.fcc.gov/public/attachments/DOC-350119A1.pdf) | The prompt, the shared screen, the timeline and the stated causes |
+| [An offer to close nothing](../skills/interaction-review/references/examples.md#an-offer-to-close-nothing) | [Firefox for iOS 26413](https://github.com/mozilla-mobile/firefox-ios/issues/26413) | A command offered with nothing to act on |
+| [The address that kept its old name](../skills/accessibility-review/references/examples.md#the-address-that-kept-its-old-name) | [Thunderbird 1671261](https://bugzilla.mozilla.org/show_bug.cgi?id=1671261) | A stale accessible name after editing |
+| [An invalid attribute that helped](../skills/accessibility-review/references/examples.md#an-invalid-attribute-that-helped) | [govuk-frontend 979](https://github.com/alphagov/govuk-frontend/issues/979) and the [2021 update](https://accessibility.blog.gov.uk/2021/09/21/an-update-on-the-accessibility-of-conditionally-revealed-questions/) | How a correct tool report led to a different finding |
+| [An audit and fourteen colleagues](../skills/accessibility-review/references/examples.md#an-audit-and-fourteen-colleagues) | [Crown Prosecution Service, 2018](https://accessibility.blog.gov.uk/2018/03/20/why-accessibility-testing-with-real-users-is-so-important/) | What sessions added to a specialist audit |
+| [The last message in the stack](../skills/accessibility-review/references/examples.md#the-last-message-in-the-stack) | [React Spectrum 6223](https://github.com/adobe/react-spectrum/pull/6223) | Focus lost for one position in a list |
+| [A fault in the browser](../skills/accessibility-review/references/examples.md#a-fault-in-the-browser) | [GOV.UK Elements, 2018](https://accessibility.blog.gov.uk/2018/02/28/how-weve-made-gov-uk-elements-even-more-accessible/) | The division of 38 issues and the title workaround |
+
+Four studies inform how much weight a single review can carry.
+
+- [Hertzum, Molich and Jacobsen, 2014](https://ideas.repec.org/a/taf/tbitxx/v33y2014i2p144-162.html) compared professionals analyzing the same usability sessions. Only the abstract was read.
+- [Brajnik, Yesilada and Harper, 2010](https://avesis.metu.edu.tr/yayin/ad5ce303-2d6e-4dd6-883e-1828e4bfda34/testability-and-validity-of-wcag-2-0-the-expertise-effect) and their [2012 follow-up](https://avesis.ncc.metu.edu.tr/yayin/0ef09ca9-9005-4b5b-aaf9-e59e35926fc3/is-accessibility-conformance-an-elusive-property-a-study-of-validity-and-reliability-of-wcag-2-0) measured agreement on WCAG 2.0 criteria across four pages. Only the abstracts were read.
+- [Power, Freire, Petrie and Swallow, 2012](https://www.doi.org/10.1145/2207676.2207736) compared problems met by blind participants with WCAG. The counts come from the paper. A [W3C working group review](https://www.w3.org/WAI/GL/wiki/Review:_Guidelines_are_only_half_of_the_story) argues that some of those problems concern usability in general.
+
+They examined people, older guidelines and particular pages. None of them measured a model or these skills. [CritiqueKit](https://d.ucsd.edu/srk/papers/2018/CritiqueKit-CHI2018.pdf) supplied the description of feedback as specific, actionable and justified.
+
 [Playwright's notes on visual comparisons](https://playwright.dev/docs/test-snapshots) describe how rendering varies between environments and how tolerances affect a count of changed pixels. The [boarding study](../skills/visual-review/references/specimens.md#two-differences) adds a case where the smaller count has the larger consequence.
 
 W3C guidance on [selecting evaluation tools](https://www.w3.org/WAI/test-evaluate/tools/selecting/), [evaluating a whole site](https://www.w3.org/WAI/test-evaluate/conformance/wcag-em/) and [conformance](https://www.w3.org/WAI/WCAG22/Understanding/conformance.html) informs the limits placed on a claim. In a 2017 exercise the [UK Government Digital Service](https://accessibility.blog.gov.uk/2017/02/24/what-we-found-when-we-tested-tools-on-the-worlds-least-accessible-webpage/) built a page with 143 deliberate barriers. Ten automated tools together missed 42 of them. That describes one constructed page and the tools of that time.

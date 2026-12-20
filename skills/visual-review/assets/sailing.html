@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harbour · Review the whole window</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;width:1080px;height:680px;overflow:hidden;display:grid;grid-template:56px 1fr/var(--side) 1fr 296px;color:#1d2d35;background:#fff;font:15px/20px -apple-system,BlinkMacSystemFont,Arial,sans-serif;
+--side:184px;--title:24px;--radius:7px;--selected:#cfe5e0;--bar:#006955}
+h1,h2,p,ul,dl,dd{margin:0;padding:0}
+header{grid-column:1/-1;display:flex;align-items:center;gap:14px;background:#193b3c;color:#fff;padding:0 20px;font-weight:600;font-size:17px}
+header span{margin-left:auto;font-weight:400;font-size:14px}
+nav{background:#edf1f3;padding:18px 12px}
+nav h2,aside h2{font-size:13px;color:#485b64;font-weight:600;padding:0 10px 8px}
+nav li{list-style:none;display:flex;justify-content:space-between;padding:8px 10px;border-radius:6px}
+nav li[aria-current]{background:#fff;font-weight:600}
+main{padding:22px 24px;overflow:hidden}
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+h1{font-size:var(--title);line-height:30px;letter-spacing:-.4px}
+button{font:600 14px/20px -apple-system,BlinkMacSystemFont,Arial,sans-serif;border:1px solid #85979b;background:#fff;color:#006955;padding:7px 13px;border-radius:var(--radius)}
+button.primary{background:#006955;border-color:#006955;color:#fff}
+table{width:100%;border-collapse:collapse}
+th{font-size:13px;text-align:left;color:#485b64;font-weight:600;padding:0 10px 8px}
+td{padding:11px 10px;height:43px;white-space:nowrap}
+tbody tr:nth-child(even){background:#f3f7f6}
+tbody tr.selected{background:var(--selected);box-shadow:inset 3px 0 var(--bar)}
+td:first-child{font-weight:600}
+.length{text-align:right;font-variant-numeric:tabular-nums}
+.state::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:#4f8a5b;vertical-align:-1px}
+.state.waiting::before{background:#a8772a}
+.state span{display:none}
+aside{border-left:1px solid #d5ddde;padding:22px 20px}
+aside h2{font-size:19px;color:#1d2d35;padding:0 0 4px;line-height:26px}
+aside p{color:#485b64}
+aside .warn{color:#8a3a00;margin:16px 0 14px}
+dl{display:grid;grid-template-columns:76px 1fr;row-gap:8px;margin-top:16px}
+dt{color:#485b64}
+[data-view=built]{--side:192px;--title:25px;--radius:9px;--selected:#eef4f2;--bar:transparent}
+[data-view=built] .length{text-align:left;font-variant-numeric:normal}
+[data-view=corrected]{--side:192px;--title:25px;--radius:9px}
+[data-view=corrected] .state span{display:inline;margin-left:8px}
+</style>
+<header>Harbour<span>Check-in desk 2</span></header>
+<nav aria-label="Sailings"><h2>Today</h2><ul>
+<li>11:05<span>Left</span></li><li aria-current="true">14:20<span>9</span></li><li>17:45<span>31</span></li><li>20:10<span>12</span></li></ul></nav>
+<main><div class="top"><h1>Boarding at 14:20</h1><button id="print">Print list</button></div>
+<table><thead><tr><th>Booking</th><th>Vehicle</th><th class="length">Length</th><th>Deck</th><th>State</th></tr></thead><tbody id="rows"></tbody></table></main>
+<aside aria-label="Selected booking"><h2>Tom Reyes</h2><p>Car and trailer</p>
+<p class="warn">Trailer length is missing. Measure it before boarding.</p><button class="primary">Record length</button>
+<dl><dt>Deck</dt><dd>1, center lane</dd><dt>Party</dt><dd>2 adults, 1 child</dd><dt>Arrived</dt><dd>13:38</dd><dt>Phone</dt><dd>020 7946 0118</dd></dl></aside>
+<script>
+// Views: approved, built, corrected. Set one as the fragment and reload.
+const view=location.hash.slice(1)||'approved';
+document.body.dataset.view=view;
+if(view==='built')document.getElementById('print').className='primary';
+[['Ana Duarte','Bicycle','1.8 m','2',1],['Noor Haddad','Car','4.2 m','1',1],['Samir Cole','Van','5.9 m','1',0],['Priya Nair','Car','4.6 m','1',1],
+['Tom Reyes','Car and trailer','','1',0],['Ife Bello','Motorcycle','2.1 m','3',1],['Jonas Weber','Motorhome','11.4 m','1',0],['Lena Fors','Car','4.4 m','1',1],['Owen Pryce','Van and trailer','10.8 m','1',0]]
+.forEach(([who,what,length,deck,boarded])=>{
+ const row=document.getElementById('rows').insertRow();
+ if(who==='Tom Reyes')row.className='selected';
+ [who,what,length||'Missing',deck].forEach((text,i)=>{const c=row.insertCell();c.textContent=text;if(i===2)c.className='length'});
+ const c=row.insertCell();c.className='state '+(boarded?'boarded':'waiting');
+ const word=document.createElement('span');word.textContent=boarded?'Boarded':'Waiting';c.append(word);
+});
+</script></html>
