@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Porter · Maintain notification preferences</title>
+<style>
+*{box-sizing:border-box}
+:root{--accent:#126256;--tint:#e1efea;--dark:#183c38}
+body{margin:0;color:#1d2d35;background:#edf1f3;font:16px/1.45 -apple-system,BlinkMacSystemFont,Arial,sans-serif}
+[hidden]{display:none!important}
+main,aside{max-width:820px;margin:24px auto}
+main{background:white;border-radius:12px;border:1px solid #d5ddde}
+header,.row,.line{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.line{justify-content:space-between}
+header{background:var(--dark);color:white;padding:15px 26px;border-radius:11px 11px 0 0}
+header b{font-size:19px;letter-spacing:-.4px}
+header span{font-size:14px}
+article{padding:24px 28px}
+h1,h2,p{margin:0}
+h1{font-size:26px;letter-spacing:-.6px}
+h2{font-size:17px}
+a{color:var(--accent)}
+fieldset{min-width:0;border:1px solid #b4c3c4;padding:16px;border-radius:8px;margin:12px 0}
+legend{font-weight:bold}
+h1,h2,p,button,label{overflow-wrap:anywhere}
+.row>*{min-width:0}
+p,small{color:#485b64}
+p{margin-top:7px}
+section{padding:14px 0;border-top:1px solid #dce3e4;margin-top:16px}
+small{display:block;font-size:14px}
+button,input,select{font:inherit;max-width:100%;accent-color:var(--accent)}
+button,input:not([type=checkbox],[type=radio]),select{background:white;border:1px solid #85979b;color:inherit;padding:8px 13px;border-radius:7px}
+button{color:var(--accent);font-weight:600;cursor:pointer}
+button.primary:hover{background:var(--dark);color:white}
+button:not(.primary):hover:not(:disabled){background:var(--tint);color:var(--dark)}
+button:disabled{opacity:.58;cursor:default}
+.primary{color:white;background:var(--accent);border-color:var(--accent)}
+:focus-visible{outline:3px solid #395bc3;outline-offset:3px}
+label{display:inline-block}
+input[type=checkbox]{width:17px;height:17px;vertical-align:middle}
+.note{background:var(--tint);color:var(--dark);padding:12px 15px;border-radius:6px;margin-block:14px}
+aside{padding:0 12px 22px;font-size:15px}
+aside h2{color:#435761;font-size:13px;text-transform:uppercase;letter-spacing:1px}
+aside .row,aside p{margin-top:12px}
+output,pre{display:block;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.5 Menlo,monospace;margin-top:12px}
+@media(max-width:600px){main,aside{margin:10px auto}article,header{padding:16px}.row,.line{gap:9px}}
+section label{font-weight:bold}section>div{flex:1;min-width:170px}small{margin-top:5px}
+</style>
+<main><header><b>Porter</b><span>Local example</span></header>
+<article><h1>Transfer notifications</h1><p>Studio Mac</p>
+<div id="settings"></div>
+<p class="note" role="status" id="status"></p></article></main>
+<aside aria-label="Exercise controls"><div class="line"><h2>Exercise controls</h2><button id="reset">Reset</button></div>
+<div class="row"><label>Implementation <select id="version"><option value="layered">Layered · original</option><option value="direct">Direct · original</option><option value="layered-sound">Layered · independent sound</option><option value="direct-sound" selected>Direct · independent sound</option><option value="stripped-sound">Removed too much (fault)</option></select></label>
+<label><input type="checkbox" id="locked"> Managed by administrator</label>
+<button id="complete">Deliver a transfer</button></div>
+<p>Switching implementation starts a fresh comparison. Changing management preserves the saved preferences. Delivery records events at the recipient.</p><pre id="report"></pre></aside>
+<script src="preference.js"></script>
+<script src="layered.js"></script>
+<script src="direct.js"></script>
+<script src="layered-sound.js"></script>
+<script src="direct-sound.js"></script>
+<script src="stripped-sound.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+$('reset').onclick=()=>location.reload();
+// The same host, store and recipient run all four implementations.
+let preferences, delivered, counts;
+function report(){
+ $('report').textContent='Saved · '+JSON.stringify(preferences).replaceAll(',',', ')+
+  '\nDeliveries · '+delivered+' · Notices · '+counts.notice+' · Sounds · '+counts.sound;
+}
+function render(){
+ const managed=$('locked').checked;
+ const container=$('settings');
+ const rows=versions[$('version').value](preferences,managed,save);
+ container.replaceChildren(...rows);
+ $('status').textContent=managed?'Managed by administrator. Settings cannot be changed here.':
+  ('sound' in preferences?'Turning notifications off silences sounds without changing your sound preference.':'Notifications include a sound.');
+ report();
+}
+function save(key,value){
+ if($('locked').checked||!(key in preferences)||(key==='sound'&&!preferences.notifications)){
+  render();
+  $('status').textContent='Change refused. Check the management and notification rules.';
+  return;
+ }
+ preferences[key]=value;
+ const focused=document.activeElement.id;
+ render();
+ if(focused)$(focused)?.focus();
+}
+function begin(){
+ preferences={notifications:true};
+ if($('version').value.endsWith('-sound'))preferences.sound=true;
+ delivered=0;counts={notice:0,sound:0};render();
+}
+$('version').onchange=begin;
+$('locked').onchange=render;
+$('complete').onclick=()=>{
+ delivered++;
+ if(preferences.notifications){
+  counts.notice++;
+  if(preferences.sound!==false)counts.sound++;
+ }
+ report();
+};
+begin();
+</script></html>

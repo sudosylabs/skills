@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Porter · Delivery and receipt</title>
+<style>
+*{box-sizing:border-box}
+:root{--accent:#126256;--tint:#e1efea;--dark:#183c38}
+body{margin:0;color:#1d2d35;background:#edf1f3;font:16px/1.45 -apple-system,BlinkMacSystemFont,Arial,sans-serif}
+[hidden]{display:none!important}
+main,aside{max-width:820px;margin:24px auto}
+main{background:white;border-radius:12px;border:1px solid #d5ddde}
+header,.row,.line{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.line{justify-content:space-between}
+header{background:var(--dark);color:white;padding:15px 26px;border-radius:11px 11px 0 0}
+header b{font-size:19px;letter-spacing:-.4px}
+header span{font-size:14px}
+article{padding:24px 28px}
+h1,h2,p{margin:0}
+h1{font-size:26px;letter-spacing:-.6px}
+h2{font-size:17px}
+p,small{color:#485b64}
+p{margin-top:7px}
+section{padding:14px 0;border-top:1px solid #dce3e4;margin-top:16px}
+small{display:block;font-size:14px}
+button,input,select{font:inherit;max-width:100%;accent-color:var(--accent)}
+button,input:not([type=checkbox],[type=radio]),select{background:white;border:1px solid #85979b;color:inherit;padding:8px 13px;border-radius:7px}
+button{color:var(--accent);font-weight:600;cursor:pointer}
+button:hover:not(:disabled){background:var(--tint);color:var(--dark)}
+button:disabled{opacity:.58;cursor:default}
+.primary{color:white;background:var(--accent);border-color:var(--accent)}
+:focus-visible{outline:3px solid #395bc3;outline-offset:3px}
+label{display:inline-block}
+input[type=checkbox]{width:17px;height:17px;vertical-align:middle}
+.note{background:var(--tint);color:var(--dark);padding:12px 15px;border-radius:6px;margin-block:14px}
+aside{padding:0 12px 22px;font-size:15px}
+aside h2{color:#435761;font-size:13px;text-transform:uppercase;letter-spacing:1px}
+aside .row,aside p{margin-top:12px}
+output,pre{display:block;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.5 Menlo,monospace;margin-top:12px}
+@media(max-width:600px){main,aside{margin:10px auto}article,header{padding:16px}.row,.line{gap:9px}}
+progress{accent-color:var(--accent);height:18px;width:100%}#detail p{margin-bottom:16px}
+</style>
+<main><header><b>Porter</b><span>Local example</span></header>
+<article><div class="line"><h1>Archive.zip</h1><button id="hide">Hide details</button></div>
+<p>100 MB　 ·　 To Office</p>
+<p class="note" role="status" id="state"></p>
+<div id="detail"><progress aria-label="Acknowledged megabytes" id="bar" max="100" value="0"></progress><p id="amount"></p>
+<div class="row"><button class="primary" id="send">Send request</button><button id="retry">Check delivery</button><button id="resume">Reconnect</button><button id="another">Start a new offer</button></div></div></article></main>
+<aside aria-label="Exercise controls"><div class="line"><h2>Exercise controls</h2><button id="reset">Reset</button></div>
+<p>Move one simulated delivery forward. Transfer samples can overlap. Events on Office are independent of what the sender has heard.</p>
+<div class="row"><button id="approve">Approve</button><button id="decline">Decline</button><button id="first">Transmit 0–60</button><button id="repeat">Repeat 40–60</button><button id="rest">Transmit 60–100</button></div>
+<div class="row"><button id="lose">Lose connection</button><button id="verify">Verify and save</button><button id="receipt">Deliver receipt</button><button id="discard">Lose receipt</button></div>
+<div class="row"><button id="reject">Close offer without saving or replying</button>
+<label><input id="unavailable" type="checkbox"> Lookup unavailable</label></div>
+<p>A new offer has a new identity and needs fresh approval. Sending again after an unconfirmed save can produce a second copy.</p>
+<section><h2>Office · receiver</h2><output id="receiver"></output></section></aside>
+<script>
+const $=id=>document.getElementById(id);
+$('reset').onclick=()=>location.reload();
+// Each integer identifies one distinct MB in this synthetic file.
+const chunks=new Set(), library=new Map();
+const closed=new Set();
+let serial=17;
+const identity=()=>'offer-'+serial;
+function beginAnother(){
+ serial++;chunks.clear();traffic=reported=0;pendingReceipt=false;
+ phase='ready';present();
+}
+let phase='ready', online=true, traffic=0, reported=0, pendingReceipt=false;
+function present(){
+ const id=identity();
+ const text={
+  ready:'Ready to request approval',pending:'Waiting for approval from Office',
+  declined:'Office declined the request',sending:'Sending to Office',
+  verifying:'100% uploaded · Waiting for verification and receipt',
+  checking:'Checking the existing delivery with Office…',
+  unknown:'Couldn’t confirm delivery. Check before sending again.',
+  unresolved:'Office could not confirm the outcome. A new offer could create another copy.',
+  absent:'Office closed this offer without saving a file. You can start a new offer.',
+  delivered:'Delivered to Office'
+ };
+ $('state').textContent=online?text[phase]:'Connection lost · '+(reported===100?'Delivery unconfirmed':'Upload interrupted');
+ $('amount').textContent=reported+' of 100 MB acknowledged · '+traffic+' MB transmitted';
+ $('bar').value=reported;
+ $('send').hidden=phase!=='ready';
+ $('resume').hidden=online;
+ $('retry').hidden=!['unknown','unresolved'].includes(phase)||!online;
+ $('another').hidden=!['absent','unresolved','unknown'].includes(phase);
+ $('another').textContent=phase==='absent'?'Start a new offer':'Prepare another offer · possible duplicate';
+ $('approve').disabled=$('decline').disabled=phase!=='pending';
+ $('first').disabled=!online||phase!=='sending'||chunks.size>0;
+ $('repeat').disabled=$('rest').disabled=!online||phase!=='sending'||chunks.size!==60;
+ $('verify').disabled=chunks.size!==100||library.has(id)||closed.has(id);
+ $('reject').disabled=$('verify').disabled||!online;
+ $('receipt').disabled=!online||!pendingReceipt;
+ $('discard').disabled=!online||!['verifying','checking'].includes(phase)||!pendingReceipt;
+ $('lose').disabled=!online||!['sending','verifying','checking'].includes(phase);
+ $('receiver').textContent='Unique data · '+chunks.size+' MB\nFiles available · '+library.size+
+  [...library].map(([key,name])=>'\n'+key+' · '+name).join('')+
+  '\n'+id+' · '+(closed.has(id)?'Closed without saving':library.has(id)?'Saved':'No saved result yet')+
+  '\nReceipt queued · '+(pendingReceipt?'Yes':'No');
+}
+function transmit(from,end){
+ traffic+=end-from;
+ for(let i=from;i<end;i++)chunks.add(i);
+ reported=chunks.size;
+ if(reported===100)phase='verifying';
+ present();
+}
+$('send').onclick=()=>{phase='pending';present()};
+$('approve').onclick=()=>{phase='sending';present()};
+$('decline').onclick=()=>{phase='declined';present()};
+$('first').onclick=()=>transmit(0,60);
+$('repeat').onclick=()=>transmit(40,60);
+$('rest').onclick=()=>transmit(60,100);
+$('verify').onclick=()=>{
+ library.set(identity(),library.size?'Archive ('+(library.size+1)+').zip':'Archive.zip');
+ pendingReceipt=true;present();
+};
+$('reject').onclick=()=>{closed.add(identity());phase='unknown';present()};
+$('another').onclick=beginAnother;
+$('lose').onclick=()=>{online=false;present()};
+$('resume').onclick=()=>{online=true;present()};
+$('receipt').onclick=()=>{pendingReceipt=false;phase='delivered';present()};
+$('discard').onclick=()=>{pendingReceipt=false;phase='unknown';present()};
+$('retry').onclick=()=>{
+ const id=identity();
+ if($('unavailable').checked)phase='unresolved';
+ else if(closed.has(id))phase='absent';
+ else if(library.has(id)){pendingReceipt=true;phase='checking'}
+ else phase='unresolved';
+ present();
+};
+$('hide').onclick=()=>{
+ $('detail').hidden=!$('detail').hidden;
+ $('hide').textContent=$('detail').hidden?'Show details':'Hide details';
+};
+present();
+</script></html>

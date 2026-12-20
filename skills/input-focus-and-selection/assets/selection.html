@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Porter · Focus and selection</title>
+<style>
+*{box-sizing:border-box}
+:root{--accent:#126256;--tint:#e1efea;--dark:#183c38}
+body{margin:0;color:#1d2d35;background:#edf1f3;font:16px/1.45 -apple-system,BlinkMacSystemFont,Arial,sans-serif}
+[hidden]{display:none!important}
+main,aside{max-width:820px;margin:24px auto}
+main{background:white;border-radius:12px;border:1px solid #d5ddde}
+header,.row,.line{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.line{justify-content:space-between}
+header{background:var(--dark);color:white;padding:15px 26px;border-radius:11px 11px 0 0}
+header b{font-size:19px;letter-spacing:-.4px}
+header span{font-size:14px}
+article{padding:24px 28px}
+h1,h2,p{margin:0}
+h1{font-size:26px;letter-spacing:-.6px}
+h2{font-size:17px}
+p,small{color:#485b64}
+p{margin-top:7px}
+section{padding:14px 0;border-top:1px solid #dce3e4;margin-top:16px}
+small{display:block;font-size:14px}
+button,input,select{font:inherit;max-width:100%;accent-color:var(--accent)}
+button,input:not([type=checkbox],[type=radio]),select{background:white;border:1px solid #85979b;color:inherit;padding:8px 13px;border-radius:7px}
+button{color:var(--accent);font-weight:600;cursor:pointer}
+button:hover:not(:disabled){background:var(--tint);color:var(--dark)}
+button:disabled{opacity:.58;cursor:default}
+.primary{color:white;background:var(--accent);border-color:var(--accent)}
+:focus-visible{outline:3px solid #395bc3;outline-offset:3px}
+label{display:inline-block}
+input[type=checkbox]{width:17px;height:17px;vertical-align:middle}
+.note{background:var(--tint);color:var(--dark);padding:12px 15px;border-radius:6px;margin-block:14px}
+aside{padding:0 12px 22px;font-size:15px}
+aside h2{color:#435761;font-size:13px;text-transform:uppercase;letter-spacing:1px}
+aside .row,aside p{margin-top:12px}
+output,pre{display:block;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.5 Menlo,monospace;margin-top:12px}
+@media(max-width:600px){main,aside{margin:10px auto}article,header{padding:16px}.row,.line{gap:9px}}
+#drop{border:1px dashed #47736f;border-radius:8px;padding:12px;margin-top:16px}
+#drop.over{background:var(--tint);box-shadow:inset 0 0 0 2px var(--accent)}
+#rows{display:grid;gap:7px}#rows button{text-align:left;color:var(--dark);font-weight:500;border-color:transparent}
+#rows button:before{content:'□';margin-right:12px}
+#rows [aria-checked=true]{background:var(--tint)}
+#rows [aria-checked=true]:before{content:'✓'}
+</style>
+<main><header><b>Porter</b><span>Local example</span></header>
+<article><h1>Choose files for Office</h1>
+<p>Arrow keys move focus. Space toggles a file. Shift + arrow selects a range.</p>
+<section><div id="rows" role="group" aria-label="Files"></div></section>
+<div class="note" id="preview"></div>
+<div class="line"><button id="inspect">Preview current file</button><button class="primary" id="send">Send request</button></div>
+<div id="drop">Or drag a checked file here to request delivery of the selection to Office.</div></article></main>
+<aside aria-label="Exercise controls"><div class="line"><h2>Exercise controls</h2><button id="reset">Reset</button></div>
+<div class="row"><button id="sort">Reverse order</button><label><input id="instant" type="checkbox" checked> Preview on focus</label></div>
+<p>Use R on a file to refresh without moving keyboard focus to the controls. Office receives a request, never the files themselves.</p><output id="out">Office inbox empty</output></aside>
+<script>
+const $=id=>document.getElementById(id);
+$('reset').onclick=()=>location.reload();
+const names=['Report.pdf','Invoice.pdf','Photos.zip','Notes.txt'];
+const chosen=new Set([names[0],names[2]]);
+const inbox=[];
+let current=names[0], anchor=current;
+function preview(){ $('preview').textContent='Local preview · '+current }
+function paint(){
+ for(const el of $('rows').children){
+  el.setAttribute('aria-checked',String(chosen.has(el.dataset.name)));
+  el.draggable=chosen.has(el.dataset.name);
+  el.tabIndex=el.dataset.name===current?0:-1;
+ }
+ $('send').textContent='Send request for '+chosen.size+(chosen.size===1?' file':' files');
+ $('send').disabled=!chosen.size;
+}
+function toggle(name){
+ if(chosen.has(name))chosen.delete(name);else chosen.add(name);
+ anchor=current=name;paint();
+}
+function reverse(){
+ names.reverse();
+ for(const name of names)$('rows').append(document.getElementById(name));
+ paint();
+}
+for(const name of names){
+ const item=document.createElement('button');
+ item.id=item.dataset.name=name;item.textContent=name;item.setAttribute('role','checkbox');
+ item.onfocus=()=>{current=name;paint();if($('instant').checked)preview()};
+ item.onclick=()=>{toggle(name);if($('instant').checked)preview()};
+ item.onkeydown=e=>{
+  if(e.key.toLowerCase()==='r'){e.preventDefault();reverse();$(current).focus();return}
+  if(!['ArrowDown','ArrowUp'].includes(e.key))return;
+  e.preventDefault();
+  const next=names[names.indexOf(name)+(e.key==='ArrowDown'?1:-1)];
+  if(!next)return;
+  if(e.shiftKey){
+   const ends=[names.indexOf(anchor),names.indexOf(next)];
+   chosen.clear();
+   for(const n of names.slice(Math.min(...ends),Math.max(...ends)+1))chosen.add(n);
+  }else anchor=next;
+  $(next).focus();
+ };
+ $('rows').append(item);
+}
+$('sort').onclick=reverse;
+$('inspect').onclick=preview;
+function request(files){
+ inbox.push(files);
+ $('out').textContent=inbox.map((batch,i)=>'Request '+(i+1)+' · '+batch.join(', ')).join('\n');
+}
+$('send').onclick=()=>request([...chosen]);
+let batch=null;
+function resetDrop(){
+ batch=null;
+ $('drop').textContent='Or drag a checked file here to request delivery of the selection to Office.';
+ $('drop').classList.remove('over');
+}
+$('rows').ondragstart=e=>{
+ if(!chosen.has(e.target.dataset.name)){e.preventDefault();return}
+ batch=[...chosen];
+ e.dataTransfer.setData('application/x-porter-example','selection');
+ e.dataTransfer.effectAllowed='copy';
+ $('drop').textContent='Request delivery to Office · '+batch.join(', ');
+};
+$('drop').ondragover=e=>{
+ if(!batch)return;
+ e.preventDefault();e.dataTransfer.dropEffect='copy';$('drop').classList.add('over');
+};
+$('drop').ondragleave=()=>$('drop').classList.remove('over');
+$('drop').ondrop=e=>{
+ e.preventDefault();
+ if(batch)request(batch);
+ resetDrop();
+};
+document.addEventListener('dragend',resetDrop);
+paint();preview();
+</script></html>

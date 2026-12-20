@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Field notes · mobile preferences</title>
+<style>
+* { box-sizing: border-box }
+body,h1,h2,h3,p,figure { margin: 0 }
+body { font: 16px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif }
+body { color:#282339; background:#f8f6fb; font-size:16px }
+main { margin:auto; max-width:480px; padding:22px; --gap:4px }
+nav,section,.row,.foot { display:flex; align-items:center; gap:12px }
+nav { color:#654098; font-weight:600; font-size:15px }
+nav span { font-size:23px }
+h1 { margin:20px 0 25px; font-size:30px; letter-spacing:-.7px }
+h2 { font-size:14px; font-weight:650; color:#684797; margin-bottom:8px }
+section { padding:18px 0; align-items:flex-start }
+section + section { border-top:1px solid #ded9e7 }
+b { font-size:17px; line-height:24px; font-weight:600 }
+p { margin-top:var(--gap); font-size:15px; color:#5f586e; line-height:21px }
+i { flex:none; width:45px; height:26px; border-radius:20px; margin-left:auto; background:#685098; padding:3px; display:flex; justify-content:end }
+i:after { content:''; width:20px; border-radius:50%; background:white }
+i.off { background:#797582; justify-content:start }
+.row { justify-content:space-between; padding:17px 0; border-top:1px solid #ded9e7 }
+.row span { color:#634590 }
+.foot { padding:16px; background:#eee8f5; color:#594372; border-radius:12px; font-size:14px; margin:22px 0 }
+#center:target ~ main section { align-items:center }
+#even:target ~ main section { --gap:16px }
+</style>
+</head>
+<body>
+<span id="center" hidden></span><span id="even" hidden></span>
+<main>
+  <nav><span>‹</span> Field notes</nav>
+  <h1>Recording</h1>
+  <h2>During a recording</h2>
+  <section><div><b>Keep screen awake</b><p>Keep the timer visible.</p></div><i role="img" aria-label="On"></i></section>
+  <section><div><b>Mark long pauses</b><p>Add a marker after ten seconds of silence so you can find breaks when reviewing interviews.</p></div><i role="img" aria-label="On"></i></section>
+  <section><div><b>Include location</b><p>Anyone you share the recording with can see where it was made.</p></div><i class="off" role="img" aria-label="Off"></i></section>
+  <div class="row"><b>Audio quality</b><span>High　›</span></div>
+  <div class="row"><b>Microphone</b><span>Built-in　›</span></div>
+  <div class="foot">About 18 hours of recording time left at this quality.</div>
+</main>
+</body>
+</html>

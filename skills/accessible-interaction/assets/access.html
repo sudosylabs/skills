@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Field notes · Alternative paths</title>
+<style>
+*{box-sizing:border-box}
+:root{--accent:#28544f;--tint:#f4e8d1;--dark:#183d41}
+body{margin:0;color:#1d2d35;background:#edf1f3;font:16px/1.45 -apple-system,BlinkMacSystemFont,Arial,sans-serif}
+[hidden]{display:none!important}
+main,aside{max-width:820px;margin:24px auto}
+main{background:white;border-radius:12px;border:1px solid #d5ddde}
+header,.row,.line{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.line{justify-content:space-between}
+header{background:var(--dark);color:white;padding:15px 26px;border-radius:11px 11px 0 0}
+header b{font-size:19px;letter-spacing:-.4px}
+header span{font-size:14px}
+article{padding:24px 28px}
+h1,h2,p{margin:0}
+h1{font-size:26px;letter-spacing:-.6px}
+h2{font-size:17px}
+a{color:var(--accent)}
+fieldset{min-width:0;border:1px solid #b4c3c4;padding:16px;border-radius:8px;margin:12px 0}
+legend{font-weight:bold}
+h1,h2,p,button,label{overflow-wrap:anywhere}
+.row>*{min-width:0}
+p,small{color:#485b64}
+p{margin-top:7px}
+section{padding:14px 0;border-top:1px solid #dce3e4;margin-top:16px}
+small{display:block;font-size:14px}
+button,input,select{font:inherit;max-width:100%;accent-color:var(--accent)}
+button,input:not([type=checkbox],[type=radio]),select{background:white;border:1px solid #85979b;color:inherit;padding:8px 13px;border-radius:7px}
+button{color:var(--accent);font-weight:600;cursor:pointer}
+button.primary:hover{background:var(--dark);color:white}
+button:not(.primary):hover:not(:disabled){background:var(--tint);color:var(--dark)}
+button:disabled{opacity:.58;cursor:default}
+.primary{color:white;background:var(--accent);border-color:var(--accent)}
+:focus-visible{outline:3px solid #395bc3;outline-offset:3px}
+label{display:inline-block}
+input[type=checkbox]{width:17px;height:17px;vertical-align:middle}
+.note{background:var(--tint);color:var(--dark);padding:12px 15px;border-radius:6px;margin-block:14px}
+aside{padding:0 12px 22px;font-size:15px}
+aside h2{color:#435761;font-size:13px;text-transform:uppercase;letter-spacing:1px}
+aside .row,aside p{margin-top:12px}
+output,pre{display:block;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.5 Menlo,monospace;margin-top:12px}
+@media(max-width:600px){main,aside{margin:10px auto}article,header{padding:16px}.row,.line{gap:9px}}
+main{background:#fffcf5}#viewport{overflow:auto;padding:6px;margin-top:8px}#viewport.crop{max-width:320px}#viewport.crop #wide{min-width:640px}#local{max-width:245px;overflow-wrap:anywhere}#distant{max-width:270px;overflow-wrap:anywhere}#name{width:174px}
+#track{position:relative;margin:20px 22px;background:#d1e6df;height:54px;border-radius:10px}
+#flag{position:absolute;top:6px;width:62px;padding:8px;touch-action:none;transform:translateX(-50%);background:var(--dark);color:white}
+#number{width:72px}#digits{font:24px Menlo,monospace;color:#173d3d}
+</style>
+<main><header><b>Field notes</b><span>Local example</span></header>
+<article><h1>Recording preferences</h1>
+<section><h2>Save a name</h2>
+<div id="viewport"><div class="line" id="wide">
+<div><label for="name">Device name</label>
+<div class="row"><input id="name" value="Studio"><button id="save">Save</button></div>
+<p id="local" role="status"></p></div>
+<p id="distant" role="status"></p>
+</div></div></section>
+<section><h2>First call · marker</h2>
+<p>Drag the flag or adjust whole seconds. A move changes only the position.</p>
+<div id="track"><button type="button" aria-label="Move marker" id="flag"></button></div>
+<div class="row"><button id="minus" aria-label="Subtract one second">−1 s</button>
+<label>Seconds <input id="number" type="number" min="0" max="60" value="18"></label>
+<button id="plus" aria-label="Add one second">+1 s</button>
+<button id="move">Move</button><button id="cancel">Discard</button><button id="undo">Undo</button></div>
+<p id="result" role="status"></p></section>
+<section><h2>Pair a recorder</h2>
+<div class="row"><button id="code">Show practice code</button><button id="replace" hidden>Get another code</button></div>
+<div role="status"><p id="digits"></p><span id="spoken" style="position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden"></span></div><p id="expires"></p></section>
+<section><h2>Requests</h2><p id="alert" role="status"></p><button id="review" hidden>Review request</button><p id="sender"></p></section></article></main>
+<aside aria-label="Exercise controls"><div class="line"><h2>Exercise controls</h2><button id="reset">Reset</button></div>
+<div class="row"><label><input id="crop" type="checkbox" checked> Narrow view</label><label><input id="far" type="checkbox"> Distant result</label><label><input type="checkbox" id="fail"> Save fails</label></div>
+<div class="row"><button id="expire" disabled>Expire code</button><label><input type="checkbox" id="sound"> Play short tone</label><label><input type="checkbox" id="only"> Tone only (fault)</label><button id="arrive">Incoming request</button></div>
+<p>The narrow view scrolls horizontally to illustrate separation. The tone is optional. Codes are fictional. Expiry is controlled here.</p><pre id="facts"></pre></aside>
+<script>
+const $=id=>document.getElementById(id);
+$('reset').onclick=()=>location.reload();
+let saved='Studio',seconds=18,grip=null,codeIndex=-1,valid=false,waiting=false;
+const moves=[];
+function inspect(){
+ $('facts').textContent='Stored · '+saved+' · Marker '+seconds+' s · Undo entries '+moves.length+
+  '\nCode '+(valid?'valid':'inactive')+' · Pending requests '+Number(waiting);
+}
+function crop(){
+ $('viewport').classList.toggle('crop',$('crop').checked);
+}
+crop();$('crop').onchange=crop;
+$('save').onclick=()=>{
+ const name=$('name').value.trim(), ok=name&&!$('fail').checked;
+ if(ok)saved=name;
+ const message=!name?'Enter a name.':ok?'Saved “'+saved+'”.':'Save failed. Your edit remains. Try Save again.';
+ $('distant').textContent=$('far').checked?message:'';
+ $('local').textContent=$('far').checked?'':message;
+ inspect();
+};
+$('name').oninput=()=>{
+ $('local').textContent=$('name').value===saved?'':'Unsaved changes.';
+ $('distant').textContent='';
+};
+const flag=$('flag'),field=$('number'),track=$('track');
+function draw(t){flag.textContent=t+' s';flag.style.left=t/60*100+'%'}
+function controls(){
+ const dirty=field.valueAsNumber!==seconds;
+ flag.disabled=dirty;
+ $('undo').disabled=dirty||!!grip||!moves.length;
+ for(const id of ['number','minus','plus','move','cancel'])$(id).disabled=!!grip;
+}
+function settle(next,message){
+ seconds=next;field.value=next;draw(next);controls();inspect();
+ $('result').textContent=message+' · First call at '+seconds+' seconds.';
+}
+function commit(n){
+ if(!Number.isInteger(n)||n<0||n>60){$('result').textContent='Enter a whole second from 0 to 60.';field.focus();return}
+ if(n!==seconds)moves.push(seconds);
+ settle(n,'Position confirmed');
+}
+function draft(){
+ controls();
+ $('result').textContent=field.valueAsNumber===seconds?'Current position.':'Move or discard your pending change.';
+}
+field.oninput=draft;
+for(const [id,delta] of [['plus',1],['minus',-1]]){
+ $(id).onclick=()=>{field.value=Math.max(0,Math.min(60,(field.valueAsNumber||0)+delta));draft()};
+}
+$('move').onclick=()=>commit(field.valueAsNumber);
+$('cancel').onclick=()=>settle(seconds,'Draft discarded');
+$('undo').onclick=()=>settle(moves.pop(),'Move undone');
+function candidate(e){
+ const r=track.getBoundingClientRect();
+ const delta=e.clientX-grip.start;
+ if(Math.abs(delta)<2)return seconds;
+ if(delta<0&&e.clientX<=r.left+1)return 0;
+ if(delta>0&&e.clientX>=r.right-1)return 60;
+ return Math.round(Math.max(0,Math.min(60,seconds+60*delta/r.width)));
+}
+flag.onpointerdown=e=>{
+ if(grip||e.button!==0)return;
+ grip={id:e.pointerId,start:e.clientX};flag.setPointerCapture(e.pointerId);controls();
+};
+flag.onpointermove=e=>{if(grip?.id===e.pointerId)draw(candidate(e))};
+function abandon(){
+ if(!grip)return;
+ const id=grip.id;grip=null;
+ if(flag.hasPointerCapture(id))flag.releasePointerCapture(id);
+ settle(seconds,'Canceled');
+}
+flag.onpointerup=e=>{
+ if(grip?.id!==e.pointerId)return;
+ const r=track.getBoundingClientRect();
+ if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom){abandon();return}
+ const value=candidate(e);grip=null;commit(value);
+};
+flag.onlostpointercapture=flag.onpointercancel=window.onblur=abandon;
+flag.onclick=e=>{if(e.detail===0)field.focus()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')abandon()});
+settle(18,'Ready');
+function issue(){
+ codeIndex++;valid=true;
+ const value=String((41728+codeIndex*6137)%1000000).padStart(6,'0');
+ $('digits').textContent=value.slice(0,3)+' '+value.slice(3);
+ $('digits').setAttribute('aria-hidden','true');
+ $('spoken').textContent='Practice code '+value.split('').join(' ');
+ $('expires').textContent='Practice code · valid until the expiry event.';
+ $('expire').disabled=false;$('code').hidden=true;$('replace').hidden=false;
+ $('replace').focus();inspect();
+}
+$('code').onclick=$('replace').onclick=issue;
+$('expire').onclick=()=>{
+ valid=false;$('digits').removeAttribute('aria-hidden');$('spoken').textContent='';$('digits').textContent='Code expired';
+ $('expires').textContent='Get another code to continue.';$('expire').disabled=true;inspect();
+};
+function reveal(){
+ $('alert').textContent=waiting&&!$('only').checked?'Office requests a recording.':'';
+ $('review').hidden=!waiting||$('only').checked;
+ $('sender').textContent='';
+}
+$('only').onchange=reveal;
+$('arrive').onclick=()=>{
+ waiting=true;reveal();inspect();
+ if($('sound').checked){
+  const audio=new AudioContext(),tone=audio.createOscillator(),gain=audio.createGain();
+  gain.gain.value=.035;tone.connect(gain);gain.connect(audio.destination);
+  tone.onended=()=>audio.close();tone.start();tone.stop(audio.currentTime+.18);
+ }
+};
+$('review').onclick=()=>{$('sender').textContent='Office · Marsh at dawn · Awaiting your decision.'};
+inspect();
+</script></html>

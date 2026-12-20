@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="478" viewBox="0 0 1080 478" font-family="Arial, Helvetica, sans-serif" role="img" aria-labelledby="title description">
+<title id="title">Which request will you allow?</title>
+<desc id="description">Two requests have identical actions. The right variant adds one enclosure per request. All text and controls stay in place.</desc>
+  <rect x="0" y="0" width="1080" height="478" rx="0" fill="#F1F5F6" stroke="none" stroke-width="1"/>
+  <text x="24" y="43" font-size="25" font-weight="700" fill="#192832" text-anchor="start">Which request will you allow?</text>
+  <text x="1056" y="42" font-size="16" font-weight="700" fill="#00695E" text-anchor="end">04b</text>
+<g id="panel-A" transform="translate(24 68)">
+  <rect x="0" y="0" width="504" height="332" rx="12" fill="#FFFFFF" stroke="#CFDBE0" stroke-width="1"/>
+  <text x="22" y="39" font-size="20" font-weight="700" fill="#192832" text-anchor="start">Incoming requests</text>
+  <text x="36" y="89" font-size="18" font-weight="700" fill="#192832" text-anchor="start">Alex’s laptop</text>
+  <text x="36" y="113" font-size="16" font-weight="400" fill="#465C68" text-anchor="start">4 files · 182 MB</text>
+  <rect x="278" y="128" width="94" height="34" rx="7" fill="#FFFFFF" stroke="#A4B5BE" stroke-width="1"/>
+  <text x="325" y="150" font-size="15" font-weight="700" fill="#192832" text-anchor="middle">Decline</text>
+  <rect x="382" y="128" width="86" height="34" rx="7" fill="#00695E" stroke="#00695E" stroke-width="1"/>
+  <text x="425" y="150" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">Allow</text>
+  <text x="36" y="223" font-size="18" font-weight="700" fill="#192832" text-anchor="start">Office computer</text>
+  <text x="36" y="247" font-size="16" font-weight="400" fill="#465C68" text-anchor="start">2 files · 64 MB</text>
+  <rect x="278" y="262" width="94" height="34" rx="7" fill="#FFFFFF" stroke="#A4B5BE" stroke-width="1"/>
+  <text x="325" y="284" font-size="15" font-weight="700" fill="#192832" text-anchor="middle">Decline</text>
+  <rect x="382" y="262" width="86" height="34" rx="7" fill="#00695E" stroke="#00695E" stroke-width="1"/>
+  <text x="425" y="284" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">Allow</text>
+  <text x="2" y="368" font-size="16" font-weight="700" fill="#00695E" text-anchor="start">A</text>
+  <text x="27" y="368" font-size="16" font-weight="400" fill="#465C68" text-anchor="start">Position alone</text>
+</g>
+<g id="panel-B" transform="translate(552 68)">
+  <rect x="0" y="0" width="504" height="332" rx="12" fill="#FFFFFF" stroke="#CFDBE0" stroke-width="1"/>
+  <text x="22" y="39" font-size="20" font-weight="700" fill="#192832" text-anchor="start">Incoming requests</text>
+  <rect x="18" y="58" width="468" height="120" rx="9" fill="none" stroke="#90A7B3" stroke-width="1.5"/>
+  <text x="36" y="89" font-size="18" font-weight="700" fill="#192832" text-anchor="start">Alex’s laptop</text>
+  <text x="36" y="113" font-size="16" font-weight="400" fill="#465C68" text-anchor="start">4 files · 182 MB</text>
+  <rect x="278" y="128" width="94" height="34" rx="7" fill="#FFFFFF" stroke="#A4B5BE" stroke-width="1"/>
+  <text x="325" y="150" font-size="15" font-weight="700" fill="#192832" text-anchor="middle">Decline</text>
+  <rect x="382" y="128" width="86" height="34" rx="7" fill="#00695E" stroke="#00695E" stroke-width="1"/>
+  <text x="425" y="150" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">Allow</text>
+  <rect x="18" y="192" width="468" height="120" rx="9" fill="none" stroke="#90A7B3" stroke-width="1.5"/>
+  <text x="36" y="223" font-size="18" font-weight="700" fill="#192832" text-anchor="start">Office computer</text>
+  <text x="36" y="247" font-size="16" font-weight="400" fill="#465C68" text-anchor="start">2 files · 64 MB</text>
+  <rect x="278" y="262" width="94" height="34" rx="7" fill="#FFFFFF" stroke="#A4B5BE" stroke-width="1"/>
+  <text x="325" y="284" font-size="15" font-weight="700" fill="#192832" text-anchor="middle">Decline</text>
+  <rect x="382" y="262" width="86" height="34" rx="7" fill="#00695E" stroke="#00695E" stroke-width="1"/>
+  <text x="425" y="284" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">Allow</text>
+  <text x="2" y="368" font-size="16" font-weight="700" fill="#00695E" text-anchor="start">B</text>
+  <text x="27" y="368" font-size="16" font-weight="400" fill="#465C68" text-anchor="start">A boundary around each decision</text>
+</g>
+</svg>

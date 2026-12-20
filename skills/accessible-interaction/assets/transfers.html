@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paperjet · Which transfer receives the command?</title>
+<style>
+*{box-sizing:border-box}
+:root{--accent:#006955;--tint:#e1f1ef;--dark:#193b3c}
+body{margin:0;color:#1d2d35;background:#edf1f3;font:16px/1.45 -apple-system,BlinkMacSystemFont,Arial,sans-serif}
+[hidden]{display:none!important}
+main,aside{max-width:820px;margin:24px auto}
+main{background:white;border-radius:12px;border:1px solid #d5ddde}
+header,.row,.line{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.line{justify-content:space-between}
+header{background:var(--dark);color:white;padding:15px 26px;border-radius:11px 11px 0 0}
+header b{font-size:19px;letter-spacing:-.4px}
+header span{font-size:14px}
+article{padding:24px 28px}
+h1,h2,p{margin:0}
+h1{font-size:26px;letter-spacing:-.6px}
+h2{font-size:17px}
+a{color:var(--accent)}
+fieldset{min-width:0;border:1px solid #b4c3c4;padding:16px;border-radius:8px;margin:12px 0}
+legend{font-weight:bold}
+h1,h2,p,button,label{overflow-wrap:anywhere}
+.row>*{min-width:0}
+p,small{color:#485b64}
+p{margin-top:7px}
+section{padding:14px 0;border-top:1px solid #dce3e4;margin-top:16px}
+small{display:block;font-size:14px}
+button,input,select{font:inherit;max-width:100%;accent-color:var(--accent)}
+button,input:not([type=checkbox],[type=radio]),select{background:white;border:1px solid #85979b;color:inherit;padding:8px 13px;border-radius:7px}
+button{color:var(--accent);font-weight:600;cursor:pointer}
+button.primary:hover{background:var(--dark);color:white}
+button:not(.primary):hover:not(:disabled){background:var(--tint);color:var(--dark)}
+button:disabled{opacity:.58;cursor:default}
+.primary{color:white;background:var(--accent);border-color:var(--accent)}
+:focus-visible{outline:3px solid #395bc3;outline-offset:3px}
+label{display:inline-block}
+input[type=checkbox]{width:17px;height:17px;vertical-align:middle}
+.note{background:var(--tint);color:var(--dark);padding:12px 15px;border-radius:6px;margin-block:14px}
+aside{padding:0 12px 22px;font-size:15px}
+aside h2{color:#435761;font-size:13px;text-transform:uppercase;letter-spacing:1px}
+aside .row,aside p{margin-top:12px}
+output,pre{display:block;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.5 Menlo,monospace;margin-top:12px}
+@media(max-width:600px){main,aside{margin:10px auto}article,header{padding:16px}.row,.line{gap:9px}}
+.merged span{display:block}.merged .amount{font-weight:400}.merged .track{height:8px;background:#d3dede;padding:0;overflow:hidden}.track i{display:block;height:100%;background:var(--accent)}
+progress{height:12px;width:100%;accent-color:var(--accent);margin:10px 0}
+#list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:22px}
+.merged{display:block;width:100%;text-align:left;background:#f2f7f6}.merged h2{color:#193b3c}.merged span{display:block;padding:9px 0}#list section{min-width:0}select{width:100%}
+</style>
+<main><header><b>Paperjet</b><span>Local example</span></header>
+<article><h1>Active transfers</h1>
+<div id="list"></div>
+<p id="notice" role="status" class="note">Choose a transfer to inspect it.</p></article></main>
+<aside aria-label="Exercise controls"><div class="line"><h2>Exercise controls</h2><button id="reset">Reset</button></div>
+<div class="row"><label>Representation <select id="mode"><option value="combined">Combined · faulty default</option><option value="pieces">Fragmented</option><option selected value="grouped">Grouped commands</option></select></label>
+<button id="advance">Advance 5%</button></div>
+<p>Only simulated transfers are affected. Compare the exposed names, the action you expect and the resulting job. Switching the representation starts over.</p>
+<pre id="audit"></pre></aside>
+<script>
+const $=id=>document.getElementById(id);
+$('reset').onclick=()=>location.reload();
+const jobs=['Office','Laptop'];
+let running,amount,details;
+function update(){
+ jobs.forEach((name,i)=>{
+  $('amount'+i).textContent=running[i]?'Sending · '+amount[i]+'%':'Stopped at '+amount[i]+'%';
+  const meter=$('meter'+i);
+  if(meter.tagName==='PROGRESS')meter.value=amount[i];
+  else meter.style.width=amount[i]+'%';
+  const merged=$('title'+i).closest('button');
+  if(merged)merged.setAttribute('aria-label','Field notes.pdf to '+name+' · '+$('amount'+i).textContent);
+ });
+ $('audit').textContent='Last inspected · '+(details??'None')+'\n'+jobs.map((name,i)=>name+' · '+(running[i]?'Active':'Stopped')+' · '+amount[i]+'%').join('\n');
+}
+function start(){
+ running=[true,true];amount=[64,25];details=null;
+ $('list').replaceChildren();$('notice').textContent='Choose a transfer to inspect it.';
+ const mode=$('mode').value;
+ jobs.forEach((name,i)=>{
+  const title='Field notes.pdf to '+name;
+  const row=document.createElement('section');
+  row.innerHTML='<h2 id="title'+i+'">'+title+'</h2><p id="amount'+i+'"></p><progress id="meter'+i+'" max="100"></progress>';
+  const commands=document.createElement('div');
+  commands.className='row';
+  const inspect=document.createElement('button'),stop=document.createElement('button');
+  inspect.textContent='Details';stop.textContent='Stop';
+  inspect.onclick=()=>{
+   details=name;
+   $('notice').textContent=title+' · 50 MB · '+(running[i]?'Sending':'Stopped');
+   update();
+  };
+  stop.onclick=()=>{
+   running[i]=false;stop.disabled=true;
+   $('notice').textContent='Stopped sending '+title;
+   inspect.focus();update();
+  };
+  if(mode==='combined'){
+   // Deliberate counterexample: one action swallows the apparent children.
+   const merged=document.createElement('button');
+   merged.className='merged';
+   merged.setAttribute('aria-label',title);
+   row.replaceChildren();
+   merged.innerHTML='<b id="title'+i+'">'+title+'</b><span class="amount" id="amount'+i+'"></span>'+
+    '<span class="track"><i id="meter'+i+'"></i></span><span aria-hidden="true">Details　　 Stop</span>';
+   merged.onclick=()=>{
+    running[i]=false;merged.disabled=true;
+    $('notice').textContent='Stopped sending '+title;update();
+   };
+   row.append(merged);
+  }else{
+   if(mode==='grouped'){
+    row.setAttribute('aria-labelledby','title'+i);
+    inspect.setAttribute('aria-label','Details for '+title);
+    stop.setAttribute('aria-label','Stop sending '+title);
+    for(const action of [inspect,stop])action.setAttribute('aria-describedby','amount'+i);
+   }else{
+    for(const child of row.children)child.tabIndex=0;
+   }
+   commands.append(inspect,stop);
+  }
+  row.append(commands);$('list').append(row);
+  if(mode!=='combined')$('meter'+i).setAttribute('aria-label',mode==='grouped'?'Progress for '+title:'Progress');
+ });
+ update();
+}
+$('advance').onclick=()=>{amount=amount.map((v,i)=>running[i]?Math.min(95,v+5):v);update()};
+$('mode').onchange=start;start();
+</script></html>

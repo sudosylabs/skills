@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Porter · receiving preferences</title>
+<style>
+* {box-sizing:border-box}
+body {font:14px/20px Arial,sans-serif;color:#202d38;margin:0}
+header {display:flex;align-items:center;gap:16px;background:#20313b;color:white;padding:0 32px;height:60px}
+header b {font-size:19px;letter-spacing:-.6px}
+header span {margin-left:auto}
+main {min-height:calc(100vh - 60px);display:grid;grid-template-columns:204px 1fr}
+nav {background:#f1f5f4;padding:32px 16px}
+nav div {padding:10px 16px}
+nav b {display:block;padding:10px 16px;color:#114f46;background:#d7eae5;border-radius:5px}
+article {padding:32px}
+h1,h2,p {margin:0}
+h1 {font-size:24px;line-height:30px;letter-spacing:-.5px}
+h2 {font-size:16px;line-height:22px;margin-top:28px;margin-bottom:8px}
+.row {display:flex;align-items:start;gap:24px;justify-content:space-between;padding:12px 0}
+.row + .row {box-shadow:0 -1px #dce2e4}
+p {margin-top:4px;color:#47575e}
+small {font-size:13px;color:#505e66;display:block;margin-top:4px}
+i {flex:none;width:36px;border-radius:12px;background:#166358;padding:3px;display:flex;justify-content:end}
+i:after {content:"";height:14px;width:14px;background:white;border-radius:50%}
+.off {background:#727e84;justify-content:start}
+.action {padding:5px 12px;border:1px solid #bac5c7;border-radius:5px}
+.repeat,.direct {display:none}
+#direct:target ~ main .original {display:none}
+#direct:target ~ main .direct {display:block}
+#filler:target ~ main .repeat {display:block}
+#filler:target ~ main .useful, #bare:target ~ main p {display:none}
+</style>
+<span id="direct" hidden></span><span id="filler" hidden></span><span id="bare" hidden></span>
+<header><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="#88e3c9" stroke-width="2.5"><path d="M1 8H22L16 2M25 18H4L10 24"/></svg><b>Porter</b><span>Done</span></header>
+<main><nav><div>General</div><div>Sending</div><b>Receiving</b><div>Notifications</div></nav>
+<article><h1>Receiving</h1>
+<h2>Incoming files</h2>
+<div class="row"><div><b class="original">Ask before receiving</b><b class="direct">Ask before receiving files</b><p class="repeat">Choose whether to ask before receiving.</p><p class="useful original">Review the sender and file names before anything is saved.</p></div><i></i></div>
+<div class="row"><div><b class="original">Make an exception for Office</b><b class="direct">Automatically accept files from Office</b><p class="repeat">Set an exception for Office.</p><p class="useful original">If enabled, files from Office are saved without asking, even while you’re away.</p><p class="direct">If enabled, files can arrive even while you’re away.</p></div><i class="off"></i></div>
+<h2>After a transfer</h2>
+<div class="row"><div><b>Save to Downloads</b><p class="repeat">Choose where files are saved.</p><small>18 GB available</small></div><b class="action">Choose…</b></div>
+<div class="row"><div><b>Show a notification</b><p class="repeat">Show a notification after a transfer.</p><p class="useful">The sender’s name will appear on the lock screen.</p></div><i></i></div>
+</article></main>
+</html>

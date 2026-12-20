@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Field notes · Undo a move</title>
+<style>
+*{box-sizing:border-box}
+:root{--accent:#28544f;--tint:#f4e8d1;--dark:#183d41}
+body{margin:0;color:#1d2d35;background:#edf1f3;font:16px/1.45 -apple-system,BlinkMacSystemFont,Arial,sans-serif}
+[hidden]{display:none!important}
+main,aside{max-width:820px;margin:24px auto}
+main{background:white;border-radius:12px;border:1px solid #d5ddde}
+header,.row,.line{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.line{justify-content:space-between}
+header{background:var(--dark);color:white;padding:15px 26px;border-radius:11px 11px 0 0}
+header b{font-size:19px;letter-spacing:-.4px}
+header span{font-size:14px}
+article{padding:24px 28px}
+h1,h2,p{margin:0}
+h1{font-size:26px;letter-spacing:-.6px}
+h2{font-size:17px}
+p,small{color:#485b64}
+p{margin-top:7px}
+section{padding:14px 0;border-top:1px solid #dce3e4;margin-top:16px}
+small{display:block;font-size:14px}
+button,input,select{font:inherit;max-width:100%;accent-color:var(--accent)}
+button,input:not([type=checkbox],[type=radio]),select{background:white;border:1px solid #85979b;color:inherit;padding:8px 13px;border-radius:7px}
+button{color:var(--accent);font-weight:600;cursor:pointer}
+button:hover:not(:disabled){background:var(--tint);color:var(--dark)}
+button:disabled{opacity:.58;cursor:default}
+.primary{color:white;background:var(--accent);border-color:var(--accent)}
+:focus-visible{outline:3px solid #395bc3;outline-offset:3px}
+label{display:inline-block}
+input[type=checkbox]{width:17px;height:17px;vertical-align:middle}
+.note{background:var(--tint);color:var(--dark);padding:12px 15px;border-radius:6px;margin-block:14px}
+aside{padding:0 12px 22px;font-size:15px}
+aside h2{color:#435761;font-size:13px;text-transform:uppercase;letter-spacing:1px}
+aside .row,aside p{margin-top:12px}
+output,pre{display:block;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.5 Menlo,monospace;margin-top:12px}
+@media(max-width:600px){main,aside{margin:10px auto}article,header{padding:16px}.row,.line{gap:9px}}
+main{background:#fbf8ee}h1{font:32px Georgia}
+#track{position:relative;background:#173d3d;height:150px;margin:22px 18px;border-radius:8px}
+#marker{position:absolute;top:10px;transform:translateX(-50%);background:#ffd293;color:#243739;touch-action:none;padding:6px;width:54px;cursor:grab}
+#marker:after{content:'';height:94px;width:3px;position:absolute;top:100%;left:50%;background:#ffad75}
+#wave{position:absolute;width:100%;height:90px;bottom:10px}
+#position{width:84px}
+</style>
+<main><header><b>Field notes</b><span>Local example</span></header>
+<article><h1>Marsh at dawn</h1>
+<p>First call · One minute recording</p>
+<div id="track"><svg id="wave" viewBox="0 0 600 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+<button id="marker" aria-label="Move First call">18 s</button></div>
+<div class="row"><label>Position in seconds <input id="position" type="number" min="0" max="60" step="1" value="18"></label><button id="move" class="primary">Move marker</button><button id="discard" hidden>Discard input</button><button id="undo">Undo move</button></div>
+<p class="note" id="message" role="status"></p>
+<section><h2>Marker note</h2><p id="description"></p></section></article></main>
+<aside aria-label="Exercise controls"><div class="line"><h2>Exercise controls</h2><button id="reset">Reset</button></div>
+<div class="row"><button id="edit">Another editor updates note</button><button id="interrupt">Interrupt drag</button></div>
+<p>Drag the flag or choose a time and use Move marker. During a drag, Escape cancels and I simulates interruption. Release outside the track to abandon a move. Only position has local undo.</p>
+<output id="stored"></output></aside>
+<script>
+const $=id=>document.getElementById(id);
+$('reset').onclick=()=>location.reload();
+const record={seconds:18,note:'Heron, near the path'};
+const history=[];
+let drag=null;
+const track=$('track'), marker=$('marker');
+$('wave').innerHTML=Array.from({length:100},(_,i)=>{
+ const h=4+Math.abs(Math.cos(i*.13)*Math.sin(i*37))*42;
+ return '<path d="M'+(3+6*i)+' '+(50-h)+'v'+2*h+'" stroke="#a1d2c8" stroke-width="3"/>';
+}).join('');
+function draw(seconds){
+ marker.style.left=seconds/60*100+'%';marker.textContent=seconds+' s';
+}
+function editing(){
+ return $('position').valueAsNumber!==record.seconds;
+}
+function updateControls(){
+ const draft=editing();
+ marker.disabled=draft;
+ $('discard').hidden=!draft;
+ $('undo').disabled=!history.length||!!drag||draft;
+ $('move').disabled=$('position').disabled=!!drag;
+ $('interrupt').disabled=!drag;
+}
+$('position').oninput=()=>{
+ updateControls();
+ $('message').textContent=editing()?'Move or discard the typed position before dragging or undoing.':'Position unchanged.';
+};
+$('discard').onclick=()=>{
+ $('position').value=record.seconds;
+ render('Typed position discarded.');
+ $('position').focus();
+};
+function render(text){
+ if(!drag)draw(record.seconds);
+ updateControls();
+
+ $('message').textContent=text;
+ $('description').textContent=record.note;
+ $('stored').textContent='Stored · '+record.seconds+' s · '+record.note+'\nUndo entries · '+history.length;
+}
+function commit(seconds){
+ if(seconds===record.seconds){render('Position unchanged.');return}
+ history.push(record.seconds);record.seconds=seconds;
+ $('position').value=seconds;
+ render('Moved First call to '+seconds+' s.');
+}
+function candidate(e){
+ const r=track.getBoundingClientRect();
+ const delta=e.clientX-drag.x;
+ if(Math.abs(delta)<2)return drag.seconds;
+ // The last pixel inside each end lets an off-center grip reach the limit.
+ if(delta<0&&e.clientX<=r.left+1)return 0;
+ if(delta>0&&e.clientX>=r.right-1)return 60;
+ return Math.max(0,Math.min(60,Math.round(drag.seconds+60*delta/r.width)));
+}
+function cancel(){
+ if(!drag)return;
+ const id=drag.id;drag=null;
+ if(marker.hasPointerCapture(id))marker.releasePointerCapture(id);
+ render('Move canceled.');
+}
+marker.onpointerdown=e=>{
+ if(drag||e.button!==0)return;
+ marker.setPointerCapture(e.pointerId);
+ drag={id:e.pointerId,x:e.clientX,seconds:record.seconds};
+ render('Release inside the track to move First call.');
+};
+marker.onpointermove=e=>{if(drag?.id===e.pointerId)draw(candidate(e))};
+marker.onpointerup=e=>{
+ if(drag?.id!==e.pointerId)return;
+ const r=track.getBoundingClientRect();
+ if(e.clientY<r.top||e.clientY>r.bottom||e.clientX<r.left||e.clientX>r.right){cancel();return}
+ const seconds=candidate(e);
+ drag=null;
+ commit(seconds);
+};
+marker.onpointercancel=marker.onlostpointercapture=cancel;
+window.onblur=cancel;
+document.onkeydown=e=>{if(e.key==='Escape'||e.key.toLowerCase()==='i')cancel()};
+marker.onclick=e=>{if(e.detail===0)$('position').focus()};
+$('move').onclick=()=>{
+ const seconds=$('position').valueAsNumber;
+ if(!Number.isInteger(seconds)||seconds<0||seconds>60){
+  $('message').textContent='Choose a whole second from 0 to 60.';$('position').focus();return
+ }
+ commit(seconds);
+};
+$('undo').onclick=()=>{record.seconds=history.pop();$('position').value=record.seconds;render('Restored First call to '+record.seconds+' s.')};
+$('edit').onclick=()=>{record.note='Heron, east bank';render(editing()?'Note updated. Move or discard your pending position.':'Note updated by another editor.')};
+$('interrupt').onclick=cancel;
+render('First call is at 18 s.');
+</script></html>

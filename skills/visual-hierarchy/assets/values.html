@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What is the next departure?</title>
+<style>
+* { box-sizing: border-box }
+body,h1,h2,h3,p,figure { margin: 0 }
+body { font: 16px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif }
+body { background:#f0f3f5; color:#192a37; font:16px/1.35 Arial,sans-serif; padding:24px }
+h1 { font-size:22px; margin-bottom:18px }
+.grid { display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); gap:18px }
+section { padding:20px; background:white; border:1px solid #d5dee4; border-radius:10px }
+h2 { font-size:14px; color:#395b73; margin-bottom:20px }
+small { color:#526577; font-size:14px }
+
+section div {height:44px;display:flex;align-items:baseline;justify-content:space-between}
+section div>* {font-size:16px;font-weight:400;color:#354b5a}
+section:nth-child(1) b, section:nth-child(2) span,section:nth-child(3) div:first-of-type span {font-weight:700;color:#0c3050}
+section:nth-child(3) div:first-of-type span {color:#925209}
+section div:last-child {height:auto}
+</style>
+</head>
+<body>
+<h1>What is the next departure?</h1>
+<div class="grid">
+  <section><h2>A　Labels</h2><div><b>Departure</b><span>16:42</span></div><div><b>Platform</b><span>7</span></div><div><b>Destination</b><span>Riverside</span></div></section>
+  <section><h2>B　Values</h2><div><b>Departure</b><span>16:42</span></div><div><b>Platform</b><span>7</span></div><div><b>Destination</b><span>Riverside</span></div></section>
+  <section><h2>C　Time</h2><div><b>Departure</b><span>16:42</span></div><div><b>Platform</b><span>7</span></div><div><b>Destination</b><span>Riverside</span></div></section>
+</div>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="359" viewBox="0 0 1080 359" font-family="Arial, Helvetica, sans-serif" role="img" aria-labelledby="title description">
+<title id="title">Which computer will disconnect?</title>
+<desc id="description">A closes the two device regions above the buttons. B extends the regions around them without moving the buttons or the device information.</desc>
+  <rect x="0" y="0" width="1080" height="359" rx="0" fill="#F1F5F6" stroke="none" stroke-width="1"/>
+  <text x="24" y="43" font-size="25" font-weight="700" fill="#192832" text-anchor="start">Which computer will disconnect?</text>
+  <text x="1056" y="42" font-size="16" font-weight="700" fill="#00695E" text-anchor="end">02b</text>
+<g id="panel-A" transform="translate(24 68)">
+  <rect x="0" y="0" width="504" height="213" rx="12" fill="#FFFFFF" stroke="#CFDBE0" stroke-width="1"/>
+  <rect x="20" y="20" width="226" height="95" rx="10" fill="none" stroke="#94A9B2" stroke-width="1.5"/>
+<g transform="translate(37 38)">
+  <rect x="2" y="0" width="24" height="16" rx="2" fill="none" stroke="#465C68" stroke-width="1.8"/>
+  <path d="M0 19H28" stroke="#465C68" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+  <text x="37" y="81" font-size="18" font-weight="700" fill="#192832" text-anchor="start">Alex’s laptop</text>
+  <circle cx="42" cy="99" r="4" fill="#00695E"/>
+  <text x="54" y="104" font-size="15" font-weight="400" fill="#465C68" text-anchor="start">Connected</text>
+  <rect x="107" y="141" width="124" height="34" rx="7" fill="#FFFFFF" stroke="#A4B5BE" stroke-width="1"/>
+  <text x="169" y="163" font-size="15" font-weight="700" fill="#192832" text-anchor="middle">Disconnect</text>
+  <rect x="258" y="20" width="226" height="95" rx="10" fill="none" stroke="#94A9B2" stroke-width="1.5"/>
+<g transform="translate(275 38)">
+  <rect x="2" y="0" width="24" height="16" rx="2" fill="none" stroke="#465C68" stroke-width="1.8"/>
+  <path d="M0 19H28" stroke="#465C68" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+  <text x="275" y="81" font-size="18" font-weight="700" fill="#192832" text-anchor="start">Office computer</text>
+  <circle cx="280" cy="99" r="4" fill="#00695E"/>
+  <text x="292" y="104" font-size="15" font-weight="400" fill="#465C68" text-anchor="start">Connected</text>
+  <rect x="273" y="141" width="124" height="34" rx="7" fill="#FFFFFF" stroke="#A4B5BE" stroke-width="1"/>
+  <text x="335" y="163" font-size="15" font-weight="700" fill="#192832" text-anchor="middle">Disconnect</text>
+  <text x="2" y="249" font-size="16" font-weight="700" fill="#00695E" text-anchor="start">A</text>
+  <text x="27" y="249" font-size="16" font-weight="400" fill="#465C68" text-anchor="start">Commands outside the device boundaries</text>
+</g>
+<g id="panel-B" transform="translate(552 68)">
+  <rect x="0" y="0" width="504" height="213" rx="12" fill="#FFFFFF" stroke="#CFDBE0" stroke-width="1"/>
+  <rect x="20" y="20" width="226" height="173" rx="10" fill="none" stroke="#94A9B2" stroke-width="1.5"/>
+<g transform="translate(37 38)">
+  <rect x="2" y="0" width="24" height="16" rx="2" fill="none" stroke="#465C68" stroke-width="1.8"/>
+  <path d="M0 19H28" stroke="#465C68" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+  <text x="37" y="81" font-size="18" font-weight="700" fill="#192832" text-anchor="start">Alex’s laptop</text>
+  <circle cx="42" cy="99" r="4" fill="#00695E"/>
+  <text x="54" y="104" font-size="15" font-weight="400" fill="#465C68" text-anchor="start">Connected</text>
+  <rect x="107" y="141" width="124" height="34" rx="7" fill="#FFFFFF" stroke="#A4B5BE" stroke-width="1"/>
+  <text x="169" y="163" font-size="15" font-weight="700" fill="#192832" text-anchor="middle">Disconnect</text>
+  <rect x="258" y="20" width="226" height="173" rx="10" fill="none" stroke="#94A9B2" stroke-width="1.5"/>
+<g transform="translate(275 38)">
+  <rect x="2" y="0" width="24" height="16" rx="2" fill="none" stroke="#465C68" stroke-width="1.8"/>
+  <path d="M0 19H28" stroke="#465C68" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+  <text x="275" y="81" font-size="18" font-weight="700" fill="#192832" text-anchor="start">Office computer</text>
+  <circle cx="280" cy="99" r="4" fill="#00695E"/>
+  <text x="292" y="104" font-size="15" font-weight="400" fill="#465C68" text-anchor="start">Connected</text>
+  <rect x="273" y="141" width="124" height="34" rx="7" fill="#FFFFFF" stroke="#A4B5BE" stroke-width="1"/>
+  <text x="335" y="163" font-size="15" font-weight="700" fill="#192832" text-anchor="middle">Disconnect</text>
+  <text x="2" y="249" font-size="16" font-weight="700" fill="#00695E" text-anchor="start">B</text>
+  <text x="27" y="249" font-size="16" font-weight="400" fill="#465C68" text-anchor="start">Commands inside the device boundaries</text>
+</g>
+</svg>

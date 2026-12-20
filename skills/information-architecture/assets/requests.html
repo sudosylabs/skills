@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Porter · request settings</title>
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;color:#202d38;font:16px/1.45 Arial,sans-serif;background:#f4f7f6}
+header,.row,.tools{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{background:#20313b;color:white;padding:14px 5%;font-size:19px}
+header small{margin-left:auto;color:#d0e7e2;font-size:14px}
+main{max-width:760px;margin:auto;padding:28px 20px}
+h1,h2,p{margin:0}
+h1{font-size:27px;line-height:1.25;letter-spacing:-.6px;margin:18px 0}
+h2{font-size:18px}
+p{margin-top:8px;color:#425657}
+section{padding:22px;background:white;border:1px solid #d5dedc;border-radius:10px;margin:16px 0}
+button,input,select{font:inherit;color:inherit;background:white;border:1px solid #aebeba;border-radius:6px;min-height:42px;padding:8px 12px;max-width:100%}
+button{color:#145c50;font-weight:bold;cursor:pointer}
+button:hover{background:#def1ed}
+:focus-visible{outline:3px solid #007968;outline-offset:3px}
+.row{justify-content:space-between;margin-top:16px}
+.row+.row{border-top:1px solid #d9e3df;padding-top:16px}
+.tools{margin:16px 0}
+small{display:block;color:#495f63;font-size:14px}
+.link{border:0;padding:4px 0;background:none;text-align:left;text-decoration:underline;text-underline-offset:3px}
+.status{background:#e2eeea;padding:12px 16px;border-radius:6px;color:#174e43}
+footer{margin-top:24px;color:#495f63;font-size:14px}
+
+footer a {display:block;margin-top:8px;color:#145c50}
+</style>
+<header><b>Porter</b><small>Practice · Studio Mac</small></header>
+<main>
+<button class="link" id="back" hidden></button>
+<h1 tabindex="-1"></h1>
+<div id="activity" hidden>
+<section>
+<h2>Pending requests</h2>
+<p id="empty" hidden>No pending requests.</p>
+<div class="row" id="pending"><span>Storyboard.pdf from Office<small>Awaiting your decision</small></span><button id="open">Review request</button></div>
+</section>
+<section>
+<h2>Settings</h2>
+<div class="row"><span>Manage who can send requests</span><button id="manage">Request settings</button></div>
+</section>
+</div>
+<div id="inbox">
+<section>
+<h2>Office wants to send Storyboard.pdf</h2>
+<p>2.1 MB　 ·　 Requested at 14:25　 ·　 Awaiting your decision</p>
+<p id="effect" class="status"></p>
+<div class="row"><button id="sender">About Office</button><button id="settings">Request settings</button></div>
+</section>
+<button id="leave" class="link">Return to activity</button>
+</div>
+<div id="device" hidden>
+<section><h2>Office</h2><p>Saved computer　 ·　 Last transfer at 14:22</p>
+<div id="single"></div></section>
+</div>
+<div id="preferences" hidden>
+<section><h2>Future requests by computer</h2><p id="scope">Changing this rule leaves any current request pending.</p>
+<div id="all"></div></section>
+</div>
+<p role="status" id="notice"></p>
+<footer>Local exercise · Reload to reset this example.
+<a href="#activity" target="_blank" rel="noopener" id="example">Try without a pending request (new tab)</a></footer>
+</main>
+<script>
+const byId = id => document.getElementById(id);
+// The independent starting case has no request and an existing block.
+const independent = location.hash === '#activity';
+byId('example').hidden = independent;
+byId('pending').hidden = independent;
+byId('empty').hidden = !independent;
+byId('scope').hidden = independent;
+const sender = {name:'Office', blocked:independent};
+const computers = [
+  sender,
+  {name:'Edit suite', blocked:false}
+];
+const routes = {
+  activity: 'Activity',
+  inbox: 'Incoming request',
+  device: 'Sender details',
+  preferences: 'Request settings'
+};
+let returnTo;
+
+function preference(computer) {
+  const row = document.createElement('div');
+  row.className = 'row';
+  const label = document.createElement('span');
+  const action = document.createElement('button');
+  function reflectRule() {
+    label.textContent = computer.name + (computer.blocked ? ' · Future requests blocked' : ' · Future requests allowed');
+    action.textContent = (computer.blocked ? 'Allow' : 'Block') + ' future requests from ' + computer.name;
+  }
+  action.onclick = () => {
+    computer.blocked = !computer.blocked;
+    reflectRule();
+    const result = 'Future requests from ' + computer.name +
+      (computer.blocked ? ' are blocked.' : ' are allowed.');
+    const concernsRequest = computer === sender && returnTo.view === 'inbox';
+    byId('notice').textContent = concernsRequest
+      ? result + ' ' + sender.name + '’s request for Storyboard.pdf is still pending.'
+      : result;
+  };
+  reflectRule();
+  row.append(label, action);
+  return row;
+}
+
+function show(view, focusId) {
+  for (const id of Object.keys(routes)) byId(id).hidden = id !== view;
+  byId('back').hidden = !returnTo;
+  byId('notice').textContent = '';
+  const heading = document.querySelector('h1');
+  heading.textContent = routes[view];
+  if (view === 'device') byId('single').replaceChildren(preference(sender));
+  if (view === 'preferences') byId('all').replaceChildren(...computers.map(preference));
+  if (view === 'inbox') {
+    byId('effect').textContent = sender.blocked ?
+      'Future requests from Office are blocked. This request is still pending.' :
+      'Future requests from Office are allowed. Each still needs your approval.';
+  }
+  if (focusId) byId(focusId).focus();
+  else heading.focus();
+}
+
+function openFrom(view, control, destination) {
+  byId(control).onclick = () => {
+    returnTo = {view, control};
+    byId('back').textContent = '‹ ' + routes[view];
+    show(destination);
+  };
+}
+openFrom('inbox', 'sender', 'device');
+openFrom('inbox', 'settings', 'preferences');
+openFrom('activity', 'manage', 'preferences');
+byId('back').onclick = () => {
+  const {view, control} = returnTo;
+  returnTo = undefined;
+  show(view, control);
+};
+byId('leave').onclick = () => show('activity', 'open');
+byId('open').onclick = () => show('inbox');
+show(independent ? 'activity' : 'inbox');
+</script>
+</html>

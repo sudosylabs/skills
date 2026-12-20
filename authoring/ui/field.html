@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<title>Field notes · a sound journal</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f8f5ed;color:#173a3e;font:16px/1.45 Arial,sans-serif}
+header,footer,.line,.controls{display:flex;align-items:center;gap:14px}
+header{height:74px;padding:0 36px;border-bottom:1px solid #d5d9cd}
+header b{font: bold 23px Georgia;letter-spacing:-.7px}
+header span,.line span{margin-left:auto}
+main{width:820px;margin:36px auto}
+h1,h2,p{margin:0}
+h1{font:normal 43px/1.15 Georgia;letter-spacing:-1.6px}
+h2{font-size:14px;letter-spacing:1.6px;text-transform:uppercase}
+p{font-size:17px;color:#425b56;margin-top:12px;line-height:1.55}
+.welcome{display:grid;grid-template-columns:400px 1fr;gap:48px;align-items:center}
+.art{border-radius:200px 200px 12px 12px;width:400px}
+.action{display:inline-flex;align-items:center;gap:10px;padding:12px 20px;background:#174b48;color:#fff;border-radius:26px;margin-top:26px;font-weight:bold}
+.action:before{content:'';width:14px;height:14px;border:2px solid #fff;border-radius:50%;background:#fd895b}
+.credits{color:#60716b;font-size:14px;margin-top:14px}
+.controls{margin:20px 0;gap:18px}
+.controls b{background:#154944;color:white;border-radius:50%;width:46px;height:46px;display:grid;place-items:center}
+.controls time{font:17px Menlo,monospace}
+.controls span{margin-left:auto;color:#164e49;font-weight:bold}
+.track{background:#113739;border-radius:10px;padding:12px 20px 0;margin-top:24px}
+.line{padding:14px 0;border-top:1px solid #ccd4c9}
+.line time{font:15px Menlo,monospace}
+.line span{color:#536963}
+#sheet{padding:24px 36px}
+#sheet h1{font-size:27px}
+.scale{height:154px;display:flex;align-items:end;justify-content:space-between}
+.scale div{text-align:center}
+.scale small{display:block;margin-top:8px}
+.shelf{display:flex;align-items:center;gap:16px;padding:16px 22px;background:#e6e3d8;border-radius:12px;margin:16px 0}
+.dark{color:#fff;background:#192934}
+#sheet h2{margin-top:22px}
+[hidden]{display:none}
+#collection{margin:0 auto;width:820px}
+#collection nav,.entry{display:flex;align-items:center;gap:20px}
+#collection nav{justify-content:space-between;height:118px}
+#collection .action{margin:0}
+.entry{min-height:110px;border-top:1px solid #c8d1c5}
+.entry h3{margin:0;font:22px Georgia}
+.entry small{display:block;color:#4d625b;font-size:14px;margin-top:5px}
+.entry time{font:15px Menlo,monospace}
+.entry .sample{margin-left:auto;width:178px}
+.entry .mini{display:none;width:84px;height:68px;border-radius:4px}
+.entry .play{display:grid;place-items:center;width:34px;height:34px;border:1px solid #4d7268;border-radius:50%;font-size:13px;padding-left:2px}
+.expressive .mini,.excess .mini{display:block}
+.expressive .mini{border-radius:36px 36px 4px 4px;width:72px;height:80px}
+.expressive .entry h3{font-style:italic;font-size:24px}
+.expressive .play{background:#154944;color:white;border:0}
+.expressive .sample{color:#ae4d2e}
+.excess{background:linear-gradient(125deg,#fad8bb,#ffefce 55%,#a2dcd4);min-height:100vh}
+.excess header{background:#ffffff80}
+.excess .entry{border:2px solid #fff9;border-radius:24px;background:linear-gradient(110deg,#fff8ebcc,#d5f3ecd9);box-shadow:0 6px 12px #164e4733;padding:10px 22px;margin-bottom:15px}
+.excess .mini{border-radius:18px;box-shadow:0 4px 6px #164e4744}
+.excess .sample,.excess .play,.excess time{background:#ffc087;padding:6px;border-radius:24px;border:1px solid #93422a;box-shadow:0 3px 6px #93422a33}
+.excess .action{box-shadow:0 6px 10px #164e4766}
+.plain{background:white;color:#242424}
+.plain #brand,.plain .action:before{display:none}
+.plain #collection h1,.plain .entry h3,.plain header b,.plain .action,.plain .entry small{font:16px Arial;letter-spacing:0;color:#242424}
+.plain .action,.plain .play{border:1px solid #666;background:white;border-radius:2px}
+.plain .entry{border-color:#ccc}
+.plain .sample{color:#666}
+</style>
+<body>
+<header><div id="brand"></div><b>Field notes</b><span>Recordings　　 Settings</span></header>
+<main id="collection" hidden><nav><h1>Recordings</h1><div class="action">Start recording</div></nav><div id="entries"></div></main>
+<main id="first" hidden><div class="welcome"><div id="art"></div>
+<div><h2>Sound journal</h2><h1 style="margin-top:16px">Keep a place<br>in sound.</h1>
+<p>Record a walk, an interview or the first birds at dawn. Mark a moment as you listen back.</p>
+<div class="action">Start recording</div><div class="credits">Or import an audio file</div></div></div></main>
+<main id="edit" hidden>
+<h1>Marsh at dawn</h1><p>North bank　 /　 06:12　 ·　 Stereo</p>
+<div class="track"><svg id="wave" width="780" height="174" viewBox="0 0 780 174" role="img" aria-label="One minute recording with markers at 18 and 45 seconds"></svg></div>
+<div class="controls"><b>▶</b><time>00:18 / 01:00</time><span>＋ Add marker</span></div>
+<h2 style="margin-bottom:10px">Markers</h2>
+<div class="line"><time>00:18</time><b>First call</b><span>Heron, near the path</span></div>
+<div class="line"><time>00:45</time><b>Wingbeats</b><span>Across the water</span></div>
+</main>
+<div id="sheet" hidden><h1>Field notes · launcher and tray</h1><h2>Scaled master</h2><div class="scale" id="master"></div>
+<h2>Adapted silhouette</h2><div class="scale" id="sizes"></div>
+<h2>Among neighboring applications</h2><div id="shelves"></div>
+</div>
+<script>
+// One rising sun and the reflection of reeds form the recurring signal.
+function mark(size,simple=false,mono=false,variant='sun'){
+ const ink=mono?'currentColor':'#ffce87';
+ const sun=mono?'currentColor':'#ff8961';
+ const bars=simple ? (variant==='sun'?[28,72,28,16]:[22,62,38,76,23]) : [16,36,73,53,26,28,17];
+ const gap=simple?(variant==='sun'?20:17):12;
+ const width=simple?(variant==='sun'?11:9):7;
+ const start=(100-(bars.length-1)*gap-width)/2;
+ const disk=variant==='sun'?'<circle cx="70" cy="20" r="11" fill="'+sun+'"/>':'';
+ return '<svg style="display:block" role="img" aria-label="Reed waveform" width="'+size+'" height="'+size+'" viewBox="0 0 100 100">'+
+ (mono?'':'<rect width="100" height="100" rx="24" fill="#134440"/>')+disk+
+ bars.map((h,i)=>'<rect x="'+(start+i*gap)+'" y="'+(54-h/2)+'" width="'+width+'" height="'+h+'" rx="4" fill="'+ink+'"/>').join('')+'</svg>';
+}
+const el=id=>document.getElementById(id);
+const position=location.hash==='#later'?31:18;
+const treatment=location.hash.slice(1);
+const library=['excess','plain','quiet','expressive'].includes(treatment);
+const view=library?'collection':position===31?'edit':treatment||'first';
+el(view).hidden=false;
+document.querySelector('header').hidden=view==='sheet';
+el('brand').innerHTML=mark(36);
+function amplitude(i){
+ return 3+Math.abs(Math.sin(i*.071)*Math.cos(i*.021))*(12+38*Math.abs(Math.sin(i*78.23)));
+}
+if(library){
+ document.body.classList.add(treatment);
+ const recordings=[
+  ['Marsh at dawn','North bank','06:12','01:00','#ffb77f','#194e4b','M0 39Q13 24 33 37T84 32V80H0Z','M0 62Q29 51 84 70V80H0Z'],
+  ['Ferry interview','Lower quay','09:40','18:24','#98c4bd','#144147','M0 48H84V80H0Z','M5 38H67L56 52H12ZM17 38V28H47L53 38Z'],
+  ['Afternoon rain','East ridge','14:21','03:16','#9aaec3','#283e52','M0 49L20 26L39 49L66 21L84 41V80H0Z','M0 56L24 42L69 60L84 53V80H0Z']
+ ];
+ el('entries').innerHTML=recordings.map(([name,place,time,duration,sky,ground,back,front],i)=>{
+  const art='<svg class="mini" viewBox="0 0 84 80" preserveAspectRatio="xMidYMid slice"><rect width="84" height="80" fill="'+sky+'"/><circle cx="41" cy="27" r="13" fill="#fff3c9"/><path d="'+back+'" fill="#fff" fill-opacity=".4"/><path d="'+front+'" fill="'+ground+'"/></svg>';
+  const strokes=Array.from({length:59},(_,j)=>{
+   const h=i===0 ? amplitude(j*259/58)*.37 :
+      2+Math.abs(Math.sin(j*.19+i)*Math.cos(j*2.7+i))*17;
+   return '<path d="M'+(1+j*3)+' '+(21-h)+'v'+2*h+'" stroke="currentColor" stroke-width="2"/>';
+  }).join('');
+  return '<div class="entry">'+art+'<div><h3>'+name+'</h3><small>'+place+'　·　'+time+'</small></div><svg class="sample" viewBox="0 0 178 42">'+strokes+'</svg><time>'+duration+'</time><span class="play">▶</span></div>';
+ }).join('');
+}
+if(view==='sheet'){
+ for(const size of [16,20,24,32,64,128]){
+  for(const key of ['master','sizes']){
+   el(key).innerHTML+='<div>'+mark(size,key==='sizes'&&size<32)+'<small>'+size+'</small></div>';
+  }
+ }
+ const neighbor=(color,path,mono=false)=>'<svg width="24" height="24" viewBox="0 0 32 32">'+
+ (mono?'':'<rect width="32" height="32" rx="8" fill="'+color+'"/>')+
+ '<path d="'+path+'" stroke="'+(mono?'currentColor':'white')+'" fill="none" stroke-width="2.4" stroke-linecap="round"/></svg>';
+ for(const night of [false,true]){
+  const other1=neighbor('#674988','M7 15v4m6-10v14m6-17v20m6-14v8',night);
+  const other2=neighbor('#b84d39','M10 15a6 6 0 0 0 12 0V10a6 6 0 0 0-12 0ZM6 16q1 10 10 10t10-10M16 26v3',night);
+  const other3=neighbor('#324e78','M7 8v16M12 12v8M17 7v18M22 10v12M27 14v4',night);
+  for(const kind of ['rhythm','sun']){
+   const icon=n=>mark(n,true,night,kind);
+   el('shelves').innerHTML+='<div class="shelf '+(night?'dark':'')+'"><b style="width:155px">'+(night?'Tray':'Launcher')+' / '+kind+'</b>'+other1+icon(24)+other2+other3+'<span style="margin-left:auto">16</span>'+icon(16)+'<span>20</span>'+icon(20)+'<span>24</span>'+icon(24)+'</div>';
+  }
+ }
+}
+if(view==='first'){
+ const reeds=[[7,290,13],[25,259,7],[32,326,15],[53,301,-10],[63,344,-4],[81,316,10],[292,357,12],[310,300,9],[331,329,-8],[347,267,20],[359,312,17],[394,280,-6]].map(([x,y,d])=>
+  `<g transform="translate(${x} ${y}) rotate(${d})" fill="#113b3a"><path d="M-1 0Q-3 80 -6 210H1Q0 90 1 0Z"/><rect x="-3.6" y="-25" width="7.2" height="29" rx="3.6"/><path d="M-2 130Q-35 104 -25 36Q-18 83 -2 96Q2 60 19 24Q7 98 -2 130Z"/></g>`
+ ).join('');
+ el('art').innerHTML=`<svg class="art" viewBox="0 0 400 455" role="img" aria-label="A heron wading through a reed bed at sunrise">
+ <defs><linearGradient id="dawn" x2="0" y2="1"><stop stop-color="#f8a47a"/><stop offset="1" stop-color="#ffe2aa"/></linearGradient></defs>
+ <path d="M0 0H400V453H0Z" fill="url(#dawn)"/>
+ <circle cx="122" cy="128" r="44" fill="#fff3c9"/>
+ <path fill="#cb795c" d="M0 152Q90 106 164 180T400 162V260H0Z"/>
+ <path fill="#37706a" d="M0 190Q104 154 233 218L400 173V270H0Z"/>
+ <path fill="#174c48" d="M0 218Q188 248 400 209V270H0Z"/>
+ <path fill="#71aaa0" d="M0 244H400V455H0Z"/>
+ <path transform="translate(-127)" fill="#ffe1a0" d="M209 244h91l-26 8 36 4-64 4-29-3 15-6zM231 267h63l-22 5-53 1zM210 310h58l-25 4z"/>
+ <path fill="#347c76" d="M0 264l202 12-121 13 151 3 168-21v24l-99 6 99 14v140H0Z"/>
+ <path stroke="#bce0c7" stroke-width="2" fill="none" d="M119 340h38m77 7h54m-104 26h108m-150 15h87m-97-33h24"/>
+ <g stroke="#183537" fill="none" stroke-width="3.5"><path d="M171 251l-4 52 15 46M203 255l-6 44 14 46"/></g>
+ <path d="M147 349q34 4 66 0m-16-4q14 2 31-1m-56 12h28" stroke="#c1dfc4" fill="none" stroke-width="2"/>
+ <path fill="#fff3db" d="M101 276Q146 218 197 224C237 220 225 202 209 178C188 146 196 111 223 104Q243 98 257 114L258 119Q229 115 223 131C214 158 258 181 249 221Q242 263 196 274Q151 274 101 276Z"/>
+ <path fill="#e0b48d" d="M204 144Q207 171 223 189Q250 227 209 254Q237 225 218 198Q199 170 204 144Z"/>
+ <path fill="#183d40" d="M207 116Q224 86 256 112L233 108Q223 119 202 120L178 118Z"/>
+ <path fill="#bb502e" d="M252 111L327 120L251 119Z"/>
+ <path fill="#f3a043" d="M252 111L327 120L254 116Z"/>
+ <circle fill="#163a3c" cx="239" cy="112.5" r="2.7"/>
+ <path fill="#365e65" d="M90 289Q152 202 213 239Q195 265 155 274Z"/>
+ <path fill="#173c43" d="M90 289Q120 256 172 242L137 268L171 255L152 277Z"/>
+ <path d="M171 248l25-9m-29 17 21-7" stroke="#86a4a1" stroke-width="1.5"/>
+ <path fill="#123b3b" d="M0 342Q136 442 234 409T400 342V455H0Z"/>
+ ${reeds}
+ <path d="M177 66q10 2 14 9 4-8 12-10M210 50q8 1 11 7 3-7 11-9" stroke="#183537" fill="none" stroke-width="2"/>
+ </svg>`;
+}
+if(view==='edit'){
+ document.querySelector('.controls time').textContent='00:'+position+' / 01:00';
+ const cursor=position*13;
+ el('wave').setAttribute('aria-label','One minute recording at '+position+' seconds, markers at 18 and 45 seconds');
+ const waves=Array.from({length:260},(_,i)=>{
+ const h=amplitude(i);
+ return '<path d="M'+(i*3+1)+' '+(73-h)+'v'+(2*h)+'" stroke="'+(i*3+1<cursor?'#ffcd8b':'#9bc7b9')+'" stroke-width="2"/>';
+ }).join('');
+ el('wave').innerHTML=waves+'<path d="M234 2V144M585 2V144" stroke="#ff966f" stroke-width="2" stroke-dasharray="4 3"/><path fill="#ff966f" d="M234 2h13l-4 5 4 5h-13ZM585 2h13l-4 5 4 5h-13Z"/><path d="M'+cursor+' 2V144" stroke="white" stroke-width="2"/><circle cx="'+cursor+'" cy="140" r="4" fill="white"/>'+[0,15,30,45,60].map((s,i)=>'<text x="'+s*13+'" y="163" text-anchor="'+(i===0?'start':i===4?'end':'middle')+'" font-family="monospace" font-size="13" fill="#fff">'+(s===60?'01:00':'00:'+String(s).padStart(2,'0'))+'</text>').join('');
+}
+</script></body></html>

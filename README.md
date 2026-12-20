@@ -17,7 +17,7 @@ npx skills add . --list
 npx skills add . --global --agent codex claude-code --skill '*'
 ```
 
-Choose just the agents you use. Review existing names before confirming. The second command makes the skills available across local projects for your user account. To use the **engineering foundation**, also merge [foundation.md](foundation.md) into your personal instructions once. The installer handles only skill folders.
+Choose just the agents you use. Review existing names before confirming. The wildcard selects every package in the checkout across collections for your user account. See the installation guide for selecting individual skills. To use the **engineering foundation**, also merge [foundation.md](foundation.md) into your personal instructions once. The installer handles only skill folders.
 
 [Installation, updates and removal](docs/installation.md) · [Agent support](docs/supported-agents.md) · [Design philosophy](docs/philosophy.md)
 
@@ -56,12 +56,61 @@ Each skill addresses one decision and includes worked examples. Start with the q
 | [independent-review](skills/independent-review/SKILL.md) | Does the work as a whole fulfill its obligations, preserve existing guarantees and justify its consequences? |
 | [finding-validation](skills/finding-validation/SKILL.md) | Which parts of an existing criticism are supported, remain applicable and warrant action? |
 
+## UI collection
+
+### Visual Organization
+
+[Perceptual Grouping](skills/perceptual-grouping/SKILL.md) helps assess which elements appear related and what each action seems to affect. Try the [worked examples](skills/perceptual-grouping/references/examples.md) or compare [controlled specimens](skills/perceptual-grouping/references/visual-comparisons.md) with [two complete application views](skills/perceptual-grouping/references/visual-comparisons.md#receiving-preferences).
+
+| Skill | Decision | Visual examples |
+| --- | --- | --- |
+| [Visual Hierarchy](skills/visual-hierarchy/SKILL.md) | What deserves attention, what should recede and what is competing for emphasis? | [Compare](skills/visual-hierarchy/references/visual-comparisons.md) |
+| [Interface Composition](skills/interface-composition/SKILL.md) | How should the major regions relate and use the available space? | [Compare](skills/interface-composition/references/visual-comparisons.md) |
+| [Typography](skills/typography/SKILL.md) | How should text support reading, recognition, comparison and visual character? | [Compare](skills/typography/references/visual-comparisons.md) |
+| [Spacing and Alignment](skills/spacing-and-alignment/SKILL.md) | Which distances, dimensions, edges and optical relationships need examination, and what establishes them? | [Compare](skills/spacing-and-alignment/references/visual-comparisons.md) |
+| [Adaptive Layout](skills/adaptive-layout/SKILL.md) | What must remain understandable and operable as content, text size or available space changes? | [Compare](skills/adaptive-layout/references/visual-comparisons.md) |
+
+### Information and Meaning
+
+| Skill | Decision | Examples |
+| --- | --- | --- |
+| [Interface Language](skills/interface-language/SKILL.md) | What should someone understand from these words, and which information is already apparent? | [Compare](skills/interface-language/references/specimens.md) |
+| [Information Architecture](skills/information-architecture/SKILL.md) | Where would someone expect to find this capability, and how can they discover, reach and revisit it? | [Compare and try](skills/information-architecture/references/specimens.md) |
+
+### Visual Expression
+
+| Skill | Decision | Examples |
+| --- | --- | --- |
+| [Color and Contrast](skills/color-and-contrast/SKILL.md) | Which color relationships communicate meaning and remain distinguishable in actual use? | [Studies](skills/color-and-contrast/references/specimens.md) |
+| [Surfaces and Materials](skills/surfaces-and-materials/SKILL.md) | Which regions should appear attached, separate, elevated or temporary, and how should their surfaces communicate that? | [Studies](skills/surfaces-and-materials/references/specimens.md) |
+| [Iconography and Illustration](skills/iconography-and-illustration/SKILL.md) | What should a graphic communicate at the size and in the context where someone encounters it? | [Studies](skills/iconography-and-illustration/references/specimens.md) |
+| [Visual Identity](skills/visual-identity/SKILL.md) | What character should the product express, and which qualities should remain recognizable? | [Studies](skills/visual-identity/references/specimens.md) |
+
+### Interaction and Product Behavior
+
+| Skill | Decision | Examples |
+| --- | --- | --- |
+| [Workflow Design](skills/workflow-design/SKILL.md) | How should someone accomplish the task, which decisions require their involvement and what should they know before acting? | [Try the exercises](skills/workflow-design/references/specimens.md) |
+| [Input, Focus and Selection](skills/input-focus-and-selection/SKILL.md) | Which object or environment receives the interaction, and when should it change or commit something? | [Try the exercises](skills/input-focus-and-selection/references/specimens.md) |
+| [Feedback and Progress](skills/feedback-and-progress/SKILL.md) | What can someone know about the operation now, and how should feedback, progress and motion communicate change? | [Try the exercises](skills/feedback-and-progress/references/specimens.md) |
+| [Error Prevention and Recovery](skills/error-prevention-and-recovery/SKILL.md) | Which mistakes deserve prevention, and what can someone stop, recover, resume or reverse? | [Try the exercises](skills/error-prevention-and-recovery/references/specimens.md) |
+
+### Platform and Implementation
+
+| Skill | Decision | Examples |
+| --- | --- | --- |
+| [Platform Conventions](skills/platform-conventions/SKILL.md) | Which behavior and capabilities should the product inherit from its operating environment? | [Try the studies](skills/platform-conventions/references/specimens.md) |
+| [Accessible Interaction](skills/accessible-interaction/SKILL.md) | How can people perceive, understand, operate and recover the task through different supported methods? | [Try the studies](skills/accessible-interaction/references/specimens.md) |
+| [Design Systems](skills/design-systems/SKILL.md) | Which visual and interaction decisions should be reusable, who should enforce them and how should they evolve? | [Try the studies](skills/design-systems/references/specimens.md) |
+
+The [UI foundation](ui-foundation.md) also describes planned skills. Each available package carries its own examples. See the authoring notes for [Visual Organization](authoring/ui/README.md), [Information and Meaning](authoring/ui/information-and-meaning.md), [Visual Expression](authoring/ui/visual-expression.md), [Interaction and Product Behavior](authoring/ui/interaction.md) and [Platform and Implementation](authoring/ui/platform.md) to reproduce the studies.
+
 ## How to evaluate a skill
 
 Try it on a change you understand. Check the behavior it preserves, what the agent leaves for the next contributor and whether it stops at the requested outcome. The [public exercises](evaluations/README.md) include intentionally flawed starting points and separate grading material. They help examine decisions. They do not establish that a given model improves when using the collection.
 
 ## Contribute
 
-Proposals for new areas, including UI design, are welcome. Bring a concrete decision, a plausible mistake and a nearby case where the answer should change. Read [Contributing](CONTRIBUTING.md) and the [authoring guide](docs/authoring.md).
+Proposals for new areas are welcome. Bring a concrete decision, a plausible mistake and a nearby case where the answer should change. Read [Contributing](CONTRIBUTING.md) and the [authoring guide](docs/authoring.md).
 
 [Research and attribution](research/README.md) · [Changelog](CHANGELOG.md) · [MIT license](LICENSE)

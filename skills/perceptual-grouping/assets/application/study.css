@@ -1,0 +1,139 @@
+/* One document per task. B is the default, #a changes grouping alone,
+   #c keeps B's grouping and introduces more demanding content. */
+* { box-sizing: border-box }
+body {
+  margin: 0;
+  color: #172f32;
+  background: #fff;
+  font: 16px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  --ink: #172f32;
+  --sub: #51666b;
+  --accent: #006858;
+  --edge: #d6e0df;
+}
+.extra, .arrival, :is(#before,#c):target ~ .window .ordinary { display:none }
+:is(#before,#c):target ~ .window .extra, #c:target ~ .window .arrival { display:block }
+svg { flex: none; width: 19px; height: 19px }
+svg:not(.logo) { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linejoin: round; stroke-linecap: round }
+.window { display: grid; grid-template-columns: 215px minmax(0,1fr); min-height: 628px }
+aside {
+  background: #f0f5f3;
+  border-right: 1px solid var(--edge);
+  padding: 27px 14px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.brand,.nav,.local,.btn,.tail,.path,.actions,.facts,header,.pair,.destination {
+  display:flex;
+  align-items:center;
+  gap: 10px;
+}
+.logo { width: 32px; height:32px }
+.brand { font-size: 21px; font-weight: 700; letter-spacing: -.5px; margin: 0 10px 24px }
+.nav { font-size: 15px; color: #334e51; padding: 9px 13px; border-radius: 8px }
+.selected { font-weight: 600; background: #d3ebe3; color: #00564a }
+.group-title { margin: 23px 13px 5px; color: var(--sub); font-size: 13px; font-weight: 600 }
+.local { font-size: 14px; padding: 16px 13px 0; border-top: 1px solid var(--edge); margin-top: auto; color: var(--sub) }
+main { width: 100%; max-width: 840px; margin: 0 auto; padding: 32px 42px 38px }
+h1,h2,p { margin: 0 }
+header,.pair,.destination { justify-content: space-between }
+header { min-height: 38px; margin-bottom: 26px }
+h1 { font-size: 28px; letter-spacing: -.7px; line-height: 1.2 }
+h2 { font-size: 17px; letter-spacing: -.18px; margin-bottom: 12px }
+p,small { color: var(--sub); font-size: 15px; margin-top: 4px }
+section + section { margin-top: 31px }
+.btn {
+  display:inline-flex;
+  flex: none;
+  border: 1px solid #bccdca;
+  background: white;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 550;
+  padding: 6px 13px;
+  gap: 6px;
+  border-radius: 8px;
+  justify-content: center;
+}
+.btn svg { width:16px; height:16px; stroke-width:2 }
+.strong { background:var(--accent); color:white; border-color:var(--accent) }
+
+/* Preferences. Align independent controls to the same edge. */
+.pair { min-height: 56px }
+.pair + .pair { border-top: 1px solid var(--edge) }
+.switch-row { padding-bottom: 24px; border-bottom: 1px solid var(--edge) }
+.switch-row .pair { min-height: 26px }
+.switch-row p { max-width: 82% }
+.switch { display: flex; width: 42px; height: 24px; padding: 3px; border-radius: 20px; flex:none; background: var(--accent) }
+.switch::after { content: ""; width:18px; height:18px; margin-left:auto; background:white; border-radius:50% }
+.tail { font-size:15px; color:var(--sub); gap:5px }
+.choice { min-width: 166px; justify-content:space-between; padding-right:8px }
+.label { color:var(--sub); font-size:14px }
+.destination { border-radius: 9px; background:#f2f6f5; padding: 13px 15px; margin: 16px 0 7px; gap:20px }
+.path { margin-top:4px; font-weight: 550; gap:7px; overflow-wrap:anywhere }
+.path svg { color:var(--accent) }
+:is(#before,#c):target ~ .window .warning { display:flex; gap:9px; align-items:flex-start; color:#874306; margin: 10px 0 16px; font-size:14px }
+#a:target ~ .receiving section { padding:0; border:0 }
+#a:target ~ .receiving section + section { margin-top: 10px }
+#a:target ~ .receiving h2 { margin-bottom:25px }
+#a:target ~ .receiving .pair { border:1px solid var(--edge); padding:10px 12px; border-radius:9px; margin-top:10px }
+#a:target ~ .receiving .switch-row p { margin: 26px 0 0 12px }
+#a:target ~ .receiving .destination { padding:0 12px; background:none; align-items:flex-end }
+
+
+/* Requests have independent decisions. Transfer rows support scanning. */
+.request,.job { display:grid; grid-template-columns: auto minmax(0,1fr) auto; gap:14px; align-items:center }
+.request { border:1px solid #c8d8d4; padding:15px 17px; border-radius:12px; margin-top:10px }
+.device,.file { width:38px; height:38px; display:grid; place-items:center; background:#ebf4f2; color:#116b60; border-radius:10px }
+.device svg,.file svg { width:22px; height:22px }
+.details { overflow-wrap:anywhere }
+.details p { margin: 2px 0 0; font-size:14px }
+small { display:block; font-size:13px; margin-top:2px }
+.actions { gap:8px }
+.inspect { font-weight:550; color:var(--accent); font-size:14px; margin-right:12px }
+.job { padding:13px 0 }
+.job + .job { border-top:1px solid var(--edge) }
+.file { background:#edf0fb; color:#455688 }
+.stopped .file { background:#fef0de; color:#8d4608 }
+.done .file { background:#edf2f2; color:#536467 }
+.facts { color:var(--sub); font-size:14px; gap:8px; flex-wrap:wrap; margin-top:2px }
+.status { display:flex; align-items:center; gap:8px }
+.status:before { content:''; width:3px; height:3px; background:#829693; border-radius:50% }
+.stopped .status { color:#93430e; font-weight:600 }
+.track { margin-top:9px; height:6px; background:#e1ebe8; border-radius:4px }
+.track div { height:100%; width:68%; background:#09806c; border-radius:4px }
+.command { min-width:100px }
+.transfers h2 { margin-bottom:7px }
+.transfers header { margin-bottom:28px }
+.transfers section + section { margin-top:24px }
+#a:target ~ .transfers .request { border-color:transparent; padding-block:8px }
+#a:target ~ .transfers .actions { grid-column:2 / -1; justify-self:end }
+#a:target ~ .transfers .status, #a:target ~ .transfers .command {
+  padding:5px 13px; border:1px solid #accfc6; color:var(--accent); font-weight:550;
+  background:#eaf6f3; font-size:14px; line-height:20px; border-radius:18px;
+}
+#a:target ~ .transfers .status:before { display:none }
+#a:target ~ .transfers .facts { margin-top:6px }
+/* A second credible approach for regular, compact requests. */
+#list:target ~ .transfers .request { border:0; border-radius:0; padding:14px 0; margin:0 }
+#list:target ~ .transfers .request + .request { border-top: 1px solid var(--edge) }
+@media (max-width: 850px) {
+  .window { grid-template-columns:185px minmax(0,1fr) }
+  main { padding-inline:28px }
+  .request { align-items:start; gap:12px }
+  .actions { grid-column:2 / -1; flex-wrap:wrap; justify-content:flex-end }
+  .job { gap:10px }
+  .facts { gap:3px; flex-direction:column; align-items:start }
+  .status:before { display:none }
+  .switch-row p { max-width:88% }
+}
+@media (max-width: 620px) {
+  .window { display:block }
+  aside { display:none }
+  main { padding:24px 16px }
+  .pair,.destination,header { flex-wrap:wrap; padding-block:10px }
+  .actions { grid-column:1 / -1 }
+  .job { grid-template-columns:auto minmax(0,1fr) }
+  .command { grid-column:2; justify-self:start }
+}

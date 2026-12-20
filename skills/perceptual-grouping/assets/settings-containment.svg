@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="410" viewBox="0 0 1080 410" font-family="Arial, Helvetica, sans-serif" role="img" aria-labelledby="title description">
+<title id="title">How many boundaries does this group need?</title>
+<desc id="description">Three Appearance panels hold labels and values fixed. A outlines every row. B encloses the section with thin dividers. C relies on open alignment.</desc>
+  <rect x="0" y="0" width="1080" height="410" rx="0" fill="#F1F5F6" stroke="none" stroke-width="1"/>
+  <text x="24" y="43" font-size="25" font-weight="700" fill="#192832" text-anchor="start">How many boundaries does this group need?</text>
+  <text x="1056" y="42" font-size="16" font-weight="700" fill="#00695E" text-anchor="end">04a</text>
+<g id="panel-A" transform="translate(24 68)">
+  <rect x="0" y="0" width="328" height="264" rx="12" fill="#FFFFFF" stroke="#CFDBE0" stroke-width="1"/>
+  <text x="20" y="40" font-size="20" font-weight="700" fill="#192832" text-anchor="start">Appearance</text>
+  <rect x="16" y="60" width="296" height="50" rx="9" fill="#F7F9FA" stroke="#CFDBE0" stroke-width="1"/>
+  <text x="30" y="91" font-size="16" font-weight="400" fill="#192832" text-anchor="start">Theme</text>
+  <text x="262" y="91" font-size="16" font-weight="400" fill="#465C68" text-anchor="end">System</text>
+  <path d="M276 83l5 5 5 -5" stroke="#465C68" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="16" y="126" width="296" height="50" rx="9" fill="#F7F9FA" stroke="#CFDBE0" stroke-width="1"/>
+  <text x="30" y="157" font-size="16" font-weight="400" fill="#192832" text-anchor="start">Text size</text>
+  <text x="262" y="157" font-size="16" font-weight="400" fill="#465C68" text-anchor="end">Medium</text>
+  <path d="M276 149l5 5 5 -5" stroke="#465C68" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="16" y="192" width="296" height="50" rx="9" fill="#F7F9FA" stroke="#CFDBE0" stroke-width="1"/>
+  <text x="30" y="223" font-size="16" font-weight="400" fill="#192832" text-anchor="start">Contrast</text>
+  <text x="262" y="223" font-size="16" font-weight="400" fill="#465C68" text-anchor="end">System</text>
+  <path d="M276 215l5 5 5 -5" stroke="#465C68" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="2" y="300" font-size="16" font-weight="700" fill="#00695E" text-anchor="start">A</text>
+  <text x="27" y="300" font-size="16" font-weight="400" fill="#465C68" text-anchor="start">One boundary per row</text>
+</g>
+<g id="panel-B" transform="translate(376 68)">
+  <rect x="0" y="0" width="328" height="264" rx="12" fill="#FFFFFF" stroke="#CFDBE0" stroke-width="1"/>
+  <text x="20" y="40" font-size="20" font-weight="700" fill="#192832" text-anchor="start">Appearance</text>
+  <rect x="16" y="60" width="296" height="182" rx="9" fill="#F7F9FA" stroke="#CFDBE0" stroke-width="1"/>
+  <path d="M30 118H298M30 184H298" stroke="#CFDBE0" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="30" y="91" font-size="16" font-weight="400" fill="#192832" text-anchor="start">Theme</text>
+  <text x="262" y="91" font-size="16" font-weight="400" fill="#465C68" text-anchor="end">System</text>
+  <path d="M276 83l5 5 5 -5" stroke="#465C68" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="30" y="157" font-size="16" font-weight="400" fill="#192832" text-anchor="start">Text size</text>
+  <text x="262" y="157" font-size="16" font-weight="400" fill="#465C68" text-anchor="end">Medium</text>
+  <path d="M276 149l5 5 5 -5" stroke="#465C68" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="30" y="223" font-size="16" font-weight="400" fill="#192832" text-anchor="start">Contrast</text>
+  <text x="262" y="223" font-size="16" font-weight="400" fill="#465C68" text-anchor="end">System</text>
+  <path d="M276 215l5 5 5 -5" stroke="#465C68" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="2" y="300" font-size="16" font-weight="700" fill="#00695E" text-anchor="start">B</text>
+  <text x="27" y="300" font-size="16" font-weight="400" fill="#465C68" text-anchor="start">One grouped surface</text>
+</g>
+<g id="panel-C" transform="translate(728 68)">
+  <rect x="0" y="0" width="328" height="264" rx="12" fill="#FFFFFF" stroke="#CFDBE0" stroke-width="1"/>
+  <text x="20" y="40" font-size="20" font-weight="700" fill="#192832" text-anchor="start">Appearance</text>
+  <text x="30" y="91" font-size="16" font-weight="400" fill="#192832" text-anchor="start">Theme</text>
+  <text x="262" y="91" font-size="16" font-weight="400" fill="#465C68" text-anchor="end">System</text>
+  <path d="M276 83l5 5 5 -5" stroke="#465C68" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="30" y="157" font-size="16" font-weight="400" fill="#192832" text-anchor="start">Text size</text>
+  <text x="262" y="157" font-size="16" font-weight="400" fill="#465C68" text-anchor="end">Medium</text>
+  <path d="M276 149l5 5 5 -5" stroke="#465C68" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="30" y="223" font-size="16" font-weight="400" fill="#192832" text-anchor="start">Contrast</text>
+  <text x="262" y="223" font-size="16" font-weight="400" fill="#465C68" text-anchor="end">System</text>
+  <path d="M276 215l5 5 5 -5" stroke="#465C68" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="2" y="300" font-size="16" font-weight="700" fill="#00695E" text-anchor="start">C</text>
+  <text x="27" y="300" font-size="16" font-weight="400" fill="#465C68" text-anchor="start">Open rows</text>
+</g>
+</svg>

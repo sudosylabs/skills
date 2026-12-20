@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Field notes · A reversible inspector</title>
+<style>
+*{box-sizing:border-box}
+:root{--accent:#28544f;--tint:#f4e8d1;--dark:#183d41}
+body{margin:0;color:#1d2d35;background:#edf1f3;font:16px/1.45 -apple-system,BlinkMacSystemFont,Arial,sans-serif}
+[hidden]{display:none!important}
+main,aside{max-width:820px;margin:24px auto}
+main{background:white;border-radius:12px;border:1px solid #d5ddde}
+header,.row,.line{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.line{justify-content:space-between}
+header{background:var(--dark);color:white;padding:15px 26px;border-radius:11px 11px 0 0}
+header b{font-size:19px;letter-spacing:-.4px}
+header span{font-size:14px}
+article{padding:24px 28px}
+h1,h2,p{margin:0}
+h1{font-size:26px;letter-spacing:-.6px}
+h2{font-size:17px}
+p,small{color:#485b64}
+p{margin-top:7px}
+section{padding:14px 0;border-top:1px solid #dce3e4;margin-top:16px}
+small{display:block;font-size:14px}
+button,input,select{font:inherit;max-width:100%;accent-color:var(--accent)}
+button,input:not([type=checkbox],[type=radio]),select{background:white;border:1px solid #85979b;color:inherit;padding:8px 13px;border-radius:7px}
+button{color:var(--accent);font-weight:600;cursor:pointer}
+button:hover:not(:disabled){background:var(--tint);color:var(--dark)}
+button:disabled{opacity:.58;cursor:default}
+.primary{color:white;background:var(--accent);border-color:var(--accent)}
+:focus-visible{outline:3px solid #395bc3;outline-offset:3px}
+label{display:inline-block}
+input[type=checkbox]{width:17px;height:17px;vertical-align:middle}
+.note{background:var(--tint);color:var(--dark);padding:12px 15px;border-radius:6px;margin-block:14px}
+aside{padding:0 12px 22px;font-size:15px}
+aside h2{color:#435761;font-size:13px;text-transform:uppercase;letter-spacing:1px}
+aside .row,aside p{margin-top:12px}
+output,pre{display:block;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.5 Menlo,monospace;margin-top:12px}
+@media(max-width:600px){main,aside{margin:10px auto}article,header{padding:16px}.row,.line{gap:9px}}
+main{background:#fbf8ee}h1{font:32px Georgia}#stage{position:relative;overflow:hidden;border-radius:9px}
+#canvas{background:#103b3b;color:white;padding:22px;min-height:204px}
+#wave{width:100%;margin-top:12px}
+#panel{position:absolute;inset:0 0 0 auto;background:var(--tint);padding:24px;width:min(78%,265px)}
+#pin{margin-top:14px}button[aria-pressed=true]{background:var(--dark);color:white}
+</style>
+<main><header><b>Field notes</b><span>Local example</span></header>
+<article><div class="line"><h1>Recordings</h1><button id="toggle" aria-expanded="false" aria-controls="panel">Show inspector</button></div>
+<section class="row"><button id="marsh">Marsh at dawn</button><button id="ferry">Ferry interview</button></section>
+<div id="stage"><div id="canvas"><h2 id="title"></h2>
+<svg id="wave" viewBox="0 0 640 120" aria-hidden="true"></svg></div>
+<div id="panel" inert><h2 id="target"></h2><p id="place"></p><button id="pin">Save favorite</button></div></div>
+<p id="status" role="status"></p></article></main>
+<aside aria-label="Exercise controls"><div class="line"><h2>Exercise controls</h2><button id="reset">Reset</button></div>
+<div class="row"><label>Behavior <select id="policy"><option value="reverse">Reverse from here</option><option value="ease">Ease into place</option><option value="queue">Queue every change</option></select></label>
+<label><input id="slow" type="checkbox"> Slow inspection</label><label><input id="reduce" type="checkbox"> Reduce motion</label></div>
+<p>Toggle twice in quick succession, then select another recording. Escape closes the inspector. System reduced motion also takes precedence.</p>
+<output id="log"></output></aside>
+<script>
+const $=id=>document.getElementById(id);
+$('reset').onclick=()=>location.reload();
+const clips=[['Marsh at dawn','North bank · 01:00'],['Ferry interview','Lower quay · 18:24']];
+const favorites=new Set(), system=matchMedia('(prefers-reduced-motion: reduce)');
+let selected=0,open=false,position=0,targets=[],raf=0,previous=0;
+function render(){
+ const [name,info]=clips[selected];
+ $('title').textContent=$('target').textContent=name;
+ $('place').textContent=info;
+ $('pin').textContent=favorites.has(selected)?'Remove favorite':'Save favorite';
+ $('marsh').setAttribute('aria-pressed',String(selected===0));
+ $('ferry').setAttribute('aria-pressed',String(selected===1));
+ $('wave').innerHTML=Array.from({length:128},(_,i)=>{
+  const h=3+Math.abs(Math.sin(i*.15+selected)*Math.cos(i*1.3))*50;
+  return '<path d="M'+(2+i*5)+' '+(60-h)+'v'+2*h+'" stroke="#ffce87" stroke-width="3"/>';
+ }).join('');
+ $('status').textContent=name+(favorites.has(selected)?' · Favorite':'');
+}
+function paint(){
+ $('panel').style.transform='translateX('+((1-position)*100)+'%)';
+ $('panel').inert=!open||position<1||targets.length>0;
+ $('log').textContent='Requested · '+(open?'Open':'Closed')+'   Visible · '+Math.round(position*100)+'%   Pending transitions · '+targets.length+
+  '\nSaved favorites · '+([...favorites].map(i=>clips[i][0]).join(', ')||'None');
+}
+let origin=0,elapsed=0;
+function tick(now){
+ const delta=Math.min(100,now-previous)/($('slow').checked?1500:260);
+ previous=now;
+ const to=targets[0];
+ if($('policy').value==='ease'){
+  // Keep the remaining travel short on reversal. Ease out toward the edge.
+  elapsed+=delta;
+  const duration=Math.sqrt(Math.abs(to-origin));
+  const t=duration?Math.min(1,elapsed/duration):1;
+  position=t===1?to:to+(origin-to)*(1-t)**2;
+ }else position=to?Math.min(1,position+delta):Math.max(0,position-delta);
+ if(position===to)targets.shift();
+ paint();
+ raf=targets.length?requestAnimationFrame(tick):0;
+}
+function request(next){
+ if(!next&&$('panel').contains(document.activeElement))$('toggle').focus();
+ open=next;
+ $('toggle').textContent=open?'Hide inspector':'Show inspector';
+ $('toggle').setAttribute('aria-expanded',String(open));
+ if(system.matches||$('reduce').checked){
+  cancelAnimationFrame(raf);raf=0;targets=[];position=Number(open);
+ }else{
+  if($('policy').value!=='queue'){
+   targets=[];origin=position;elapsed=0;previous=performance.now();
+  }
+  targets.push(Number(open));
+  if(!raf){previous=performance.now();raf=requestAnimationFrame(tick)}
+ }
+ paint();
+}
+$('toggle').onclick=()=>request(!open);
+$('marsh').onclick=()=>{selected=0;render()};
+$('ferry').onclick=()=>{selected=1;render()};
+$('pin').onclick=()=>{if(favorites.has(selected))favorites.delete(selected);else favorites.add(selected);render();paint()};
+document.onkeydown=e=>{if(e.key==='Escape'&&open)request(false)};
+$('reduce').onchange=()=>request(open);
+$('policy').onchange=()=>{targets=[];request(open)};
+system.onchange=()=>request(open);
+render();paint();
+</script></html>

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How much space does the label need?</title>
+<style>
+* { box-sizing: border-box }
+body,h1,h2,h3,p,figure { margin: 0 }
+body { font: 16px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif }
+body { background:#f0f3f5; color:#192a37; font:16px/1.35 Arial,sans-serif; padding:24px }
+h1 { font-size:22px; margin-bottom:18px }
+.grid { display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); gap:18px }
+section { padding:20px; background:white; border:1px solid #d5dee4; border-radius:10px }
+h2 { font-size:14px; color:#395b73; margin-bottom:20px }
+small { color:#526577; font-size:14px }
+
+section {margin-bottom:20px;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+p { margin-top:10px;width:165px;border-inline:1px dashed #6e7c8e;box-sizing:content-box;background:#edf3f7;line-height:24px }
+small {display:block}
+</style>
+</head>
+<body>
+<h1>How much space does the label need?</h1>
+<h2>A　Use 14 CSS pixels</h2><section><div>Verdana<small>14 px</small><p style="font-family:'Verdana',serif;font-size:14px">Ask before receiving files</p></div><div>Georgia<small>14 px</small><p style="font-family:'Georgia',serif;font-size:14px">Ask before receiving files</p></div><div>Times New Roman<small>14 px</small><p style="font-family:'Times New Roman',serif;font-size:14px">Ask before receiving files</p></div></section>
+<h2>B　Approximate the same lowercase height</h2><section><div>Verdana<small>13.3 px</small><p style="font-family:'Verdana',serif;font-size:13.3px">Ask before receiving files</p></div><div>Georgia<small>15.1 px</small><p style="font-family:'Georgia',serif;font-size:15.1px">Ask before receiving files</p></div><div>Times New Roman<small>16.2 px</small><p style="font-family:'Times New Roman',serif;font-size:16.2px">Ask before receiving files</p></div></section>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which play symbol looks centered?</title>
+<style>
+* { box-sizing: border-box }
+body,h1,h2,h3,p,figure { margin: 0 }
+body { font: 16px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif }
+body { background:#f0f3f5; color:#192a37; font:16px/1.35 Arial,sans-serif; padding:24px }
+h1 { font-size:22px; margin-bottom:18px }
+.grid { display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); gap:18px }
+section { padding:20px; background:white; border:1px solid #d5dee4; border-radius:10px }
+h2 { font-size:14px; color:#395b73; margin-bottom:20px }
+small { color:#526577; font-size:14px }
+
+section {text-align:center}
+svg {display:block;margin:auto}
+</style>
+</head>
+<body>
+<h1>Which play symbol looks centered?</h1>
+<div class="grid">
+  <section><h2>A　Centered bounds</h2><svg width="144" height="210" viewBox="0 0 144 210" role="img" aria-label="Two matching play controls, lower one with guide lines">
+<circle cx="72" cy="48" r="44" fill="#133f56"/><path d="M55 28v40l34-20Z" fill="#fff"/><circle cx="72" cy="158" r="44" fill="#133f56"/><path d="M55 138v40l34-20Z" fill="#fff"/><path d="M72 106v104M15 158h114" stroke="#fa8545" stroke-dasharray="3 2" fill="none"/></svg></section>
+  <section><h2>B　Shifted 3 units</h2><svg width="144" height="210" viewBox="0 0 144 210" role="img" aria-label="Two matching play controls, lower one with guide lines">
+<circle cx="72" cy="48" r="44" fill="#133f56"/><path d="M58 28v40l34-20Z" fill="#fff"/><circle cx="72" cy="158" r="44" fill="#133f56"/><path d="M58 138v40l34-20Z" fill="#fff"/><path d="M72 106v104M15 158h114" stroke="#fa8545" stroke-dasharray="3 2" fill="none"/></svg></section>
+  <section><h2>C　Shifted 6 units</h2><svg width="144" height="210" viewBox="0 0 144 210" role="img" aria-label="Two matching play controls, lower one with guide lines">
+<circle cx="72" cy="48" r="44" fill="#133f56"/><path d="M61 28v40l34-20Z" fill="#fff"/><circle cx="72" cy="158" r="44" fill="#133f56"/><path d="M61 138v40l34-20Z" fill="#fff"/><path d="M72 106v104M15 158h114" stroke="#fa8545" stroke-dasharray="3 2" fill="none"/></svg></section>
+</div>
+<section style="margin-top:18px"><h2>At toolbar scale　 ·　 32 px controls</h2>
+<div style="display:flex;justify-content:space-around;align-items:center">
+<div>Unadjusted　<svg style="display:inline;vertical-align:middle" width="32" height="32"><circle cx="16" cy="16" r="16" fill="#133f56"/><path d="M10 9v14l12-7Z" fill="white"/></svg></div>
+<div>Drawing +1 px　<svg style="display:inline;vertical-align:middle" width="32" height="32"><circle cx="16" cy="16" r="16" fill="#133f56"/><path d="M11 9v14l12-7Z" fill="white"/></svg></div>
+</div></section>
+</body>
+</html>

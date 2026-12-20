@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Porter · Two presentations, one approval</title>
+<style>
+*{box-sizing:border-box}
+:root{--accent:#126256;--tint:#e1efea;--dark:#183c38}
+body{margin:0;color:#1d2d35;background:#edf1f3;font:16px/1.45 -apple-system,BlinkMacSystemFont,Arial,sans-serif}
+[hidden]{display:none!important}
+main,aside{max-width:820px;margin:24px auto}
+main{background:white;border-radius:12px;border:1px solid #d5ddde}
+header,.row,.line{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.line{justify-content:space-between}
+header{background:var(--dark);color:white;padding:15px 26px;border-radius:11px 11px 0 0}
+header b{font-size:19px;letter-spacing:-.4px}
+header span{font-size:14px}
+article{padding:24px 28px}
+h1,h2,p{margin:0}
+h1{font-size:26px;letter-spacing:-.6px}
+h2{font-size:17px}
+a{color:var(--accent)}
+fieldset{min-width:0;border:1px solid #b4c3c4;padding:16px;border-radius:8px;margin:12px 0}
+legend{font-weight:bold}
+h1,h2,p,button,label{overflow-wrap:anywhere}
+.row>*{min-width:0}
+p,small{color:#485b64}
+p{margin-top:7px}
+section{padding:14px 0;border-top:1px solid #dce3e4;margin-top:16px}
+small{display:block;font-size:14px}
+button,input,select{font:inherit;max-width:100%;accent-color:var(--accent)}
+button,input:not([type=checkbox],[type=radio]),select{background:white;border:1px solid #85979b;color:inherit;padding:8px 13px;border-radius:7px}
+button{color:var(--accent);font-weight:600;cursor:pointer}
+button.primary:hover{background:var(--dark);color:white}
+button:not(.primary):hover:not(:disabled){background:var(--tint);color:var(--dark)}
+button:disabled{opacity:.58;cursor:default}
+.primary{color:white;background:var(--accent);border-color:var(--accent)}
+:focus-visible{outline:3px solid #395bc3;outline-offset:3px}
+label{display:inline-block}
+input[type=checkbox]{width:17px;height:17px;vertical-align:middle}
+.note{background:var(--tint);color:var(--dark);padding:12px 15px;border-radius:6px;margin-block:14px}
+aside{padding:0 12px 22px;font-size:15px}
+aside h2{color:#435761;font-size:13px;text-transform:uppercase;letter-spacing:1px}
+aside .row,aside p{margin-top:12px}
+output,pre{display:block;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.5 Menlo,monospace;margin-top:12px}
+@media(max-width:600px){main,aside{margin:10px auto}article,header{padding:16px}.row,.line{gap:9px}}
+#compact{max-width:380px;margin:20px auto;background:#f2f7f6;padding:20px}
+#compact button{width:100%;margin-block:8px}
+.line{padding:10px 0}.line+.line{border-top:1px solid #ccd9d7}
+</style>
+<main><header><b>Porter</b><span>Local example</span></header>
+<article><h1>Office · incoming offers</h1>
+<p>Choose which operation to continue. Only offer 41 was previously approved.</p>
+<section id="wide"><h2>Transfers</h2><div id="rows"></div></section>
+<section id="compact" hidden><div id="list"></div>
+<div id="detail" hidden><button id="back">‹ All offers</button><h2 id="title"></h2><p id="description"></p><button id="run">Continue</button></div></section>
+<p id="message" role="status" class="note">Two offers for the same file.</p></article></main>
+<aside aria-label="Exercise controls"><div class="line"><h2>Exercise controls</h2><button id="reset">Reset</button></div>
+<div class="row"><label>Presentation <select id="mode"><option>List</option><option>List and detail</option></select></label>
+<label><input id="fault" type="checkbox"> Match approval by name (fault)</label></div>
+<p>Each attempt starts from the same fixtures. Change presentation without altering the receiver journal. The deliberately flawed policy accepts a different offer for the same file.</p>
+<pre id="log">No attempts</pre></aside>
+<script>
+const $=id=>document.getElementById(id);
+$('reset').onclick=()=>location.reload();
+const offers=[
+ {id:41,file:'Archive.zip',approved:true,received:60},
+ {id:42,file:'Archive.zip',approved:false,received:0}
+];
+const journal=[];
+let current=offers[0];
+function attempt(item){
+ const granted=$('fault').checked?
+   offers.some(o=>o.file===item.file&&o.approved):item.approved;
+ const decision=granted?'Scheduled from '+item.received+' MB':'Approval requested';
+ journal.push({id:item.id,bytes:granted?100-item.received:0,approval:!granted});
+ $('message').textContent='Offer '+item.id+' · '+decision;
+ $('log').textContent=journal.map(e=>'Office · '+e.id+' · '+e.bytes+' MB scheduled · Approval requested '+(e.approval?'yes':'no')).join('\n');
+}
+for(const item of offers){
+ const note=item.received?'Interrupted · 60 of 100 MB':'New · 100 MB';
+ const row=document.createElement('div');
+ row.className='line';
+ row.innerHTML='<b>'+item.file+' · '+item.id+'</b><span>'+note+'</span><button aria-label="Continue offer '+item.id+'">Continue</button>';
+ row.querySelector('button').onclick=()=>attempt(item);
+ $('rows').append(row);
+ const button=document.createElement('button');
+ button.textContent=item.file+' · Offer '+item.id+' →';
+ button.id='offer'+item.id;
+ button.onclick=()=>{
+  current=item;$('list').hidden=true;$('detail').hidden=false;
+  $('title').textContent=item.file+' · Offer '+item.id;
+  $('description').textContent=note;
+  $('back').focus();
+ };
+ $('list').append(button);
+}
+$('run').onclick=()=>attempt(current);
+$('back').onclick=()=>{$('list').hidden=false;$('detail').hidden=true;$('offer'+current.id).focus()};
+$('mode').onchange=()=>{
+ $('wide').hidden=$('mode').selectedIndex===1;
+ $('compact').hidden=!$('wide').hidden;
+};
+
+</script></html>

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Color pairs · opaque sRGB</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#1b2b3c;background:#eef2f5;font:16px/1.45 Arial,sans-serif}
+main{max-width:980px;margin:auto;padding:26px}
+h1,h2,p{margin:0}
+h1{font-size:23px;margin-bottom:16px;letter-spacing:-.4px}
+h2{font-size:16px;margin-bottom:12px}
+section{margin-top:16px;background:white;border:1px solid #d5dee4;border-radius:10px;padding:20px}
+.tools,.line{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.tools{margin:10px 0 16px}
+.line{justify-content:space-between}
+input,select,button{font:inherit;accent-color:#2548b1}
+select,button{background:white;color:#1c384f;border:1px solid #6f8190;border-radius:6px;padding:7px 10px}
+button{cursor:pointer}
+a{color:#15499b}
+:focus-visible{outline:3px solid #235ad7;outline-offset:3px}
+small{font-size:14px}
+[hidden]{display:none!important}
+
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tile{padding:16px;border:1px solid #d0d5d9;border-radius:6px}
+.note{font-size:15px;margin-top:3px}
+code{font:13px Menlo,monospace}
+.tile b{display:block;color:#193029}
+.result{font-size:14px;margin-top:7px}
+.strip{display:flex;justify-content:space-between;padding:18px 9%;color:black;font-weight:bold}
+.track{background:linear-gradient(to right in srgb,#ff0000,#368cff)}
+.good{background:linear-gradient(to right in srgb,#101820,#215d65);color:white;position:relative}
+.track,.good{border-radius:5px;margin-top:10px}
+@media(max-width:750px){.grid{grid-template-columns:1fr}.strip{padding:14px 4%;font-size:14px}}
+</style>
+<main><h1>Which background changed the result?</h1>
+<section><h2>Supporting text on white, warm and selected rows</h2>
+<div class="tools"><label>Foreground <select id="color"><option>#647973</option><option>#367B6A</option><option>#00735F</option></select></label>
+<label>Try your own <input type="color" id="custom" value="#647973"></label><code id="value"></code></div>
+<div class="grid" id="pairs"></div></section>
+<section><h2>Build a teal ramp in OKLCH</h2>
+<div class="tools"><label>Chroma <input id="chroma" type="range" min="0" max="24" value="8"></label><output id="spec"></output></div>
+<div class="grid" id="ramp"></div><small>Canvas sRGB samples · white text · check each converted pair</small></section>
+<section><h2>Same HSL lightness, different contrast</h2>
+<div class="grid" id="hue"></div></section>
+<section><h2>One accent in two roles</h2>
+<div class="grid" id="purple"></div></section>
+<section><h2>Text along encoded sRGB gradients</h2>
+<div class="strip track">Transfer history <span>Last week</span><span>Filters</span></div>
+<div class="line" id="stops"></div>
+<div class="strip good">Transfer history <span>Last week</span><span>Filters</span></div>
+<div class="line" id="protected"></div></section>
+</main>
+<script>
+const el=id=>document.getElementById(id);
+const rgb=h=>h.slice(1).match(/../g).map(x=>parseInt(x,16));
+function luminance(bytes){
+ const [r,g,b]=bytes.map(v=>v/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);
+ return .2126*r+.7152*g+.0722*b;
+}
+function contrast(a,b){
+ const x=luminance(a), y=luminance(b);
+ return (Math.max(x,y)+.05)/(Math.min(x,y)+.05);
+}
+const ratio=(a,b)=>contrast(rgb(a),rgb(b)).toFixed(2);
+function compare(fg){
+ el('value').textContent=fg;
+ el('pairs').innerHTML=['#FFFFFF','#FAF8F3','#D6EFE4'].map(bg=>
+  '<div><div class="tile" style="background:'+bg+'"><b>Office</b><div class="note" style="color:'+fg+'">Last seen yesterday</div></div><div class="result"><code>'+bg+'</code>　'+ratio(fg,bg)+':1</div></div>').join('');
+}
+el('color').onchange=e=>{el('custom').value=e.target.value;compare(e.target.value)};
+el('custom').oninput=e=>{el('color').selectedIndex=-1;compare(e.target.value)};
+compare(el('color').value);
+function paintRamp(){
+ const canvas=document.createElement('canvas');
+ const ctx=canvas.getContext('2d',{colorSpace:'srgb'});
+ const c=el('chroma').value/100;
+ el('spec').textContent=c.toFixed(2)+' · hue 175°';
+ el('ramp').innerHTML=[40,55,70].map(l=>{
+   const request='oklch('+l+'% '+c+' 175)';
+   ctx.fillStyle='#ff0000';
+   ctx.fillStyle=request;
+   if(ctx.fillStyle==='#ff0000')return 'OKLCH unavailable';
+   ctx.fillRect(0,0,1,1);
+   const bytes=Array.from(ctx.getImageData(0,0,1,1).data).slice(0,3);
+   const hex='#'+bytes.map(b=>b.toString(16).padStart(2,'0')).join('');
+   return '<div><div class="tile" style="color:white;background:'+hex+'">Open file</div><div class="result">L '+l+'%　'+hex+'　'+ratio(hex,'#ffffff')+'</div></div>';
+ }).join('');
+}
+el('chroma').oninput=paintRamp;
+paintRamp();
+el('hue').innerHTML=['#0000FF','#FFFF00'].map(c=>'<div class="tile"><span style="color:'+c+'">Open file</span><br><code>'+c+'　'+ratio(c,'#FFFFFF')+':1</code></div>').join('')+'<p>Both at 50% lightness<br>on white</p>';
+el('purple').innerHTML=['#B57BF7','#9333EA'].map(c=>'<div><div class="tile line" style="background:#121212;color:'+c+'">Details<span style="padding:6px 12px;color:white;background:'+c+'">Send</span></div><div class="result"><code>'+c+'</code>　'+ratio(c,'#121212')+' / '+ratio(c,'#FFFFFF')+'</div></div>').join('')+'<p>Accent on dark /<br>white on accent</p>';
+function samples(id,a,b,ink){
+ el(id).innerHTML=[0,.25,.5,.75,1].map(t=>{
+ const pixel=rgb(a).map((v,i)=>Math.round(v+(rgb(b)[i]-v)*t));
+ return '<small>'+100*t+'%　'+contrast(pixel,rgb(ink)).toFixed(2)+'</small>'
+ }).join('');
+}
+samples('stops','#FF0000','#368CFF','#000000');
+samples('protected','#101820','#215D65','#FFFFFF');
+</script></html>

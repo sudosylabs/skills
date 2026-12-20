@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relay · Input destination</title>
+<style>
+*{box-sizing:border-box}
+:root{--accent:#355493;--tint:#dfe7fc;--dark:#1c273f}
+body{margin:0;color:#1d2d35;background:#edf1f3;font:16px/1.45 -apple-system,BlinkMacSystemFont,Arial,sans-serif}
+[hidden]{display:none!important}
+main,aside{max-width:820px;margin:24px auto}
+main{background:white;border-radius:12px;border:1px solid #d5ddde}
+header,.row,.line{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.line{justify-content:space-between}
+header{background:var(--dark);color:white;padding:15px 26px;border-radius:11px 11px 0 0}
+header b{font-size:19px;letter-spacing:-.4px}
+header span{font-size:14px}
+article{padding:24px 28px}
+h1,h2,p{margin:0}
+h1{font-size:26px;letter-spacing:-.6px}
+h2{font-size:17px}
+p,small{color:#485b64}
+p{margin-top:7px}
+section{padding:14px 0;border-top:1px solid #dce3e4;margin-top:16px}
+small{display:block;font-size:14px}
+button,input,select{font:inherit;max-width:100%;accent-color:var(--accent)}
+button,input:not([type=checkbox],[type=radio]),select{background:white;border:1px solid #85979b;color:inherit;padding:8px 13px;border-radius:7px}
+button{color:var(--accent);font-weight:600;cursor:pointer}
+button:hover:not(:disabled){background:var(--tint);color:var(--dark)}
+button:disabled{opacity:.58;cursor:default}
+.primary{color:white;background:var(--accent);border-color:var(--accent)}
+:focus-visible{outline:3px solid #395bc3;outline-offset:3px}
+label{display:inline-block}
+input[type=checkbox]{width:17px;height:17px;vertical-align:middle}
+.note{background:var(--tint);color:var(--dark);padding:12px 15px;border-radius:6px;margin-block:14px}
+aside{padding:0 12px 22px;font-size:15px}
+aside h2{color:#435761;font-size:13px;text-transform:uppercase;letter-spacing:1px}
+aside .row,aside p{margin-top:12px}
+output,pre{display:block;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.5 Menlo,monospace;margin-top:12px}
+@media(max-width:600px){main,aside{margin:10px auto}article,header{padding:16px}.row,.line{gap:9px}}
+button[aria-pressed=true]{color:white;background:var(--dark)}
+#screen{background:#152237;color:white;padding:36px 24px;margin:20px 0;border-radius:8px}
+#screen small,#screen p{color:#ccd7e7}#screen h1{margin-top:14px}
+#hint{margin-top:30px;color:#ffe4ae}
+</style>
+<main><header><b>Relay</b><span>Local example</span></header>
+<article><div class="row"><button id="office">Office</button><button id="station">Workstation</button></div>
+<p id="status" role="status"></p>
+<div id="screen" tabindex="0" role="group" aria-label="Local remote surface simulation">
+<small id="live"></small><h1 id="picture"></h1><p id="doc"></p>
+<div id="hint"></div></div>
+<div class="line"><button id="local">Use local controls</button><span id="mode"></span></div></article></main>
+<aside aria-label="Exercise controls"><div class="line"><h2>Exercise controls</h2><button id="reset">Reset</button></div>
+<div class="row"><button id="connect">Connect</button><button id="grant">Grant control</button><button id="frame">Deliver frame</button><button id="revoke">Revoke control</button><button id="drop">Disconnect</button></div>
+<div class="row"><button id="down">Hold Shift</button><button id="up">Release Shift</button><button id="sample">Send A</button></div>
+<p>Choose a destination. Deliver its connection, permission and picture separately. Type A or hold Shift on the focused picture. The key buttons inject sample events directly. Real keyboard input goes through the focused surface.</p>
+<div class="row"><label><input id="loss" type="checkbox"> Drop final release on disconnect</label>
+<button id="sync">Reset remote keys</button></div>
+<p>Use Hold Shift before Disconnect to isolate transport loss from leaving the picture. Reconnect to the same host to inspect and reset its key state.</p>
+<output id="received"></output><output id="keys"></output></aside>
+<script>
+const $=id=>document.getElementById(id);
+$('reset').onclick=()=>location.reload();
+const hosts=['Office','Workstation'];
+const logs=new Map(hosts.map(name=>[name,[]]));
+let selected=hosts[0], connected=true, allowed=true, fresh=true, picture=selected;
+const held=new Set();
+const shifted=new Set();
+let owner=null;
+function ready(){return connected && allowed && fresh && picture===selected && (!shifted.has(selected)||owner===selected)}
+function release(lost=false){
+ if(!owner)return;
+ if(!lost){logs.get(owner).push('Shift up');shifted.delete(owner)}
+ owner=null;
+}
+function display(){
+ $('office').setAttribute('aria-pressed',String(selected===hosts[0]));
+ $('station').setAttribute('aria-pressed',String(selected===hosts[1]));
+ $('status').textContent=selected+' · '+(connected?'Connected':'Disconnected')+' · '+(allowed?'Control granted':'View only');
+ $('live').textContent=fresh?'Current picture':'Previous picture · input suspended';
+ $('picture').textContent=picture;
+ $('doc').textContent=picture==='Office'?'Budget review':'Render queue';
+ $('hint').textContent=ready()?'Focus here to send A to '+selected:'Waiting for '+[!connected&&'connection',!allowed&&'permission',!fresh&&'current picture'].filter(Boolean).join(', ');
+ const stale=shifted.has(selected)&&!owner;
+ if(stale)$('hint').textContent=connected?'Remote Shift is still down. Reset remote keys before typing.':'Reconnect to check remote input.';
+ $('sync').disabled=!connected||!stale;
+ $('keys').textContent='Local owner · '+(owner||'none')+' · Held · '+([...held].join(', ')||'none')+
+  '\nRemote Shift down · '+([...shifted].join(', ')||'none');
+ $('mode').textContent=ready()?'Input available · '+selected:'Remote input suspended';
+ $('received').textContent=hosts.map(name=>name+' received　'+(logs.get(name).join(' → ')||'—')).join('\n');
+ $('connect').disabled=connected;
+ $('grant').disabled=!connected||allowed;
+ $('frame').disabled=!connected||fresh;
+ $('revoke').disabled=!allowed;
+ $('drop').disabled=!connected;
+}
+function suspend(lost=false){release(lost);connected=allowed=fresh=false}
+function choose(name){
+ if(selected!==name){suspend();selected=name}
+ display();
+}
+$('office').onclick=()=>choose(hosts[0]);
+$('station').onclick=()=>choose(hosts[1]);
+$('connect').onclick=()=>{connected=true;display()};
+$('frame').onclick=()=>{picture=selected;fresh=true;display()};
+$('grant').onclick=()=>{allowed=true;display()};
+$('drop').onclick=()=>{suspend($('loss').checked);display()};
+$('sync').onclick=()=>{
+ shifted.delete(selected);logs.get(selected).push('Session reset');display();
+};
+$('revoke').onclick=()=>{release();allowed=false;display()};
+function shift(on,key='Sample'){
+ if(on){
+  if(!held.size&&ready()){
+   owner=selected;shifted.add(owner);logs.get(owner).push('Shift down');
+  }
+  held.add(key);
+ }else{
+  held.delete(key);
+  if(!held.size)release();
+ }
+ display();
+}
+function send(){
+ if(ready())logs.get(selected).push(shifted.has(selected)?'A':'a');
+ display();
+}
+$('down').onclick=()=>shift(true);
+$('up').onclick=()=>shift(false);
+$('sample').onclick=send;
+$('local').onclick=()=>{release();display();$(selected==='Office'?'office':'station').focus()};
+$('screen').onkeydown=e=>{
+ if(e.repeat||e.metaKey||e.ctrlKey||e.altKey)return;
+ if(e.key==='Shift')shift(true,e.code);
+ if(e.code==='KeyA')send();
+};
+window.addEventListener('keyup',e=>{if(e.key==='Shift')shift(false,e.code)});
+$('screen').onblur=()=>{release();display()};
+window.onblur=()=>{held.clear();release();display()};
+display();
+</script></html>

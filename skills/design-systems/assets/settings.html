@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Porter · Settings contracts</title>
+<style>
+*{box-sizing:border-box}
+:root{--accent:#126256;--tint:#e1efea;--dark:#183c38}
+body{margin:0;color:#1d2d35;background:#edf1f3;font:16px/1.45 -apple-system,BlinkMacSystemFont,Arial,sans-serif}
+[hidden]{display:none!important}
+main,aside{max-width:820px;margin:24px auto}
+main{background:white;border-radius:12px;border:1px solid #d5ddde}
+header,.row,.line{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.line{justify-content:space-between}
+header{background:var(--dark);color:white;padding:15px 26px;border-radius:11px 11px 0 0}
+header b{font-size:19px;letter-spacing:-.4px}
+header span{font-size:14px}
+article{padding:24px 28px}
+h1,h2,p{margin:0}
+h1{font-size:26px;letter-spacing:-.6px}
+h2{font-size:17px}
+a{color:var(--accent)}
+fieldset{min-width:0;border:1px solid #b4c3c4;padding:16px;border-radius:8px;margin:12px 0}
+legend{font-weight:bold}
+h1,h2,p,button,label{overflow-wrap:anywhere}
+.row>*{min-width:0}
+p,small{color:#485b64}
+p{margin-top:7px}
+section{padding:14px 0;border-top:1px solid #dce3e4;margin-top:16px}
+small{display:block;font-size:14px}
+button,input,select{font:inherit;max-width:100%;accent-color:var(--accent)}
+button,input:not([type=checkbox],[type=radio]),select{background:white;border:1px solid #85979b;color:inherit;padding:8px 13px;border-radius:7px}
+button{color:var(--accent);font-weight:600;cursor:pointer}
+button.primary:hover{background:var(--dark);color:white}
+button:not(.primary):hover:not(:disabled){background:var(--tint);color:var(--dark)}
+button:disabled{opacity:.58;cursor:default}
+.primary{color:white;background:var(--accent);border-color:var(--accent)}
+:focus-visible{outline:3px solid #395bc3;outline-offset:3px}
+label{display:inline-block}
+input[type=checkbox]{width:17px;height:17px;vertical-align:middle}
+.note{background:var(--tint);color:var(--dark);padding:12px 15px;border-radius:6px;margin-block:14px}
+aside{padding:0 12px 22px;font-size:15px}
+aside h2{color:#435761;font-size:13px;text-transform:uppercase;letter-spacing:1px}
+aside .row,aside p{margin-top:12px}
+output,pre{display:block;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.5 Menlo,monospace;margin-top:12px}
+@media(max-width:600px){main,aside{margin:10px auto}article,header{padding:16px}.row,.line{gap:9px}}
+section label{font-weight:600}small{margin-top:5px}
+section>div{flex:1;min-width:170px}section{margin-top:6px;padding:20px 0}
+</style>
+<main><header><b>Porter</b><span>Local example</span></header>
+<article><h1>Receiving</h1>
+<p>Studio · saved devices</p>
+<div id="settings"></div>
+<p class="note" role="status" id="status">No changes pending.</p></article></main>
+<aside aria-label="Exercise controls"><div class="line"><h2>Exercise controls</h2><button id="reset">Reset</button></div>
+<div class="row"><label>Implementation <select id="style"><option value="local">Local rows</option><option value="universal">Universal row (fault)</option><option value="composed" selected>Composed controls</option></select></label>
+<button id="approve">Confirm exception</button><button id="reject">Reject exception</button></div>
+<p>Change the exception, then change implementation before confirming. Inspect what survived.</p>
+<pre id="facts"></pre></aside>
+<script>
+const $=id=>document.getElementById(id);
+$('reset').onclick=()=>location.reload();
+const state={ask:true,auto:false,folder:'Downloads',pending:false};
+const exception='If enabled, files from Office can arrive even while you are away.';
+const blocked='System settings currently prevent notifications.';
+function announce(message){
+ $('status').textContent=message+(state.pending&&!message.includes('Office')?' Office change still pending.':'');
+ $('facts').textContent='Default approval · '+(state.ask?'Ask':'Automatic')+
+  ' / Office override · '+(state.auto?'On':'Off')+' / Folder · '+state.folder+
+  '\nPending change · '+(state.pending?'Yes':'No');
+ $('approve').disabled=$('reject').disabled=!state.pending;
+}
+function request(){
+ state.pending=true;
+ announce('Waiting for confirmation. Office’s current rule still applies.');
+}
+function changeFolder(){
+ state.folder=state.folder==='Downloads'?'Pictures':'Downloads';
+ $('path').textContent=state.folder;
+ announce('New destination · '+state.folder);
+}
+function connect(){
+ const ask=$('ask'),auto=$('auto');
+ ask.checked=state.ask;auto.checked=state.auto;auto.disabled=state.pending;
+ ask.onchange=()=>{state.ask=ask.checked;announce('Receiving default updated.')};
+ auto.onchange=()=>{auto.checked=state.auto;request();auto.disabled=true};
+ $('folder').onclick=changeFolder;
+ $('path').textContent=state.folder;
+}
+function local(){
+ $('settings').innerHTML=`<section class="line"><label for="ask">Ask before receiving</label><input id="ask" type="checkbox"></section>
+ <section class="line"><div><label for="auto">Always allow Office</label><small id="why">${exception}</small></div><input id="auto" type="checkbox" aria-describedby="why"></section>
+ <section class="line"><div>Save to <b id="path"></b></div><button id="folder">Change folder</button></section>
+ <section class="line"><div><label for="notify">Show notifications</label><small id="restriction">${blocked}</small></div><input id="notify" type="checkbox" disabled aria-describedby="restriction"></section>`;
+ connect();
+}
+// Negative control. One renderer demands copy even for commands and
+// drops the description association while switching markup by kind.
+function universalRow(id,title,description,kind,restricted=false){
+ const control=kind==='folder'?'<button id="folder">Change folder</button>':
+  '<input type="checkbox" id="'+id+'" '+(restricted?'disabled':'')+'>';
+ return '<section class="line"><div><label for="'+id+'">'+title+'</label><small>'+description+'</small></div>'+control+'</section>';
+}
+function universal(){
+ $('settings').innerHTML=universalRow('ask','Ask before receiving','Choose whether to ask.','toggle')+
+ universalRow('auto','Always allow Office',exception,'toggle')+
+ universalRow('folder','Save to <b id="path"></b>','Choose where to save files.','folder')+
+ universalRow('notify','Show notifications',blocked,'toggle',true);
+ connect();
+}
+// The row supplies layout. The checkbox supplies the specific association.
+function row(content,control){
+ const section=document.createElement('section');
+ section.className='line';section.append(content,control);return section;
+}
+function setting(id,title,description){
+ const text=document.createElement('div'), label=document.createElement('label');
+ const input=document.createElement('input');
+ input.type='checkbox';input.id=id;label.htmlFor=id;label.textContent=title;
+ text.append(label);
+ if(description){
+  const help=document.createElement('small');help.id=id+'-help';
+  help.textContent=description;input.setAttribute('aria-describedby',help.id);text.append(help);
+ }
+ return row(text,input);
+}
+function composed(){
+ const label=document.createElement('div'), path=document.createElement('b');
+ path.id='path';label.append('Save to ',path);
+ const button=document.createElement('button');button.id='folder';button.textContent='Change folder';
+ $('settings').replaceChildren(
+  setting('ask','Ask before receiving'),
+  setting('auto','Always allow Office',exception),
+  row(label,button),
+  setting('notify','Show notifications',blocked)
+ );
+ $('notify').disabled=true;connect();
+}
+function render(){
+ ({local,universal,composed})[$('style').value]();
+ announce(state.pending?'Office change pending. The current rule still applies.':'Current settings loaded.');
+}
+$('style').onchange=render;
+function finish(ok){
+ if(!state.pending)return;
+ if(ok)state.auto=!state.auto;
+ state.pending=false;render();
+ announce(ok?'Office rule confirmed.':'Office rule unchanged. Permission denied.');
+}
+$('approve').onclick=()=>finish(true);
+$('reject').onclick=()=>finish(false);
+render();
+</script></html>
