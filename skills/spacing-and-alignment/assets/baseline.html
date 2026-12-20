@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which edges should agree?</title>
+<style>
+* { box-sizing: border-box }
+body,h1,h2,h3,p,figure { margin: 0 }
+body { font: 16px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif }
+body { background:#f0f3f5; color:#192a37; font:16px/1.35 Arial,sans-serif; padding:24px }
+h1 { font-size:22px; margin-bottom:18px }
+.grid { display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); gap:18px }
+section { padding:20px; background:white; border:1px solid #d5dee4; border-radius:10px }
+h2 { font-size:14px; color:#395b73; margin-bottom:20px }
+small { color:#526577; font-size:14px }
+
+.row {display:flex;gap:12px;align-items:center;height:56px;position:relative}
+.row b {font-size:34px;line-height:44px}
+.row span {font-size:15px;line-height:22px;color:#395b73}
+section + section .row {align-items:baseline;padding-top:6px}
+.line i {display:inline-block;position:relative;width:0;height:0;vertical-align:baseline}
+.line i:after {content:"";position:absolute;top:0;left:-4px;width:168px;border-bottom:1px dashed #c24e23}
+.line span i:after {width:102px}
+.line {margin-top:16px}
+</style>
+</head>
+<body>
+<h1>Which edges should agree?</h1>
+<div class="grid">
+  <section><h2>A　Center the boxes</h2><div class="row"><b>Transfers</b><span>24 items</span></div><div class="row line"><b><i></i>Transfers</b><span><i></i>24 items</span></div></section>
+  <section><h2>B　Align the baselines</h2><div class="row"><b>Transfers</b><span>24 items</span></div><div class="row line"><b><i></i>Transfers</b><span><i></i>24 items</span></div></section>
+</div>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relay · review workbench</title>
+<style>
+* { box-sizing: border-box }
+body,h1,h2,h3,p,figure { margin: 0 }
+body { font: 16px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif }
+body { background:#e9e9ea; color:#27292d; --edge:#cbcccf; font-size:14px }
+.work { display:flex; flex-direction:column; min-height:650px; height:100vh }
+header,footer,.tab,.tools,.play,.cap,.tabs,.nav div { display:flex; align-items:center; gap:15px }
+header { padding:0 20px; border-bottom:1px solid var(--edge); height:52px; gap:26px }
+header b { font-size:18px; letter-spacing:-.6px }
+.mark { color:#b4481b; margin-right:6px; font-size:23px }
+.tabs { align-self:stretch; align-items:end; gap:4px }
+.tab { height:42px; padding:0 18px; border-radius:8px 8px 0 0 }
+.active { background:#fff; margin-bottom:-1px; border:1px solid var(--edge); border-bottom-color:white; font-weight:600 }
+header small { margin-left:auto; font-size:13px }
+.core { flex:1; display:grid; grid-template-columns:172px minmax(0,1fr) 196px; grid-template-rows:auto minmax(0,1fr) }
+.tools { background:white; padding:0 17px; height:51px; grid-column:1/-1; border-bottom:1px solid var(--edge) }
+.tools span { margin-left:auto; border:1px solid #ccc; padding:4px 10px; border-radius:5px }
+.nav,aside { padding:21px 13px; background:#f6f6f6 }
+h2 { font-size:13px; margin:0 8px 14px; color:#555962 }
+.nav div { padding:8px; border-radius:5px; gap:8px }
+.nav .current { background:#f7e1d3; color:#7e3616; font-weight:600 }
+aside p { font-size:13px; margin:15px 8px 0; color:#5f626a }
+aside b { display:block; font-size:14px; margin:3px 8px; font-weight:550 }
+hr { border:0; border-top:1px solid var(--edge); margin:23px 8px }
+.stage { display:flex; min-width:0; gap:1px; background:#5a616c }
+.scene { flex:1; min-width:0; display:flex; flex-direction:column; background:#131a25; color:#d5dce7 }
+.alt { display:none }
+.cap,.play,footer { padding:13px 18px; font-size:13px; font-variant-numeric:tabular-nums }
+.cap { justify-content:space-between }
+.screen { flex:1; display:grid; place-items:center; min-height:0; overflow:hidden }
+svg { display:block; width:100%; height:100%; min-height:0; max-height:calc(100vh - 250px) }
+.play i { flex:1; height:4px; background:linear-gradient(to right,#ffab72 40%,#586375 40%) }
+footer { justify-content:space-between; height:33px; border-top:1px solid var(--edge); background:#fff }
+#panels:target ~ .work .core { padding:18px; gap:18px; grid-template-columns:23% minmax(0,1fr) 27% }
+#panels:target ~ .work :is(.nav,aside,.stage,.tools) { border-radius:12px; box-shadow:0 2px 6px #0002; overflow:hidden }
+#panels:target ~ .work .active { margin:0 0 4px; border:1px solid var(--edge); border-radius:8px }
+#compare:target ~ .work :is(.nav,aside) { display:none }
+#compare:target ~ .work .core { grid-template-columns:minmax(0,1fr) }
+#compare:target ~ .work .alt { display:flex }
+#compare:target ~ .work .single { display:none }
+/* Preserve the original side widths at the study's 1120 px viewport. */
+#joined:target ~ .work .core { grid-template-columns:249.32px minmax(0,1fr) 292.68px }
+.long, .nav .extended { display:none }
+#details:target ~ .work .extended { display:block }
+#details:target ~ .work .short { display:none }
+#details:target ~ .work .long { display:inline; overflow-wrap:anywhere }
+@media(max-width:900px) {
+  #single:target ~ .work .core { grid-template-columns:minmax(0,1fr) }
+  #single:target ~ .work :is(aside,.nav) { display:none }
+  #single:target ~ .work .narrow { display:inline }
+}
+.narrow { display:none }
+</style>
+</head>
+<body>
+<span id="panels" hidden></span><span id="single" hidden></span><span id="compare" hidden></span>
+<span id="joined" hidden></span><span id="details" hidden></span>
+<div class="work">
+<header><b><span class="mark">◩</span>Relay</b><div class="tabs"><div class="tab">Home</div><div class="tab active">Studio · Desktop　×</div><div class="tab">Office · Desktop　×</div></div><small>Connected</small></header>
+<div class="core">
+  <div class="tools"><b>Coastline / Color review</b><span class="narrow">Sources</span><span class="narrow">Inspector</span><span class="single">Compare with Office</span><span class="alt">Exit comparison</span>View only</div>
+  <div class="nav"><h2>Sources</h2><div>01　Harbor</div><div class="current short">02　Headland</div><div class="current extended">02　Headland — winter light, final grade</div><div>03　Return</div></div>
+  <div class="stage">
+    <section class="scene ">
+<div class="cap"><b>Studio</b><span>Review · Take 02</span></div>
+<div class="screen">
+<svg viewBox="0 0 760 422" role="img" aria-label="Illustrated sunset over a headland with a lighthouse">
+<defs><linearGradient id="sky1" x2="0" y2="100%"><stop stop-color="#d87863"/><stop offset="1" stop-color="#f8d59f"/></linearGradient></defs>
+<path fill="url(#sky1)" d="M0 0h760v300H0z"/>
+<circle cx="515" cy="180" r="63" fill="#ffefbb"/>
+<path fill="#d89c80" d="M0 222l95-21 75-33 42 13 64-13 100 52 59 8 81 24H0"/>
+<path fill="#917284" d="M0 180L90 203 147 180 230 215 344 227 415 257H0M760 163l-50 13-84 47-66 16-128 22h328"/>
+<path fill="#406076" d="M0 245H760V422H0z"/>
+<path fill="#719094" d="M0 246h760v38L0 315Z"/>
+<path fill="#edc08e" d="M390 246h146l-26 7 47 4-98 5 87 2-82 8-55-1 35-6-36-5 60-3-46-4zM390 282l153-8-74 8-46 1z"/>
+<path fill="#273f55" d="M760 210l-59 8-44 21-55 13 56 6h102zM0 215l164-5 51 24 61 10 69 36H0z"/>
+<path fill="#202c42" d="M0 210l66 12 96-3 63 23 38 25 80 20 24 31 39 15-204-8-58 19L0 310z"/>
+<g transform="translate(135 116)"><path fill="#fff1cd" d="M-9 24H9L16 100H-16z"/><path fill="#c47b61" d="M1 24h8l7 76H3z"/><path fill="#a23f32" d="M-11 45H11l1 14h-24z"/><path fill="#1e2b3c" d="M-16 20h32v6h-32zM-14 8l14-10L14 8zM-10 8h20v12h-20zM-3 76h5v9h-5z"/><path fill="#ffcf80" d="M-7 10H7v9H-7z"/></g>
+<path stroke="#37354a" fill="none" stroke-width="2" d="M270 114q10 1 13 7 5-8 12-9m40 32q8-1 10 5 2-6 10-8m-60 17q5-1 9 3 3-6 9-7"/>
+<path fill="#172135" d="M0 271l125 51 35 25 128 29 82 46H0M760 287l-47 6-37 34-88 20-76 75h248"/>
+<path stroke="#aec7be" stroke-width="2" d="M390 299h70m43 9h70m-170 12h83m-50 21h118m-193 17h60m159-57h44m-150 70h38"/>
+</svg>
+</div>
+<div class="play"><span>▶</span><time>00:18 / 00:45</time><i></i><span>Fit</span></div>
+</section>
+    <section class="scene alt">
+<div class="cap"><b>Office</b><span>Review · Take 03</span></div>
+<div class="screen">
+<svg viewBox="0 0 760 422" role="img" aria-label="Illustrated sunset over a headland with a lighthouse">
+<defs><linearGradient id="sky2" x2="0" y2="100%"><stop stop-color="#8878ad"/><stop offset="1" stop-color="#f8d59f"/></linearGradient></defs>
+<path fill="url(#sky2)" d="M0 0h760v300H0z"/>
+<circle cx="560" cy="180" r="63" fill="#ffefbb"/>
+<path fill="#d89c80" d="M0 222l95-21 75-33 42 13 64-13 100 52 59 8 81 24H0"/>
+<path fill="#917284" d="M0 180L90 203 147 180 230 215 344 227 415 257H0M760 163l-50 13-84 47-66 16-128 22h328"/>
+<path fill="#406076" d="M0 245H760V422H0z"/>
+<path fill="#719094" d="M0 246h760v38L0 315Z"/>
+<path fill="#edc08e" d="M390 246h146l-26 7 47 4-98 5 87 2-82 8-55-1 35-6-36-5 60-3-46-4zM390 282l153-8-74 8-46 1z"/>
+<path fill="#273f55" d="M760 210l-59 8-44 21-55 13 56 6h102zM0 215l164-5 51 24 61 10 69 36H0z"/>
+<path fill="#202c42" d="M0 210l66 12 96-3 63 23 38 25 80 20 24 31 39 15-204-8-58 19L0 310z"/>
+<g transform="translate(135 116)"><path fill="#fff1cd" d="M-9 24H9L16 100H-16z"/><path fill="#c47b61" d="M1 24h8l7 76H3z"/><path fill="#a23f32" d="M-11 45H11l1 14h-24z"/><path fill="#1e2b3c" d="M-16 20h32v6h-32zM-14 8l14-10L14 8zM-10 8h20v12h-20zM-3 76h5v9h-5z"/><path fill="#ffcf80" d="M-7 10H7v9H-7z"/></g>
+<path stroke="#37354a" fill="none" stroke-width="2" d="M270 114q10 1 13 7 5-8 12-9m40 32q8-1 10 5 2-6 10-8m-60 17q5-1 9 3 3-6 9-7"/>
+<path fill="#172135" d="M0 271l125 51 35 25 128 29 82 46H0M760 287l-47 6-37 34-88 20-76 75h248"/>
+<path stroke="#aec7be" stroke-width="2" d="M390 299h70m43 9h70m-170 12h83m-50 21h118m-193 17h60m159-57h44m-150 70h38"/>
+</svg>
+</div>
+<div class="play"><span>▶</span><time>00:18 / 00:45</time><i></i><span>Fit</span></div>
+</section>
+  </div>
+  <aside><h2>Inspector</h2><p>Source</p><b><span class="short">Headland</span><span class="long">Headland — winter light, final grade</span></b><p>Duration</p><b>00:45</b><p>Frame rate</p><b><span class="short">24 fps</span><span class="long">3840 × 2160 at 24 fps</span></b><hr><h2>Remote display</h2><p>Computer</p><b><span class="short">Studio</span><span class="long">Studio · North editing suite</span></b><p>Playback</p><b>Muted</b></aside>
+</div>
+<footer><span>Coastline　/　02 <span class="short">Headland</span><span class="long">Headland — winter light, final grade</span></span><span>Review mode</span></footer>
+</div>
+</body>
+</html>

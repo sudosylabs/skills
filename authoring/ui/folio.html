@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Folio · reading study</title>
+<style>
+* { box-sizing: border-box }
+body,h1,h2,h3,p,figure { margin: 0 }
+body { font: 16px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif }
+body { background:#fbf8ee; color:#2d322a; font-family:Georgia,serif }
+header,.meta,.by,.chapter,aside,footer { font-family:Arial,sans-serif; font-size:14px }
+header,footer,.by { display:flex; align-items:center; justify-content:space-between }
+header { height:64px; padding:0 30px; border-bottom:1px solid #dcdacb }
+header b { font:italic bold 27px Georgia; letter-spacing:-1px }
+header span { color:#545d51 }
+nav { font-size:16px }
+main { display:grid; grid-template-columns:215px 1fr; min-height:calc(100vh - 64px) }
+aside { padding:38px 23px; border-right:1px solid #dedacc; background:#f3f0e5 }
+.chapter { color:#934327; font-weight:bold; font-size:12px; text-transform:uppercase; letter-spacing:1.55px }
+aside h2 { font:22px/1.25 Georgia; margin:9px 0 25px }
+aside div { margin:18px 0; color:#62645c }
+aside .current { color:#8f3518; font-weight:600 }
+article { width:calc(100% - 84px); max-width:608px; margin:42px auto }
+h1 { font-size:46px; letter-spacing:-1.6px; font-weight:400; line-height:1.12; margin:12px 0 15px }
+.by { color:#656458; padding-bottom:22px; border-bottom:1px solid #dad4bd }
+p { font-size:19px; line-height:1.58; margin-top:17px }
+p:first-of-type::first-letter { font-size:54px; float:left; line-height:1; padding-right:7px; color:#973d21 }
+mark { background:#f5e2a4; color:inherit }
+footer { margin-top:26px; padding-top:14px; border-top:1px solid #dad4bd; color:#686659 }
+#wide:target ~ main article { max-width:none }
+#tight:target ~ main p { line-height:1.12 }
+#flat:target ~ main :is(h1,.chapter,.by,p,footer) { font: 16px/1.5 Arial,sans-serif; letter-spacing:0; color:#30342f; text-transform:none }
+#flat:target ~ main p::first-letter { all:unset }
+#plain:target ~ main p:first-of-type::first-letter { all:unset }
+#plain:target ~ main h1 { font:italic 42px/1.16 Georgia,serif; letter-spacing:-1px }
+#plain:target ~ main .chapter { text-transform:none; letter-spacing:0; font-size:14px }
+#plain:target ~ main .by { border:0; padding-bottom:9px }
+#plain:target ~ main p + p { text-indent:1.55em; margin-top:0 }
+@media(max-width:850px) {
+ main { display:block }
+ aside,header span { display:none }
+ article { width:calc(100% - 48px); margin:28px auto }
+ h1 { font-size:36px }
+ p {font-size:18px}
+}
+</style>
+</head>
+<body>
+<span hidden id="plain"></span><span id="wide" hidden></span><span id="flat" hidden></span><span id="tight" hidden></span>
+<header><b>Folio.</b><span>Library　 /　 Essays　 /　 Fieldwork</span><nav>Contents　　 Aa　　 Notes</nav></header>
+<main>
+<aside>
+  <span class="chapter">Reading now</span>
+  <h2>Along the<br>tidal path</h2>
+  <div>01　Low water</div>
+  <div class="current">02　The crossing</div>
+  <div>03　East bank</div>
+  <div>04　The last ferry</div>
+</aside>
+<article>
+  <div class="chapter">02　/　The crossing</div>
+  <h1>Where the river turns</h1>
+  <div class="by"><span>Mira Bell　·　Field notes</span><span>1 highlight</span></div>
+  <p>Every morning the ferry cut a diagonal across the river. From the hill it looked as though the pilot had missed the landing. Only when we came down to the bank could we see the current doing half the work.</p>
+  <p>The tide had left a fine line of straw on the steps. A boy in a green coat was counting the risers, starting again each time a wave broke over his boots. <mark>There was a clock in the stonework</mark> if you knew where to look.</p>
+  <p>By noon the rope hung slack. The pilot shut the little gate and walked back up the path with a loaf under one arm. We waited in the shade of the ticket office until the water began to move again.</p>
+  <footer><span>Along the tidal path</span><span>Next　 East bank →</span></footer>
+</article>
+</main>
+</body>
+</html>

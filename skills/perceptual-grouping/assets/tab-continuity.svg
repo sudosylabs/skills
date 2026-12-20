@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="379" viewBox="0 0 1080 379" font-family="Arial, Helvetica, sans-serif" role="img" aria-labelledby="title description">
+<title id="title">Which tab owns the content?</title>
+<desc id="description">Office PC stays selected in all three views. The edge below the selected tab opens in B. In C Terminal receives a focus ring while Office PC remains active.</desc>
+  <rect x="0" y="0" width="1080" height="379" rx="0" fill="#F1F5F6" stroke="none" stroke-width="1"/>
+  <text x="24" y="43" font-size="25" font-weight="700" fill="#192832" text-anchor="start">Which tab owns the content?</text>
+  <text x="1056" y="42" font-size="16" font-weight="700" fill="#00695E" text-anchor="end">05</text>
+<g id="panel-A" transform="translate(24 68)">
+  <rect x="0" y="0" width="328" height="233" rx="12" fill="#FFFFFF" stroke="#CFDBE0" stroke-width="1"/>
+  <rect x="14" y="18" width="300" height="196" rx="8" fill="#FFFFFF" stroke="#A4B5BE" stroke-width="1"/>
+  <path d="M15 66V26Q15 19 22 19H306Q313 19 313 26V66" stroke="none" stroke-width="0" fill="#EDF2F4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M15 66H313" stroke="#A4B5BE" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="54" y="52" font-size="15" font-weight="400" fill="#465C68" text-anchor="middle">Home</text>
+  <text x="144" y="52" font-size="15" font-weight="700" fill="#00695E" text-anchor="middle">Office PC</text>
+  <text x="255" y="52" font-size="15" font-weight="400" fill="#465C68" text-anchor="middle">Terminal</text>
+<g transform="translate(34 94)">
+  <rect x="2" y="0" width="24" height="16" rx="2" fill="none" stroke="#465C68" stroke-width="1.8"/>
+  <path d="M0 19H28" stroke="#465C68" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+  <text x="34" y="147" font-size="20" font-weight="700" fill="#192832" text-anchor="start">Office PC</text>
+  <text x="34" y="174" font-size="16" font-weight="400" fill="#465C68" text-anchor="start">Desktop session</text>
+  <text x="2" y="269" font-size="16" font-weight="700" fill="#00695E" text-anchor="start">A</text>
+  <text x="27" y="269" font-size="16" font-weight="400" fill="#465C68" text-anchor="start">Selection by text treatment</text>
+</g>
+<g id="panel-B" transform="translate(376 68)">
+  <rect x="0" y="0" width="328" height="233" rx="12" fill="#FFFFFF" stroke="#CFDBE0" stroke-width="1"/>
+  <rect x="14" y="18" width="300" height="196" rx="8" fill="#FFFFFF" stroke="#A4B5BE" stroke-width="1"/>
+  <path d="M15 66V26Q15 19 22 19H306Q313 19 313 26V66" stroke="none" stroke-width="0" fill="#EDF2F4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M15 66H313" stroke="#A4B5BE" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M92 66V36 Q92 28 100 28 H188 Q196 28 196 36 V66" stroke="#A4B5BE" stroke-width="1" fill="#FFFFFF" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M93 66H195" stroke="#FFFFFF" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="54" y="52" font-size="15" font-weight="400" fill="#465C68" text-anchor="middle">Home</text>
+  <text x="144" y="52" font-size="15" font-weight="700" fill="#00695E" text-anchor="middle">Office PC</text>
+  <text x="255" y="52" font-size="15" font-weight="400" fill="#465C68" text-anchor="middle">Terminal</text>
+<g transform="translate(34 94)">
+  <rect x="2" y="0" width="24" height="16" rx="2" fill="none" stroke="#465C68" stroke-width="1.8"/>
+  <path d="M0 19H28" stroke="#465C68" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+  <text x="34" y="147" font-size="20" font-weight="700" fill="#192832" text-anchor="start">Office PC</text>
+  <text x="34" y="174" font-size="16" font-weight="400" fill="#465C68" text-anchor="start">Desktop session</text>
+  <text x="2" y="269" font-size="16" font-weight="700" fill="#00695E" text-anchor="start">B</text>
+  <text x="27" y="269" font-size="16" font-weight="400" fill="#465C68" text-anchor="start">Selected tab joins content</text>
+</g>
+<g id="panel-C" transform="translate(728 68)">
+  <rect x="0" y="0" width="328" height="233" rx="12" fill="#FFFFFF" stroke="#CFDBE0" stroke-width="1"/>
+  <rect x="14" y="18" width="300" height="196" rx="8" fill="#FFFFFF" stroke="#A4B5BE" stroke-width="1"/>
+  <path d="M15 66V26Q15 19 22 19H306Q313 19 313 26V66" stroke="none" stroke-width="0" fill="#EDF2F4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M15 66H313" stroke="#A4B5BE" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M92 66V36 Q92 28 100 28 H188 Q196 28 196 36 V66" stroke="#A4B5BE" stroke-width="1" fill="#FFFFFF" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M93 66H195" stroke="#FFFFFF" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="208" y="29" width="95" height="34" rx="6" fill="none" stroke="#192832" stroke-width="2"/>
+  <text x="54" y="52" font-size="15" font-weight="400" fill="#465C68" text-anchor="middle">Home</text>
+  <text x="144" y="52" font-size="15" font-weight="700" fill="#00695E" text-anchor="middle">Office PC</text>
+  <text x="255" y="52" font-size="15" font-weight="400" fill="#465C68" text-anchor="middle">Terminal</text>
+<g transform="translate(34 94)">
+  <rect x="2" y="0" width="24" height="16" rx="2" fill="none" stroke="#465C68" stroke-width="1.8"/>
+  <path d="M0 19H28" stroke="#465C68" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+  <text x="34" y="147" font-size="20" font-weight="700" fill="#192832" text-anchor="start">Office PC</text>
+  <text x="34" y="174" font-size="16" font-weight="400" fill="#465C68" text-anchor="start">Desktop session</text>
+  <text x="2" y="269" font-size="16" font-weight="700" fill="#00695E" text-anchor="start">C</text>
+  <text x="27" y="269" font-size="16" font-weight="400" fill="#465C68" text-anchor="start">Focus moves to Terminal</text>
+</g>
+</svg>

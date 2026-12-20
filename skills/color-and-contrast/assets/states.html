@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transfer row · combined states</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#1b2b3c;background:#eef2f5;font:16px/1.45 Arial,sans-serif}
+main{max-width:980px;margin:auto;padding:26px}
+h1,h2,p{margin:0}
+h1{font-size:23px;margin-bottom:16px;letter-spacing:-.4px}
+h2{font-size:16px;margin-bottom:12px}
+section{margin-top:16px;background:white;border:1px solid #d5dee4;border-radius:10px;padding:20px}
+.tools,.line{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.tools{margin:10px 0 16px}
+.line{justify-content:space-between}
+input,select,button{font:inherit;accent-color:#2548b1}
+select,button{background:white;color:#1c384f;border:1px solid #6f8190;border-radius:6px;padding:7px 10px}
+button{cursor:pointer}
+a{color:#15499b}
+:focus-visible{outline:3px solid #235ad7;outline-offset:3px}
+small{font-size:14px}
+[hidden]{display:none!important}
+
+#surface{--bg:#fff;--fg:#1f2938;--note:#42526a;--select:#e1eaff;--blue:#184aad;--bad:#9b2717;--rail:#b4becb;background:var(--bg);color:var(--fg);padding:30px}
+#surface.dark{--bg:#142133;--fg:#fff;--select:#253e66;--note:#cfdaeb;--blue:#a8cdff;--bad:#ffb6a5;--rail:#5f738d}
+#row{display:flex;align-items:center;gap:20px;padding:20px;border:2px solid transparent;flex-wrap:wrap;cursor:pointer;border-radius:7px}
+#row[aria-checked=true]{background:var(--select);border-color:var(--blue)}
+#row:focus{outline:3px solid var(--blue);outline-offset:4px}
+#row b{font-size:19px}
+#row small{display:block;color:var(--note)}
+#box{width:24px;height:24px;border:2px solid var(--note);display:grid;place-content:center;font-weight:bold}
+#job{margin-left:auto;width:240px;max-width:100%}
+#rail{height:8px;background:var(--rail);margin-top:9px}
+#rail div{height:100%;width:64%;background:var(--blue)}
+.error #job{color:var(--bad);font-weight:bold}
+.error #rail div{background:var(--bad)}
+#surface.mono{filter:grayscale(1)}
+@media(forced-colors:active){#row[aria-checked=true],#row:focus{border-color:Highlight;outline-color:CanvasText}#rail{border:1px solid CanvasText}#rail div{border-top:5px solid CanvasText}}
+/* Counterexample: both selection and a failed job claim the same ground. */
+#surface.shared #box{visibility:hidden}
+#surface.shared #row[aria-checked=true]{border-color:transparent}
+#surface.shared.error #row:has(#job:not([hidden])){background:#ffe5da;color:#4e1b14;--note:#522820;--bad:#9b2717}
+#surface.shared #connection{font-size:0;height:20.3px;display:flex;align-items:center}
+#surface.shared #connection:before{content:"";display:inline-block;width:11px;height:11px;background:#128353;border-radius:50%}
+#surface.shared.offline #connection:before{background:#a83841}
+#surface.shared #row:focus{outline-color:var(--select)}
+</style><main><h1>Which distinctions survive together?</h1>
+<div class="tools">
+<label><input id="connected" type="checkbox" checked> Connected</label>
+<label><input id="transfer" type="checkbox" checked> Show job</label>
+<label><input id="error" type="checkbox"> Write failed</label>
+<label><input id="dark" type="checkbox"> Dark</label>
+<label><input id="mono" type="checkbox"> Grayscale</label>
+<label><input id="shared" type="checkbox"> Competing cues</label>
+<button id="focus">Focus row</button></div>
+<section id="surface">
+<div id="row" role="checkbox" tabindex="0" aria-checked="true">
+<span id="box" aria-hidden="true"></span>
+<div><b>Office</b><small id="connection"></small></div>
+<div id="job"><span id="state"></span><div id="rail"><div></div></div></div>
+</div></section>
+<section>Click the row or press Space on it to change selection. Tab away to remove focus. Competing cues intentionally hides the check and reduces connection to a colored dot. Try Space with a failed job. Progress stays at 64%. A failed write can coexist with a live connection.</section></main>
+<script>
+const get=id=>document.getElementById(id);
+const row=get('row');
+function reflect(){
+ const online=get('connected').checked, failed=get('error').checked;
+ get('connection').textContent=online?'Connected':'Offline';
+ get('job').hidden=!get('transfer').checked;
+ get('error').disabled=get('job').hidden;
+ get('state').textContent=(failed?'Write failed at ':online?'Receiving · ':'Waiting for Office · ')+'64%';
+ get('surface').classList.toggle('offline',!online);
+ for(const id of ['dark','mono','error','shared'])get('surface').classList.toggle(id,get(id).checked);
+ get('box').textContent=row.getAttribute('aria-checked')==='true'?'✓':'';
+}
+row.onclick=()=>{row.setAttribute('aria-checked',row.getAttribute('aria-checked')==='true'?'false':'true');reflect()};
+row.onkeydown=e=>{if(e.key===' '){e.preventDefault();row.click()}};
+get('focus').onclick=()=>row.focus();
+document.onchange=reflect;
+reflect();
+</script></html>

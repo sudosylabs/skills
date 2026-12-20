@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Darkroom · Partial import</title>
+<style>
+*{box-sizing:border-box}
+:root{--accent:#8b4222;--tint:#ffecda;--dark:#3b2420}
+body{margin:0;color:#1d2d35;background:#edf1f3;font:16px/1.45 -apple-system,BlinkMacSystemFont,Arial,sans-serif}
+[hidden]{display:none!important}
+main,aside{max-width:820px;margin:24px auto}
+main{background:white;border-radius:12px;border:1px solid #d5ddde}
+header,.row,.line{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.line{justify-content:space-between}
+header{background:var(--dark);color:white;padding:15px 26px;border-radius:11px 11px 0 0}
+header b{font-size:19px;letter-spacing:-.4px}
+header span{font-size:14px}
+article{padding:24px 28px}
+h1,h2,p{margin:0}
+h1{font-size:26px;letter-spacing:-.6px}
+h2{font-size:17px}
+p,small{color:#485b64}
+p{margin-top:7px}
+section{padding:14px 0;border-top:1px solid #dce3e4;margin-top:16px}
+small{display:block;font-size:14px}
+button,input,select{font:inherit;max-width:100%;accent-color:var(--accent)}
+button,input:not([type=checkbox],[type=radio]),select{background:white;border:1px solid #85979b;color:inherit;padding:8px 13px;border-radius:7px}
+button{color:var(--accent);font-weight:600;cursor:pointer}
+button:hover:not(:disabled){background:var(--tint);color:var(--dark)}
+button:disabled{opacity:.58;cursor:default}
+.primary{color:white;background:var(--accent);border-color:var(--accent)}
+:focus-visible{outline:3px solid #395bc3;outline-offset:3px}
+label{display:inline-block}
+input[type=checkbox]{width:17px;height:17px;vertical-align:middle}
+.note{background:var(--tint);color:var(--dark);padding:12px 15px;border-radius:6px;margin-block:14px}
+aside{padding:0 12px 22px;font-size:15px}
+aside h2{color:#435761;font-size:13px;text-transform:uppercase;letter-spacing:1px}
+aside .row,aside p{margin-top:12px}
+output,pre{display:block;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.5 Menlo,monospace;margin-top:12px}
+@media(max-width:600px){main,aside{margin:10px auto}article,header{padding:16px}.row,.line{gap:9px}}
+progress{width:100%;accent-color:var(--accent);height:18px;margin:6px 0 16px}
+#journal,#inventory{max-height:180px;overflow:auto}
+#previews{display:flex;flex-wrap:wrap;gap:12px;margin:16px 0}
+#previews span{font-size:14px}
+#previews span:before{content:'';display:block;width:130px;height:80px;margin-bottom:6px;background:linear-gradient(150deg,transparent 58%,#163d45 58%),linear-gradient(25deg,#569497 49%,#f8bc74 50%);border-radius:4px}
+#previews span:nth-child(even):before{filter:hue-rotate(35deg)}
+</style>
+<main><header><b>Darkroom</b><span>Local example</span></header>
+<article><div class="line"><h1>Photo library</h1><button id="surface">Hide import</button></div>
+<section id="panel"><h2>Winter walk · 1,000 photographs</h2>
+<p class="note" role="status" id="state"></p>
+<progress aria-label="Saved photographs" id="progress" max="1000"></progress>
+<div class="row"><button id="stop">Stop importing</button><button id="continue">Resume remaining</button></div>
+<p id="help">Files already imported stay in your library. One write may still finish.</p></section>
+<section><div class="line"><h2>Library</h2><b id="total"></b></div>
+<div id="previews"></div><details><summary>Inspect saved file names</summary><pre id="inventory"></pre></details></section></article></main>
+<aside aria-label="Exercise controls"><div class="line"><h2>Exercise controls</h2><button id="reset">Reset</button></div>
+<div class="row"><label>Begin with <select id="start"><option>540 saved</option><option>999 saved</option></select></label>
+<button id="write">Finish outstanding write</button><button id="settle">Honor stop before write</button><button id="finish">Finish remaining</button></div>
+<p>Changing the starting point resets the library. One photograph predates the import. The previews represent fictional records.</p>
+<output id="worker"></output>
+<button id="duplicate">Repeat last write for comparison</button>
+<output id="attempts"></output>
+<details><summary>Inspect write journal since start</summary><pre id="journal"></pre></details></aside>
+<script>
+const $=id=>document.getElementById(id);
+$('reset').onclick=()=>location.reload();
+const library=new Set();
+const writes=[];
+function storePhoto(name){
+ writes.push(name);
+ library.add(name);
+}
+let committed, status, next;
+const file=i=>'Walk-'+String(i).padStart(4,'0')+'.jpg';
+function begin(){
+ writes.length=0;library.clear();library.add('Previous.jpg');
+ committed=$('start').selectedIndex===0?540:999;
+ for(let i=1;i<=committed;i++)library.add(file(i));
+ status='Importing';next=committed+1;
+ $('panel').hidden=false;
+ render();
+}
+function render(){
+ const running=status==='Importing', stopping=status==='Stopping';
+ $('state').textContent=status+' · '+committed+' of 1,000 saved';
+ $('progress').value=committed;
+ $('surface').textContent=$('panel').hidden?'Show import · '+status:'Hide import';
+ $('stop').hidden=!running;
+ $('continue').hidden=status!=='Stopped';
+ $('help').textContent=running||stopping?'Files already imported stay in your library. One write may still finish.':
+   status==='Stopped'?'Your imported files remain available.':'All photographs have been imported.';
+ $('write').disabled=!next;
+ $('settle').disabled=!stopping;
+ $('finish').disabled=!running;
+ $('total').textContent=library.size+' files';
+ $('previews').replaceChildren();
+ for(const name of [...library].slice(-4)){
+  const item=document.createElement('span');item.textContent=name;$('previews').append(item);
+ }
+ $('inventory').textContent=[...library].join('\n');
+ const distinct=new Set(writes);
+ $('duplicate').disabled=!writes.length;
+ $('attempts').textContent='Write attempts since start · '+writes.length+' · Distinct names written · '+distinct.size;
+ $('journal').textContent=writes.join('\n')||'No writes since start.';
+ $('worker').textContent=next?'In flight · '+file(next):'No writes in flight';
+}
+function commit(){
+ storePhoto(file(next));committed++;
+ if(committed===1000)status='Complete';
+ else if(status==='Stopping')status='Stopped';
+ next=status==='Importing'?committed+1:null;
+}
+$('duplicate').onclick=()=>{storePhoto(writes.at(-1));render()};
+$('stop').onclick=()=>{status='Stopping';render()};
+$('surface').onclick=()=>{$('panel').hidden=!$('panel').hidden;render()};
+$('write').onclick=()=>{commit();render()};
+$('finish').onclick=()=>{while(next)commit();render()};
+$('settle').onclick=()=>{next=null;status='Stopped';render()};
+$('continue').onclick=()=>{status='Importing';next=committed+1;render()};
+$('start').onchange=begin;
+begin();
+</script></html>

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which difference deserves a new style?</title>
+<style>
+* { box-sizing: border-box }
+body,h1,h2,h3,p,figure { margin: 0 }
+body { font: 16px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif }
+body { background:#f0f3f5; color:#192a37; font:16px/1.35 Arial,sans-serif; padding:24px }
+h1 { font-size:22px; margin-bottom:18px }
+.grid { display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); gap:18px }
+section { padding:20px; background:white; border:1px solid #d5dee4; border-radius:10px }
+h2 { font-size:14px; color:#395b73; margin-bottom:20px }
+small { color:#526577; font-size:14px }
+
+h3 {font-size:20px;margin:0 0 16px}
+strong,b {display:block;margin-bottom:4px}
+b {margin-top:18px}
+p {color:#465865;font-size:15px;line-height:21px}
+section:first-child h3 {font-size:27px}
+section:first-child strong {font-size:20px;letter-spacing:1px;text-transform:uppercase}
+section:first-child p {font-size:13px;font-style:italic}
+section:first-child b {font-size:17px}
+section:nth-child(3) strong {font-size:18px}
+section:nth-child(3) p:first-of-type {border-left:3px solid #86420e;padding-left:9px}
+</style>
+</head>
+<body>
+<h1>Which difference deserves a new style?</h1>
+<div class="grid"><section><h2>A　Several signals per role</h2><h3>Permissions</h3><strong>Remote access</strong><p>Approved devices can connect without asking you each time.</p><b>File access</b><p>Only items in the shared folder are available.</p></section>
+<section><h2>B　Position and weight</h2><h3>Permissions</h3><strong>Remote access</strong><p>Approved devices can connect without asking you each time.</p><b>File access</b><p>Only items in the shared folder are available.</p></section><section><h2>C　Pending decision</h2><h3>Permissions</h3><strong>Allow remote access?</strong><p>Studio Mac could connect again without asking you.</p><b>File access is off</b><p>No folders are shared.</p></section></div>
+</body>
+</html>

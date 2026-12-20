@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nested edges</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#1b2b3c;background:#eef2f5;font:16px/1.45 Arial,sans-serif}
+main{max-width:980px;margin:auto;padding:26px}
+h1,h2,p{margin:0}
+h1{font-size:23px;margin-bottom:16px;letter-spacing:-.4px}
+h2{font-size:16px;margin-bottom:12px}
+section{margin-top:16px;background:white;border:1px solid #d5dee4;border-radius:10px;padding:20px}
+.tools,.line{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.tools{margin:10px 0 16px}
+.line{justify-content:space-between}
+input,select,button{font:inherit;accent-color:#2548b1}
+select,button{background:white;color:#1c384f;border:1px solid #6f8190;border-radius:6px;padding:7px 10px}
+button{cursor:pointer}
+a{color:#15499b}
+:focus-visible{outline:3px solid #235ad7;outline-offset:3px}
+small{font-size:14px}
+[hidden]{display:none!important}
+
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.outer{border-radius:20px;padding:8px;background:#18384c}
+.inner{background:#ffde9e;height:88px;border-radius:20px}
+.optical{border-radius:20px/24px}
+.pill{display:grid;place-items:center}
+.pill span{border-radius:30px;background:#18384c;color:white;padding:6px 15px}
+h2{font-size:15px}
+p{font-size:14px;margin-top:10px}
+</style><main><h1>Follow the gap around the bend</h1>
+<div class="grid">
+<section><h2>Equal radii</h2><div class="outer"><div class="inner " style="border-radius:20px"></div></div><p>Outer 20 · Inset 8<br>Inner 20</p></section>
+<section><h2>Common center</h2><div class="outer"><div class="inner " style="border-radius:12px"></div></div><p>Outer 20 · Inset 8<br>Inner 12</p></section>
+<section><h2>Optical trial</h2><div class="outer"><div class="inner " style="border-radius:14px"></div></div><p>Outer 20 · Inset 8<br>Inner 14</p></section>
+<section><h2>Independent action</h2><div class="outer"><div class="inner pill" style="border-radius:12px"><span>Open</span></div></div><p>Outer 20 · Inset 8<br>Inner 12</p></section>
+</div><section><h2>Upper left · 5× detail</h2>
+<div style="display:flex;justify-content:space-between" id="detail"></div>
+<p>Orange marks the outer center. White marks the inner center. The diagonal runs from the outer arc to the inner arc.</p>
+</section>
+</main>
+<script>
+for(const radius of [20,12,14]){
+ const center=radius+8;
+ const a=20*(1-Math.SQRT1_2);
+ const b=center-radius*Math.SQRT1_2;
+ const gap=(b-a)*Math.SQRT2;
+ document.getElementById('detail').innerHTML+=`<div>
+ <svg role="img" aria-label="Inner radius ${radius}" width="240" height="172" viewBox="0 0 48 34.4">
+ <rect width="68" height="68" rx="20" fill="#18384c"/>
+ <rect x="8" y="8" width="56" height="56" rx="${radius}" fill="#ffde9e"/>
+ <path stroke="#db512e" stroke-width=".45" d="M20 20L${a} ${a}M${center} ${center}L${b} ${b}"/>
+ <path stroke="#fff" stroke-width=".7" d="M${a} ${a}L${b} ${b}"/>
+ <circle cx="20" cy="20" r="1.45" fill="#db512e"/>
+ <circle cx="${center}" cy="${center}" r=".8" fill="white" stroke="#48301c" stroke-width=".2"/>
+ </svg><p>Inner ${radius} · Diagonal ${gap.toFixed(2)} px</p></div>`;
+}
+</script></html>

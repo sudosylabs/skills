@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calendar · Edit an appointment</title>
+<style>
+*{box-sizing:border-box}
+:root{--accent:#533f73;--tint:#f1eef9;--dark:#3b2b58}
+body{margin:0;color:#1d2d35;background:#edf1f3;font:16px/1.45 -apple-system,BlinkMacSystemFont,Arial,sans-serif}
+[hidden]{display:none!important}
+main,aside{max-width:820px;margin:24px auto}
+main{background:white;border-radius:12px;border:1px solid #d5ddde}
+header,.row,.line{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.line{justify-content:space-between}
+header{background:var(--dark);color:white;padding:15px 26px;border-radius:11px 11px 0 0}
+header b{font-size:19px;letter-spacing:-.4px}
+header span{font-size:14px}
+article{padding:24px 28px}
+h1,h2,p{margin:0}
+h1{font-size:26px;letter-spacing:-.6px}
+h2{font-size:17px}
+p,small{color:#485b64}
+p{margin-top:7px}
+section{padding:14px 0;border-top:1px solid #dce3e4;margin-top:16px}
+small{display:block;font-size:14px}
+button,input,select{font:inherit;max-width:100%;accent-color:var(--accent)}
+button,input:not([type=checkbox],[type=radio]),select{background:white;border:1px solid #85979b;color:inherit;padding:8px 13px;border-radius:7px}
+button{color:var(--accent);font-weight:600;cursor:pointer}
+button:hover:not(:disabled){background:var(--tint);color:var(--dark)}
+button:disabled{opacity:.58;cursor:default}
+.primary{color:white;background:var(--accent);border-color:var(--accent)}
+:focus-visible{outline:3px solid #395bc3;outline-offset:3px}
+label{display:inline-block}
+input[type=checkbox]{width:17px;height:17px;vertical-align:middle}
+.note{background:var(--tint);color:var(--dark);padding:12px 15px;border-radius:6px;margin-block:14px}
+aside{padding:0 12px 22px;font-size:15px}
+aside h2{color:#435761;font-size:13px;text-transform:uppercase;letter-spacing:1px}
+aside .row,aside p{margin-top:12px}
+output,pre{display:block;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.5 Menlo,monospace;margin-top:12px}
+@media(max-width:600px){main,aside{margin:10px auto}article,header{padding:16px}.row,.line{gap:9px}}
+
+</style>
+<main><header><b>Calendar</b><span>Local example</span></header>
+<article><h1>Design review</h1>
+<p>Thursday · Organizer view</p>
+<section class="row"><label>Time <select id="time"><option>14:00</option><option>15:00</option></select></label>
+<label>Room <select id="room"><option>Studio</option><option>Library</option></select></label>
+<label><input type="checkbox" id="invite"> Invite Noor</label></section>
+<p id="effect" class="note"></p>
+<div id="actions" class="line"><button id="discard">Discard changes</button><button class="primary" id="save">Save and notify</button></div>
+<p id="status" role="status"></p></article></main>
+<aside aria-label="Exercise controls"><div class="line"><h2>Exercise controls</h2><button id="reset">Reset</button></div>
+<div class="row"><label>Apply changes <select id="policy"><option>Together</option><option>After each choice</option></select></label></div>
+<p>Changing the rule restarts the appointment. Each update sends one notice to each participant on the resulting invitation. Only adding Noor is modeled.</p>
+<output id="calendar"></output><output id="inbox"></output></aside>
+<script>
+const $=id=>document.getElementById(id);
+$('reset').onclick=()=>location.reload();
+let saved;
+const notices=[];
+function proposal(){
+ return {time:$('time').value,room:$('room').value,invite:$('invite').checked};
+}
+const attendees=item=>item.invite?['Ari','Noor']:['Ari'];
+const summary=item=>item.time+' · '+item.room+' · '+attendees(item).join(' and ');
+function show(){
+ const current=proposal();
+ const dirty=saved.time!==current.time||saved.room!==current.room||saved.invite!==current.invite;
+ const immediate=$('policy').selectedIndex===1;
+ $('actions').hidden=immediate;
+ $('save').disabled=$('discard').disabled=!dirty;
+ $('invite').disabled=saved.invite;
+ $('effect').textContent=immediate?'Each change notifies the resulting guest list immediately.':
+   dirty?'Save to notify '+attendees(current).join(' and ')+' about '+current.time+' in '+current.room+'.':'Guests receive one update when you save a change.';
+ $('calendar').textContent='Calendar · '+summary(saved);
+ $('inbox').textContent='Guest inboxes · '+notices.length+' notices\n'+notices.join('\n');
+}
+function apply(){
+ saved=proposal();
+ for(const recipient of attendees(saved))notices.push(recipient+' received · '+summary(saved));
+ $('status').textContent='Sent to '+attendees(saved).join(' and ')+'.';
+ show();
+}
+function restore(){
+ $('time').value=saved.time;$('room').value=saved.room;$('invite').checked=saved.invite;
+ $('status').textContent='';
+ show();
+}
+function start(){notices.length=0;saved={time:'14:00',room:'Studio',invite:false};restore()}
+for(const id of ['time','room','invite'])$(id).onchange=()=>{
+ $('status').textContent='';
+ if($('policy').selectedIndex===1)apply();else show();
+};
+$('save').onclick=apply;
+$('discard').onclick=restore;
+$('policy').onchange=start;
+start();
+</script></html>

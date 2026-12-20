@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Receiving · two changes together</title>
+<style>
+* {box-sizing:border-box}
+body {margin:24px;font:16px/1.35 Arial,sans-serif;color:#192a37;background:#f0f3f5}
+main {display:grid;grid-template-columns:repeat(2,420px);gap:16px}
+section {padding:16px;background:white;border-radius:8px}
+h2 {font-size:14px;color:#395b73;margin:0 0 12px}
+.row {display:flex;gap:24px;align-items:start}
+span {width:320px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+i {flex:none;width:44px;background:#534195;padding:3px;border-radius:20px}
+i:after {content:'';display:block;width:18px;height:18px;background:white;border-radius:50%;margin-left:auto}
+.large {font-size:21px}
+.fixed span {white-space:normal}
+.row + .row {border-top:1px solid #d5dee4;margin-top:14px;padding-top:14px}
+</style>
+<main>
+<section class=""><h2>English · 16 px</h2><div class="row"><span>Ask before receiving files</span><i></i></div></section>
+<section class=""><h2>German · 16 px</h2><div class="row"><span lang="de">Vor dem Empfang von Dateien nachfragen</span><i></i></div></section>
+<section class="large"><h2>English · 21 px</h2><div class="row"><span>Ask before receiving files</span><i></i></div></section>
+<section class="large"><h2>German · 21 px</h2><div class="row"><span lang="de">Vor dem Empfang von Dateien nachfragen</span><i></i></div></section>
+<section class="large fixed"><h2>German · 21 px, allow another line</h2><div class="row"><span lang="de">Vor dem Empfang von Dateien nachfragen</span><i></i></div><div class="row"><span lang="de">Benachrichtigung anzeigen</span><i></i></div></section>
+</main></html>

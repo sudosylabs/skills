@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relay · local controls on remote content</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#1b2b3c;background:#eef2f5;font:16px/1.45 Arial,sans-serif}
+main{max-width:980px;margin:auto;padding:26px}
+h1,h2,p{margin:0}
+h1{font-size:23px;margin-bottom:16px;letter-spacing:-.4px}
+h2{font-size:16px;margin-bottom:12px}
+section{margin-top:16px;background:white;border:1px solid #d5dee4;border-radius:10px;padding:20px}
+.tools,.line{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.tools{margin:10px 0 16px}
+.line{justify-content:space-between}
+input,select,button{font:inherit;accent-color:#2548b1}
+select,button{background:white;color:#1c384f;border:1px solid #6f8190;border-radius:6px;padding:7px 10px}
+button{cursor:pointer}
+a{color:#15499b}
+:focus-visible{outline:3px solid #235ad7;outline-offset:3px}
+small{font-size:14px}
+[hidden]{display:none!important}
+
+.frame{background:#e8e9eb;padding:10px;display:grid;grid-template-columns:144px minmax(0,1fr) 156px;gap:10px;border:1px solid #989ea6}
+.pane{padding:18px 12px;background:#f8f8fa;font-size:14px}
+.pane h2{color:#535b65;font-size:13px}
+.pane p{padding:7px 4px;margin:6px 0}
+.pane .active{background:#f9ddc9;color:#762b0d;font-weight:bold}
+.pane small{display:block;color:#575c69;margin-top:12px}
+.frame.raised>*{border-radius:11px;box-shadow:0 2px 6px #0004}
+.frame.attached{gap:0;grid-template-columns:154px minmax(0,1fr) 166px;background:#f8f8fa}
+.frame.attached .pane:first-child{padding-right:22px}
+.frame.attached .pane:last-child{padding-left:22px}
+.frame.floating{background:#b4bac2}
+.frame.floating .pane{align-self:start;box-shadow:0 3px 9px #0005;border-radius:6px}
+.floating h2{border-bottom:1px solid #ccd0d5;padding-bottom:8px}
+.floating h2:before{content:'⠿　'}
+header{background:#222a37;color:white;padding:13px 20px}
+.stage{height:380px;position:relative;overflow:hidden;background:#151e30}
+.scene{position:absolute;inset:0}
+.scene svg{display:block;width:100%;height:100%;object-fit:contain}
+#paper{background:white}
+#paper article{margin:120px 15%;font:21px/1.6 Georgia}
+#terminal{background:#101820;color:#a6e8cd;font:15px/1.8 Menlo,monospace;padding:120px 24px}
+#grid{background:white;font-size:13px}
+#grid div{display:grid;grid-template-columns:repeat(6,1fr);text-align:center;font-family:monospace}
+#moving{background:repeating-linear-gradient(105deg,#101820 0 180px,#fff 180px 360px);background-size:1500px 100%}
+.playing{animation:move 5s linear infinite alternate}
+@keyframes move{to{background-position:100% 0}}
+#bar{position:absolute;left:50%;transform:translateX(-50%);top:22px;display:flex;align-items:center;gap:18px;padding:8px 12px 8px 18px;border-radius:14px;background:rgb(16 24 32 / var(--alpha,.5));color:white;white-space:nowrap;box-shadow:0 0 0 1px #fff9,0 1px 5px #0004}
+#bar.protected{background:rgb(16 24 32 / .82);backdrop-filter:blur(14px)}
+#bar.solid{background:#101820}
+#bar button{background:transparent;color:inherit;padding:5px 10px;border:1px solid;border-radius:6px}
+#bar button:focus-visible{outline-color:white}
+#menu{position:absolute;top:calc(100% + 9px);right:0;padding:10px 14px;background:#fff;color:#212937;box-shadow:0 4px 18px #0004;border:1px solid #acb3bc;border-radius:8px;font-size:15px}
+#menu label{display:block;padding:6px}
+#caption{margin-top:15px}
+@media(max-width:760px){.frame,.frame.attached{grid-template-columns:1fr}.pane{display:none}main{padding:10px}#bar{font-size:13px;gap:8px;padding:6px}#menu{font-size:13px;padding:8px}select{max-width:100%}}
+.stage.docked .scene{top:64px}
+.docked #bar{top:0;width:100%;height:64px;justify-content:center;border-radius:0;background:#101820;box-shadow:none}
+.docked #menu{right:max(8px,calc(50% - 135px))}
+#grid{display:grid;grid-template-rows:repeat(19,1fr);background-size:100% 100%}
+#grid div{line-height:1;align-items:center;border-bottom:1px solid #b5c5ce}
+#grid div:nth-child(even){background:#e8f4fa}
+#grid div span{text-align:center;border-right:1px solid #bbcbd5}
+#grid{background:white}
+#chrome,#transport,#foot{display:none}
+.product{background:#f6f7f9;font:14px/1.45 -apple-system,Arial,sans-serif}
+.product main{padding:0;max-width:none}
+.product main>h1,.product .tools,.product #caption,.product header{display:none}
+.product #chrome,.product #transport,.product #foot{display:flex;align-items:center;gap:22px;padding:0 20px}
+.product #chrome{height:52px;background:#e6e8ec;border-bottom:1px solid #c8cbd1}
+#chrome b{font-size:18px;letter-spacing:-.7px}
+#chrome b:before{content:'◩ ';color:#ba4521}
+#chrome strong{background:#fff;align-self:end;padding:12px 20px;border-radius:8px 8px 0 0;border:1px solid #ccd0d5;border-bottom:0}
+#chrome small,#foot span:last-child{margin-left:auto}
+.product .frame{padding:0;border:0;grid-template-columns:172px minmax(0,1fr) 196px}
+.product .stage{height:calc(100vh - 138px);min-height:440px}
+.product .pane{display:block;padding:24px 16px}
+.product .pane p{padding:9px 8px;border-radius:5px}
+.product .pane h2{font-size:13px;margin:0 8px 14px;color:#565b63}
+.product #bar{justify-content:flex-end;gap:18px;padding:0 18px;font-size:14px}
+.product #bar b{margin-right:auto}
+.product #bar button{font-size:14px}
+.product #menu{right:14px;top:calc(100% - 6px);padding:10px 14px;border:1px solid #bac1c7;box-shadow:0 8px 25px #0e162a40,0 1px 3px #0e162a30}
+.product #transport{background:#101820;color:#fff;height:50px;margin:0 196px 0 172px}
+#transport i{height:4px;flex:1;background:linear-gradient(to right,#fcac74 40%,#627083 40%)}
+.product #foot{height:36px;border-top:1px solid #c8cbd1;background:#fff;font-size:13px}
+</style>
+<main><h1>Which controls belong to this window?</h1>
+<div class="tools">
+<label>Panes <select id="panes"><option value="attached">Attached</option><option value="raised">Raised</option><option value="floating">Tool palettes</option></select></label>
+<label>Backdrop <select id="back"><option value="art">Headland</option><option value="paper">White page</option><option value="terminal">Terminal</option><option value="grid">Worksheet</option><option value="moving">Light and dark bands</option></select></label>
+<label>Toolbar <select id="treatment"><option value="thin">Tint only</option><option value="protected">Stronger tint + blur</option><option value="solid">Opaque</option></select></label></div>
+<div class="tools"><label>Opacity <input id="alpha" type="range" min="0" max="100" value="50"> <output id="percent">50%</output></label>
+<label><input type="checkbox" id="reduce"> Reduce transparency</label>
+<label><input id="dock" type="checkbox"> Dock toolbar</label>
+<button id="play" hidden>Start motion</button></div>
+<div id="chrome"><b>Relay</b> Home <strong>Studio · Desktop　×</strong> Office · Desktop　× <small>Connected</small></div>
+<header class="line"><b>Relay　 /　 Studio</b><small>Connected　 ·　 View only</small></header>
+<div id="frame" class="frame attached">
+<div class="pane"><h2>Sources</h2><p>01　Harbor</p><p class="active" id="choice">02　Headland</p><p>03　Return</p></div>
+<div class="stage">
+<div class="scene" id="art"><svg viewBox="0 0 760 422" role="img" aria-label="Illustrated sunset over a headland with a lighthouse">
+<defs><linearGradient id="sky1" x2="0" y2="100%"><stop stop-color="#d87863"/><stop offset="1" stop-color="#f8d59f"/></linearGradient></defs>
+<path fill="url(#sky1)" d="M0 0h760v300H0z"/>
+<circle cx="515" cy="180" r="63" fill="#ffefbb"/>
+<path fill="#d89c80" d="M0 222l95-21 75-33 42 13 64-13 100 52 59 8 81 24H0"/>
+<path fill="#917284" d="M0 180L90 203 147 180 230 215 344 227 415 257H0M760 163l-50 13-84 47-66 16-128 22h328"/>
+<path fill="#406076" d="M0 245H760V422H0z"/>
+<path fill="#719094" d="M0 246h760v38L0 315Z"/>
+<path fill="#edc08e" d="M390 246h146l-26 7 47 4-98 5 87 2-82 8-55-1 35-6-36-5 60-3-46-4zM390 282l153-8-74 8-46 1z"/>
+<path fill="#273f55" d="M760 210l-59 8-44 21-55 13 56 6h102zM0 215l164-5 51 24 61 10 69 36H0z"/>
+<path fill="#202c42" d="M0 210l66 12 96-3 63 23 38 25 80 20 24 31 39 15-204-8-58 19L0 310z"/>
+<g transform="translate(135 116)"><path fill="#fff1cd" d="M-9 24H9L16 100H-16z"/><path fill="#c47b61" d="M1 24h8l7 76H3z"/><path fill="#a23f32" d="M-11 45H11l1 14h-24z"/><path fill="#1e2b3c" d="M-16 20h32v6h-32zM-14 8l14-10L14 8zM-10 8h20v12h-20zM-3 76h5v9h-5z"/><path fill="#ffcf80" d="M-7 10H7v9H-7z"/></g>
+<path stroke="#37354a" fill="none" stroke-width="2" d="M270 114q10 1 13 7 5-8 12-9m40 32q8-1 10 5 2-6 10-8m-60 17q5-1 9 3 3-6 9-7"/>
+<path fill="#172135" d="M0 271l125 51 35 25 128 29 82 46H0M760 287l-47 6-37 34-88 20-76 75h248"/>
+<path stroke="#aec7be" stroke-width="2" d="M390 299h70m43 9h70m-170 12h83m-50 21h118m-193 17h60m159-57h44m-150 70h38"/>
+</svg></div>
+<div class="scene" id="paper" hidden><article>The crossing<br>At noon the rope hung slack. We watched the water turn.</article></div>
+<div class="scene" id="terminal" hidden>Studio ~ % ls<br>Harbor　Headland　Return<br>Studio ~ %</div>
+<div aria-hidden="true" class="scene" id="grid" hidden></div>
+<div class="scene" id="moving" hidden></div>
+<div id="bar"><b>Studio</b><span>View only</span><button id="options" aria-expanded="false" aria-controls="menu">Display ▾</button>
+<div id="menu" hidden><label><input id="border" type="checkbox"> Show remote boundary</label><label><input id="gray" type="checkbox"> Grayscale preview</label></div></div>
+</div>
+<div class="pane"><h2>Inspector</h2><small>Source</small><b id="source">Headland</b><small>Computer</small><b>Studio</b><small>Remote input</small><b>Disabled</b></div>
+</div>
+<div id="transport">▶　00:18 / 00:45 <i></i> Fit</div>
+<div id="foot"><span>Coastline　 /　 02 Headland</span><span>Review mode</span></div>
+<p id="caption">Only the display menu and study controls work here. The preview is local. The side panes show alternative treatments.</p>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+for(let n=0;n<19;n++){
+ const line=document.createElement('div');
+ for(let col=0;col<6;col++){
+  const cell=document.createElement('span');
+  cell.textContent=1040+n*6+col;
+  line.append(cell);
+ }
+ $('grid').append(line);
+}
+const menu=$('menu');
+function toggle(open){
+ menu.hidden=!open;
+ $('options').setAttribute('aria-expanded',String(open));
+}
+$('options').onclick=()=>toggle(menu.hidden);
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&!menu.hidden){toggle(false);$('options').focus()}
+});
+function update(){
+ const scene=$($('back').value);
+ for(const item of document.querySelectorAll('.scene'))item.hidden=item!==scene;
+ $('source').textContent=$('back').value==='moving'?'Moving bands':$('back').selectedOptions[0].textContent;
+ $('choice').textContent='02　'+$('source').textContent;
+ $('frame').className='frame '+$('panes').value;
+ const docked=$('dock').checked;
+ document.querySelector('.stage').classList.toggle('docked',docked);
+ $('treatment').disabled=docked;
+ $('reduce').disabled=docked;
+ const mode=docked||$('reduce').checked?'solid':$('treatment').value;
+ $('bar').className=mode;
+ $('alpha').disabled=mode!=='thin';
+ $('bar').style.setProperty('--alpha',$('alpha').value/100);
+ $('percent').textContent=mode==='thin'?$('alpha').value+'%':mode==='protected'?'82%':'100%';
+ scene.style.filter=$('gray').checked?'grayscale(1)':'none';
+ scene.style.outline=$('border').checked?'4px solid #f88d50':'none';
+ scene.style.outlineOffset='-4px';
+ $('play').hidden=scene!==$('moving');
+ if($('play').hidden)$('moving').classList.remove('playing');
+ $('play').textContent=$('moving').classList.contains('playing')&&$('moving').style.animationPlayState==='running'?'Pause motion':'Start motion';
+}
+$('play').onclick=()=>{$('moving').classList.add('playing');$('moving').style.animationPlayState=$('play').textContent==='Start motion'?'running':'paused';update()};
+function closeOutside(e){
+ if(!menu.hidden&&!menu.contains(e.target)&&!$('options').contains(e.target))toggle(false);
+}
+document.addEventListener('pointerdown',closeOutside);
+document.addEventListener('focusin',closeOutside);
+document.addEventListener('focusout',e=>{
+ if(!e.relatedTarget)queueMicrotask(()=>closeOutside({target:document.activeElement}));
+});
+if(location.hash==='#workbench'){
+ document.body.classList.add('product');
+ $('dock').checked=true;
+ toggle(true);
+}
+document.oninput=update;
+update();
+</script></html>

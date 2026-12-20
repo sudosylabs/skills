@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="430" viewBox="0 0 1080 430" font-family="Arial, Helvetica, sans-serif" role="img" aria-labelledby="title description">
+<title id="title">Which label belongs to each field?</title>
+<desc id="description">Three forms use the same height and the same 60 units of space. Only the distribution of the five gaps changes.</desc>
+  <rect x="0" y="0" width="1080" height="430" rx="0" fill="#F1F5F6" stroke="none" stroke-width="1"/>
+  <text x="24" y="43" font-size="25" font-weight="700" fill="#192832" text-anchor="start">Which label belongs to each field?</text>
+  <text x="1056" y="42" font-size="16" font-weight="700" fill="#00695E" text-anchor="end">01</text>
+<g id="panel-A" transform="translate(24 68)">
+  <rect x="0" y="0" width="328" height="284" rx="12" fill="#FFFFFF" stroke="#CFDBE0" stroke-width="1"/>
+  <text x="24" y="40" font-size="16" font-weight="700" fill="#192832" text-anchor="start">Device name</text>
+  <rect x="24" y="57" width="280" height="38" rx="6" fill="#FFFFFF" stroke="#8398A4" stroke-width="1"/>
+  <text x="36" y="82" font-size="16" font-weight="400" fill="#192832" text-anchor="start">Office computer</text>
+  <text x="24" y="122" font-size="16" font-weight="700" fill="#192832" text-anchor="start">Download folder</text>
+  <rect x="24" y="139" width="280" height="38" rx="6" fill="#FFFFFF" stroke="#8398A4" stroke-width="1"/>
+  <text x="36" y="164" font-size="16" font-weight="400" fill="#192832" text-anchor="start">Downloads</text>
+  <text x="24" y="204" font-size="16" font-weight="700" fill="#192832" text-anchor="start">Language</text>
+  <rect x="24" y="221" width="280" height="38" rx="6" fill="#FFFFFF" stroke="#8398A4" stroke-width="1"/>
+  <text x="36" y="246" font-size="16" font-weight="400" fill="#192832" text-anchor="start">English</text>
+  <path d="M277 238l5 5 5 -5" stroke="#465C68" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="2" y="320" font-size="16" font-weight="700" fill="#00695E" text-anchor="start">A</text>
+  <text x="27" y="320" font-size="16" font-weight="400" fill="#465C68" text-anchor="start">Equal gaps</text>
+</g>
+<g id="panel-B" transform="translate(376 68)">
+  <rect x="0" y="0" width="328" height="284" rx="12" fill="#FFFFFF" stroke="#CFDBE0" stroke-width="1"/>
+  <text x="24" y="40" font-size="16" font-weight="700" fill="#192832" text-anchor="start">Device name</text>
+  <rect x="24" y="51" width="280" height="38" rx="6" fill="#FFFFFF" stroke="#8398A4" stroke-width="1"/>
+  <text x="36" y="76" font-size="16" font-weight="400" fill="#192832" text-anchor="start">Office computer</text>
+  <text x="24" y="125" font-size="16" font-weight="700" fill="#192832" text-anchor="start">Download folder</text>
+  <rect x="24" y="136" width="280" height="38" rx="6" fill="#FFFFFF" stroke="#8398A4" stroke-width="1"/>
+  <text x="36" y="161" font-size="16" font-weight="400" fill="#192832" text-anchor="start">Downloads</text>
+  <text x="24" y="210" font-size="16" font-weight="700" fill="#192832" text-anchor="start">Language</text>
+  <rect x="24" y="221" width="280" height="38" rx="6" fill="#FFFFFF" stroke="#8398A4" stroke-width="1"/>
+  <text x="36" y="246" font-size="16" font-weight="400" fill="#192832" text-anchor="start">English</text>
+  <path d="M277 238l5 5 5 -5" stroke="#465C68" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="2" y="320" font-size="16" font-weight="700" fill="#00695E" text-anchor="start">B</text>
+  <text x="27" y="320" font-size="16" font-weight="400" fill="#465C68" text-anchor="start">Closer to its own field</text>
+</g>
+<g id="panel-C" transform="translate(728 68)">
+  <rect x="0" y="0" width="328" height="284" rx="12" fill="#FFFFFF" stroke="#CFDBE0" stroke-width="1"/>
+  <text x="24" y="40" font-size="16" font-weight="700" fill="#192832" text-anchor="start">Device name</text>
+  <rect x="24" y="61" width="280" height="38" rx="6" fill="#FFFFFF" stroke="#8398A4" stroke-width="1"/>
+  <text x="36" y="86" font-size="16" font-weight="400" fill="#192832" text-anchor="start">Office computer</text>
+  <text x="24" y="120" font-size="16" font-weight="700" fill="#192832" text-anchor="start">Download folder</text>
+  <rect x="24" y="141" width="280" height="38" rx="6" fill="#FFFFFF" stroke="#8398A4" stroke-width="1"/>
+  <text x="36" y="166" font-size="16" font-weight="400" fill="#192832" text-anchor="start">Downloads</text>
+  <text x="24" y="200" font-size="16" font-weight="700" fill="#192832" text-anchor="start">Language</text>
+  <rect x="24" y="221" width="280" height="38" rx="6" fill="#FFFFFF" stroke="#8398A4" stroke-width="1"/>
+  <text x="36" y="246" font-size="16" font-weight="400" fill="#192832" text-anchor="start">English</text>
+  <path d="M277 238l5 5 5 -5" stroke="#465C68" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="2" y="320" font-size="16" font-weight="700" fill="#00695E" text-anchor="start">C</text>
+  <text x="27" y="320" font-size="16" font-weight="400" fill="#465C68" text-anchor="start">Later labels drift upward</text>
+</g>
+</svg>

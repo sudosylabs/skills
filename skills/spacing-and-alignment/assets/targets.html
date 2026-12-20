@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The drawing and the hit area</title>
+<style>
+* { box-sizing: border-box }
+body,h1,h2,h3,p,figure { margin: 0 }
+body { font: 16px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif }
+body { background:#f0f3f5; color:#192a37; font:16px/1.35 Arial,sans-serif; padding:24px }
+h1 { font-size:22px; margin-bottom:18px }
+.grid { display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); gap:18px }
+section { padding:20px; background:white; border:1px solid #d5dee4; border-radius:10px }
+h2 { font-size:14px; color:#395b73; margin-bottom:20px }
+small { color:#526577; font-size:14px }
+
+section {text-align:center} svg {display:block;margin:auto}
+</style>
+</head>
+<body>
+<h1>The drawing and the hit area</h1>
+<div class="grid">
+  <section><h2>A　Overlapping targets</h2><svg width="230" height="132" viewBox="0 0 230 132" role="img" aria-label="20 unit icons inside 48 unit outlined targets">
+<g transform="translate(98 28)"><path stroke="#203041" stroke-width="2" d="M-9 0H9M0 -9V9"/></g><g transform="translate(98 100)"><rect x="-24" y="-24" width="48" height="48" fill="#118276" fill-opacity=".16" stroke="#118276"/><path stroke="#203041" stroke-width="2" d="M-9 0H9M0 -9V9"/></g><g transform="translate(132 28)"><path stroke="#203041" stroke-width="2" d="M-8 -8L8 8M8 -8L-8 8"/></g><g transform="translate(132 100)"><rect x="-24" y="-24" width="48" height="48" fill="#118276" fill-opacity=".16" stroke="#118276"/><path stroke="#203041" stroke-width="2" d="M-8 -8L8 8M8 -8L-8 8"/></g></svg></section>
+  <section><h2>B　Separated targets</h2><svg width="230" height="132" viewBox="0 0 230 132" role="img" aria-label="20 unit icons inside 48 unit outlined targets">
+<g transform="translate(85 28)"><path stroke="#203041" stroke-width="2" d="M-9 0H9M0 -9V9"/></g><g transform="translate(85 100)"><rect x="-24" y="-24" width="48" height="48" fill="#118276" fill-opacity=".16" stroke="#118276"/><path stroke="#203041" stroke-width="2" d="M-9 0H9M0 -9V9"/></g><g transform="translate(145 28)"><path stroke="#203041" stroke-width="2" d="M-8 -8L8 8M8 -8L-8 8"/></g><g transform="translate(145 100)"><rect x="-24" y="-24" width="48" height="48" fill="#118276" fill-opacity=".16" stroke="#118276"/><path stroke="#203041" stroke-width="2" d="M-8 -8L8 8M8 -8L-8 8"/></g></svg></section>
+</div>
+</body>
+</html>

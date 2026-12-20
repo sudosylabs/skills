@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Porter · file exchange</title>
+<style>
+* { box-sizing:border-box }
+body { margin:0; color:#202d38; font:14px/20px Arial,sans-serif; background:#fff }
+h1,h2,p {margin:0}
+header,nav,.line,.actions,.record,footer { display:flex; align-items:center; gap:16px }
+header {height:60px;background:#20313b;color:white;padding:0 32px}
+header b {font-size:19px;letter-spacing:-.6px}
+nav {margin-left:auto;gap:26px}
+main {margin:28px auto;width:840px;display:grid;grid-template-columns:1fr 300px;gap:24px 32px}
+h1 {font-size:24px;line-height:30px;letter-spacing:-.5px}
+h2 {font-size:16px;line-height:22px}
+p,small {color:#505e66}
+small {font-size:13px;display:block}
+.intro {grid-column:1/-1}
+.intro b {font-size:36px;line-height:44px;letter-spacing:-1.6px}
+.stats {display:flex;gap:54px;margin-top:18px;border-block:1px solid #ced5d8;padding:15px 0}
+.stats b {font-size:20px;letter-spacing:0;line-height:26px}
+.send {grid-column:2;grid-row:2/4;background:#f1f5f4;padding:22px;align-self:start}
+.send h2 {margin-bottom:16px}
+.file {margin:8px 0 16px;padding:13px;background:white;border:1px dashed #829691;border-radius:4px}
+.choice {margin:8px 0 16px;display:flex;justify-content:space-between}
+.action,.primary,.choice {border:1px solid #bac5c7;background:white;border-radius:5px;padding:6px 12px;font-weight:bold}
+.primary {display:inline-block;background:#166358;color:white;border-color:#166358}
+.current {grid-column:1}
+.line,.record {justify-content:space-between}
+.line {margin-top:14px}
+.bar {margin:12px 0 6px;background:#e6eceb;height:6px;border-radius:3px}
+.bar:before {content:"";display:block;width:60%;height:100%;background:#167366;border-radius:3px}
+.history {grid-column:1}
+.record {padding:10px 0;border-bottom:1px solid #dee4e6}
+.record span {width:44%;font-weight:bold}
+.record small {margin-left:auto}
+.request,.extra {display:none}
+#work:target ~ main .intro,#request:target ~ main .intro,#desk:target ~ main .intro {display:none}
+#work:target ~ main .send,#request:target ~ main .send {grid-row:1/4}
+#work:target ~ main .current,#request:target ~ main .current {padding:20px 0 24px;border-bottom:1px solid #ced5d8}
+#work:target ~ main h1 {font-size:30px;line-height:36px}
+#work:target ~ main .current .line b {font-size:18px}
+#work:target ~ main .line {margin-top:30px}
+#work:target ~ main .bar {height:10px;margin:20px 0 10px}
+#request:target ~ main .request {display:block;grid-column:1;padding-bottom:24px;border-bottom:1px solid #ced5d8}
+.request p {margin:10px 0 18px;font-size:16px;line-height:24px}
+#request:target ~ main .current {padding-top:0}
+#request:target ~ main .current h1,#desk:target ~ main h1 {font-size:18px;line-height:24px}
+#desk:target ~ main {grid-template-columns:300px 1fr}
+#desk:target ~ main .send {grid-column:1;grid-row:1/3}
+#desk:target ~ main :is(.current,.history) {grid-column:2}
+#desk:target ~ main .extra {display:flex}
+#desk:target ~ main .record {padding:8px 0}
+#desk:target ~ main .history .line {margin-bottom:8px}
+</style>
+<span id="overview" hidden></span><span id="work" hidden></span><span id="request" hidden></span><span id="desk" hidden></span>
+<header><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="#88e3c9" stroke-width="2.5"><path d="M1 8H22L16 2M25 18H4L10 24"/></svg><b>Porter</b><nav>Studio Mac　 ·　 Available <span>Devices</span><span>Summary</span><span>Settings</span></nav></header>
+<main>
+<section class="intro"><b>Transfer center</b><p>Send and receive files across your devices.</p>
+<div class="stats"><div><b>3</b><small>Devices online</small></div><div><b>12</b><small>Files delivered today</small></div><div><b>1</b><small>Transfer in progress</small></div></div></section>
+<section class="request"><h1>Receive 2 files from Office?</h1><p>Cover.pdf and Credits.txt · 8 MB<br>Accept to save both files in Downloads.</p><div class="actions"><span class="action">Decline</span><span class="action">Accept</span></div></section>
+<section class="current"><h1>Sending to Office</h1><div class="line"><b>Coastline.mov</b><span class="action">Pause</span></div><div class="bar"></div><p>720 MB of 1.2 GB　 ·　 About 1 minute left</p></section>
+<section class="send"><h2>Send files</h2>To<div class="choice">Edit suite<span>⌄</span></div>Files<div class="file"><b>Sequence.pdf</b><small>2.1 MB　 ·　 Change files</small></div><span class="primary">Send to Edit suite</span></section>
+<section class="history"><div class="line" style="margin:0 0 8px"><h2>Recent deliveries</h2><b>View all →</b></div>
+<div class="record"><span>Tide chart.pdf</span>To Office<small>14:22</small></div>
+<div class="record"><span>Location notes.txt</span>To Edit suite<small>14:08</small></div>
+<div class="record extra"><span>Storyboard.pdf</span>To Office<small>13:57</small></div>
+<div class="record extra"><span>Opening.wav</span>To Office<small>13:32</small></div>
+<div class="record extra"><span>Dialogue.wav</span>To Edit suite<small>13:10</small></div>
+<div class="record extra"><span>Title.svg</span>To Office<small>12:18</small></div>
+<div class="record extra"><span>Map.pdf</span>To Edit suite<small>11:32</small></div>
+<div class="record extra"><span>Call sheet.pdf</span>To Office<small>11:21</small></div>
+</section>
+</main>
+</html>

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="300" viewBox="0 0 1080 300" font-family="Arial, Helvetica, sans-serif" role="img" aria-labelledby="title description">
+<title id="title">Which dots form a pair?</title>
+<desc id="description">The middle dots are closer in A and B. B adds two outlines around the outer pairs. In C proximity also favors those pairs.</desc>
+  <rect x="0" y="0" width="1080" height="300" rx="0" fill="#F1F5F6" stroke="none" stroke-width="1"/>
+  <text x="24" y="43" font-size="25" font-weight="700" fill="#192832" text-anchor="start">Which dots form a pair?</text>
+  <text x="1056" y="42" font-size="16" font-weight="700" fill="#00695E" text-anchor="end">02a</text>
+<g id="panel-A" transform="translate(24 68)">
+  <rect x="0" y="0" width="328" height="154" rx="12" fill="#FFFFFF" stroke="#CFDBE0" stroke-width="1"/>
+  <circle cx="48" cy="77" r="11" fill="#192832"/>
+  <circle cx="135" cy="77" r="11" fill="#192832"/>
+  <circle cx="193" cy="77" r="11" fill="#192832"/>
+  <circle cx="280" cy="77" r="11" fill="#192832"/>
+  <text x="2" y="190" font-size="16" font-weight="700" fill="#00695E" text-anchor="start">A</text>
+  <text x="27" y="190" font-size="16" font-weight="400" fill="#465C68" text-anchor="start">Distance alone</text>
+</g>
+<g id="panel-B" transform="translate(376 68)">
+  <rect x="0" y="0" width="328" height="154" rx="12" fill="#FFFFFF" stroke="#CFDBE0" stroke-width="1"/>
+  <rect x="26" y="35" width="131" height="84" rx="13" fill="none" stroke="#66818D" stroke-width="2"/>
+  <rect x="171" y="35" width="131" height="84" rx="13" fill="none" stroke="#66818D" stroke-width="2"/>
+  <circle cx="48" cy="77" r="11" fill="#192832"/>
+  <circle cx="135" cy="77" r="11" fill="#192832"/>
+  <circle cx="193" cy="77" r="11" fill="#192832"/>
+  <circle cx="280" cy="77" r="11" fill="#192832"/>
+  <text x="2" y="190" font-size="16" font-weight="700" fill="#00695E" text-anchor="start">B</text>
+  <text x="27" y="190" font-size="16" font-weight="400" fill="#465C68" text-anchor="start">Same dots, new boundaries</text>
+</g>
+<g id="panel-C" transform="translate(728 68)">
+  <rect x="0" y="0" width="328" height="154" rx="12" fill="#FFFFFF" stroke="#CFDBE0" stroke-width="1"/>
+  <rect x="26" y="35" width="131" height="84" rx="13" fill="none" stroke="#66818D" stroke-width="2"/>
+  <rect x="171" y="35" width="131" height="84" rx="13" fill="none" stroke="#66818D" stroke-width="2"/>
+  <circle cx="70" cy="77" r="11" fill="#192832"/>
+  <circle cx="113" cy="77" r="11" fill="#192832"/>
+  <circle cx="215" cy="77" r="11" fill="#192832"/>
+  <circle cx="258" cy="77" r="11" fill="#192832"/>
+  <text x="2" y="190" font-size="16" font-weight="700" fill="#00695E" text-anchor="start">C</text>
+  <text x="27" y="190" font-size="16" font-weight="400" fill="#465C68" text-anchor="start">Distance and boundaries agree</text>
+</g>
+</svg>

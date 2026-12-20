@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A symbol family at work</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#1b2b3c;background:#eef2f5;font:16px/1.45 Arial,sans-serif}
+main{max-width:980px;margin:auto;padding:26px}
+h1,h2,p{margin:0}
+h1{font-size:23px;margin-bottom:16px;letter-spacing:-.4px}
+h2{font-size:16px;margin-bottom:12px}
+section{margin-top:16px;background:white;border:1px solid #d5dee4;border-radius:10px;padding:20px}
+.tools,.line{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.tools{margin:10px 0 16px}
+.line{justify-content:space-between}
+input,select,button{font:inherit;accent-color:#2548b1}
+select,button{background:white;color:#1c384f;border:1px solid #6f8190;border-radius:6px;padding:7px 10px}
+button{cursor:pointer}
+a{color:#15499b}
+:focus-visible{outline:3px solid #235ad7;outline-offset:3px}
+small{font-size:14px}
+[hidden]{display:none!important}
+
+.strip{display:grid;grid-template-columns:145px repeat(8,1fr);align-items:center;text-align:center;gap:6px;padding:12px 0}
+.strip b{text-align:left;font-size:15px}
+.strip+.strip{border-top:1px solid #dfe6ef}
+.cell{display:grid;place-items:center;height:54px}
+.guides .cell{background:linear-gradient(transparent 49%,#f7917366 49% 51%,transparent 51%),linear-gradient(to right,transparent 49%,#f7917366 49% 51%,transparent 51%)}
+.night{background:#1b2b3c;color:#fff}
+.tray{display:flex;align-items:center;gap:20px}
+.tray span{display:inline-flex;align-items:center;gap:9px}
+.tray+.tray{border-top:1px solid #718094;margin-top:18px;padding-top:18px}
+.tray b{min-width:120px}
+.actions{margin-left:auto}
+table{width:100%;border-collapse:collapse}
+td{padding:10px 12px;border-top:1px solid #dce5ec}
+td:last-child{width:145px}
+td svg,span svg{vertical-align:middle}
+.box{padding:5px 9px;border:1px solid;border-radius:6px;display:inline-block}
+</style>
+<main><h1>What makes these drawings belong together?</h1>
+<div class="tools"><label>Size <select id="size"><option>16</option><option>20</option><option selected>24</option><option>32</option><option>48</option></select></label>
+<label><input type="checkbox" id="guides"> Show axes</label></div>
+<section id="rows"></section>
+<section><h2>One variable at a time · folder at 24 px and 3×</h2>
+<div class="line" id="weight"></div>
+<h2 style="margin-top:24px">Add a computer · compare at size before enlarging</h2>
+<div class="line" id="rebuild"></div></section>
+<section class="night">
+<div class="tray"><b>Toolbar</b><div class="tray" id="toolbar"></div></div>
+<div class="tray"><b>Menu</b><div class="tray" id="menu"></div></div>
+<div class="tray"><b>Same symbol</b><div class="tray" id="chain"></div></div></section>
+<section><h2>Which marks are commands?</h2>
+<div class="line" id="compare"></div>
+</section>
+</main>
+<script>
+const paths={
+ Computer:'M5 4H19Q21 4 21 6V15Q21 17 19 17H5Q3 17 3 15V6Q3 4 5 4ZM12 17V21M8 21H16',
+ Folder:'M2 6Q2 4 4 4H9L12 7H20Q22 7 22 9V18Q22 20 20 20H4Q2 20 2 18Z',
+ Share:'M12 15V2M7 7L12 2L17 7M5 11H3V21H21V11H19',
+ Download:'M12 3V16M7 11L12 16L17 11M3 16V21H21V16',
+ Settings:'M3 7H6M12 7H21M3 17H12M18 17H21M9 4a3 3 0 1 1 0 6 3 3 0 1 1 0-6M15 14a3 3 0 1 1 0 6 3 3 0 1 1 0-6',
+ Pause:'M8 4V20M16 4V20',
+ Done:'M4 12L10 18L21 6',
+ Add:'M20 10V6Q20 4 18 4H5Q3 4 3 6V14Q3 16 5 16H11M9 16V20M6 20H11M18 13V21M14 17H22',
+ Link:'M8 16L16 8M11 7L14 4A4.25 4.25 0 0 1 20 10L17 13M13 17L10 20A4.25 4.25 0 0 1 4 14L7 11',
+ Clock:'M12 3A9 9 0 1 0 12 21A9 9 0 1 0 12 3M12 7V12L16 14'
+};
+const names=Object.keys(paths).slice(0,8);
+function icon(name,size=20,style=2){
+ const i=names.indexOf(name);
+ if(name==='Add'&&style===2&&Number(size)<=16){
+  return '<svg role="img" aria-label="Add" width="16" height="16" viewBox="0 0 16 16"><path d="M13 6V3.75Q13 2.75 12 2.75H3Q2 2.75 2 3.75V9Q2 10 3 10H7M6 10V13M4 13H7M12 8V14M9 11H15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';
+ }
+ let stroke=2, scale=1,cap='round',dx=0;
+ if(style===0){stroke=[1,3,1.3,3,1.5,4,1,2.4][i];scale=[.82,1,.95,.8,1,1,.78,1][i];if(i%2)cap='square'}
+ if(style===2){
+  if(name==='Folder'){scale=.94;stroke=2/scale}
+  if(name==='Pause')stroke=2.6;
+  if(name==='Done'){stroke=2.3;dx=-.5}
+ }
+ return '<svg role="img" aria-label="'+name+'" width="'+size+'" height="'+size+'" viewBox="0 0 24 24"><path transform="translate('+(12+dx)+' 12) scale('+scale+') translate(-12 -12)" fill="none" stroke="currentColor" stroke-width="'+stroke+'" stroke-linecap="'+cap+'" stroke-linejoin="round" d="'+paths[name]+'"/></svg>';
+}
+const $=id=>document.getElementById(id);
+function draw(){
+ $('rows').classList.toggle('guides',$('guides').checked);
+ $('rows').innerHTML='<div class="strip"><b>Drawing</b>'+names.map(n=>'<small>'+n+'</small>').join('')+'</div>'+
+ ['Mixed','Shared grid','Optical trial'].map((label,i)=>'<div class="strip"><b>'+label+'</b>'+names.map(n=>'<div class="cell">'+icon(n,$('size').value,i)+'</div>').join('')+'</div>').join('');
+}
+function pair(drawing,text){
+ return '<div style="text-align:center;min-width:122px"><div style="height:84px;display:flex;align-items:center;justify-content:center;gap:12px">'+drawing+drawing.replace(/(width|height)="(16|24)"/g,(_,attr,n)=>attr+'="'+(n*3)+'"')+'</div><small>'+text+'</small></div>';
+}
+const folder=icon('Folder',24,1);
+$('weight').innerHTML=pair(folder,'Full · stroke 2')+
+ pair(icon('Folder',24,2),'94% · stroke 2')+
+ pair(folder.replace('stroke-width="2"','stroke-width="1.6"'),'Full · stroke 1.6');
+$('rebuild').innerHTML=pair(icon('Add',24,1),'24 px master')+
+ pair(icon('Add',16,1),'Scaled to 16')+pair(icon('Add',16,2),'Drawn for 16')+
+ '<div class="tray">'+['Computer','Add','Folder'].map(n=>icon(n,16)).join('')+'</div>';
+$('toolbar').innerHTML=names.map(n=>icon(n)).join('');
+$('menu').innerHTML=['Folder','Share','Download','Settings'].map(n=>'<span>'+icon(n,16)+n+'</span>').join('');
+$('chain').innerHTML=['Copy invitation','Pair computer','Open shared link'].map(n=>'<span>'+icon('Link')+n+'</span>').join('');
+$('compare').innerHTML=[false,true].map(split=>'<table style="width:48%"><tbody>'+['Sending','Waiting','Complete'].map((s,i)=>{
+ const sign=icon(['Pause','Clock','Done'][i]);
+ return '<tr><td>'+(split&&i?sign+' ':'')+s+'</td><td>'+(split?(i?'':'<span class="box">'+sign+' Pause</span>'):sign)+'</td></tr>'
+}).join('')+'</tbody></table>').join('');
+document.onchange=draw;draw();
+</script></html>

@@ -21,7 +21,7 @@ From a checkout or extracted copy of **this** repository, run the following to l
 npx skills add . --list
 ```
 
-For all 16 skills in Codex and Claude Code, run the following from the same directory.
+For every skill in this checkout in Codex and Claude Code, run the following from the same directory. The wildcard includes any UI packages present alongside the 16 engineering skills.
 
 ```sh
 npx skills add . --global --agent codex claude-code --skill '*'

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Signalroom · monitoring study</title>
+<style>
+* { box-sizing: border-box }
+body,h1,h2,h3,p,figure { margin: 0 }
+body { font: 16px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif }
+body { background:#10151e; color:#e4ebf6; --muted:#a2b1c8; --good:#6ee4c8; --rule:#2b3544; --warn:#ffba76 }
+header,nav,.metrics,.summary,.line,footer { display:flex; align-items:center }
+header { height:64px; padding:0 36px; border-bottom:1px solid var(--rule); gap:48px }
+strong { display:flex; gap:11px; align-items:center; font-size:19px; letter-spacing:-.6px }
+nav { height:100%; gap:28px; color:var(--muted); font-size:14px }
+nav b { line-height:62px; color:white; border-bottom:2px solid #9ab8ff }
+time { margin-left:auto; font:14px Menlo,monospace; color:var(--muted) }
+main { margin:auto; padding:34px 40px; max-width:1200px }
+h1 { font-weight:600; font-size:28px; letter-spacing:-.6px }
+.line { justify-content:space-between; margin-bottom:22px }
+.period { font-size:14px; padding:6px 12px; border-radius:6px; border:1px solid #49566b }
+.summary { padding:16px 18px; border-radius:7px; background:#30251f; color:var(--warn); gap:12px; font-size:15px; border-left:3px solid }
+.summary span { color:#f5dbc6 }
+.summary em { margin-left:auto; font-style:normal; font-weight:600 }
+.metrics { padding:23px 0 25px; font-variant-numeric:tabular-nums }
+.metrics div { padding:0 28px; border-left:1px solid var(--rule); flex:1 }
+.metrics div:first-child { padding-left:0; border:0 }
+label { font-size:14px; color:var(--muted); display:block }
+output { font-size:26px; font-weight:550; letter-spacing:-.45px }
+table { width:100%; border-collapse:collapse; text-align:left; font-size:15px }
+td,th { padding:12px 12px; border-bottom:1px solid var(--rule) }
+td:first-child, th:first-child { padding-left:0 }
+th { color:var(--muted); font-size:13px; font-weight:500; border-top:1px solid var(--rule) }
+td:nth-child(n+3),th:nth-child(n+3) { text-align:right }
+td:nth-child(n+3) { font:14px Menlo,monospace }
+td:nth-child(2) { width:21% }
+td svg { width:150px; height:24px; display:block; margin-left:auto; color:#9db7dd }
+.status { color:#b5cbc9; display:inline-block; padding:3px 8px; border-radius:4px; font-weight:500; font-size:14px }
+.status i { color:var(--good); font-style:normal; margin-right:6px }
+.issue td, .issue .status, .issue i, .issue svg { color:var(--warn) }
+.issue .status { background:#36291f }
+footer { margin-top:17px; color:var(--muted); font-size:13px }
+#loud:target ~ main .metrics output { color:#99c6ff }
+#loud:target ~ main tr:not(.issue) .status { color:var(--good); background:#103a36 }
+#loud:target ~ main tr:not(.issue) svg { color:var(--good) }
+#quiet:target ~ main tr:not(.issue) svg { color:#71839e }
+#quiet:target ~ main tr:not(.issue) i { color:inherit }
+#quiet:target ~ main output { color:var(--muted) }
+#quiet:target ~ main tr:not(.issue) td { color:var(--muted) }
+#quiet:target ~ main tr:not(.issue) .status { color:inherit }
+.normal { display:none }
+#normal:target ~ main .fault { display:none }
+#normal:target ~ main .normal { display:revert }
+#normal:target ~ main .summary { color:var(--good); background:#162b2a }
+#normal:target ~ main .summary span { color:#c2dcd7 }
+</style>
+</head>
+<body>
+<span id="loud" hidden></span><span id="quiet" hidden></span><span id="normal" hidden></span>
+<header>
+  <strong><svg width="30" height="28" viewBox="0 0 30 28" aria-hidden="true"><path d="M2 14v4m6-11v16M14 2v23M20 6v14m6-9v5" stroke="#6ee4c8" stroke-linecap="round" stroke-width="3"/></svg>Signalroom</strong>
+  <nav><b>Overview</b> <span>Incidents</span> <span>Deployments</span></nav>
+  <time>14:36 UTC</time>
+</header>
+<main>
+  <div class="line"><h1>Production</h1><span class="period">Last 30 minutes　⌄</span></div>
+  <div class="summary">
+    <b class="fault">△　Storage unavailable</b><span class="fault">New uploads are waiting.</span><em class="fault">View incident →</em>
+    <b class="normal">✓　All services healthy</b><span class="normal">No open incidents.</span><em class="normal">View history →</em>
+  </div>
+  <section class="metrics">
+    <div><label>Healthy services</label><output class="fault">5 of 6</output><output class="normal">6 of 6</output></div>
+    <div><label>API requests</label><output>12,408</output></div>
+    <div><label>API latency · p95</label><output>142 ms</output></div>
+    <div><label>Queued uploads</label><output class="fault">318</output><output class="normal">0</output></div>
+  </section>
+  <table>
+    <thead><tr><th>Service</th><th>Status</th><th>Uptime · 24 h</th><th>Latency · p95</th><th>Latency trend</th></tr></thead>
+    <tbody>
+      <tr class=""><td>API</td><td><span class="status"><i>●</i>Healthy</span></td><td>99.98%</td><td>142 ms</td>
+        <td><svg viewBox="0 0 152 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M1 15 L11 12 L21 13 L31 9 L41 10 L51 5 L61 8 L71 12 L81 11 L91 13 L101 9 L111 12 L121 16 L131 15 L141 13 L151 14"/></svg></td></tr>
+      <tr class=""><td>Database</td><td><span class="status"><i>●</i>Healthy</span></td><td>100%</td><td>42 ms</td>
+        <td><svg viewBox="0 0 152 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M1 14 L11 15 L21 15 L31 14 L41 12 L51 14 L61 16 L71 15 L81 13 L91 7 L101 11 L111 12 L121 16 L131 13 L141 15 L151 14"/></svg></td></tr>
+      <tr class="issue fault"><td>Storage</td><td><span class="status"><i>△</i>Unavailable</span></td><td>99.79%</td><td>—</td>
+        <td><svg viewBox="0 0 152 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M1 16 L11 15 L21 16 L31 14 L41 13 L51 15 L61 16 L71 15 L81 14 L91 12 L101 10 L111 4 L121 3 L131 2"/></svg></td></tr>
+      <tr class="normal"><td>Storage</td><td><span class="status"><i>●</i>Healthy</span></td><td>100%</td><td>27 ms</td>
+        <td><svg viewBox="0 0 152 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M1 16 L11 15 L21 16 L31 14 L41 13 L51 15 L61 16 L71 15 L81 14 L91 12 L101 14 L111 15 L121 14 L131 13 L141 15 L151 16"/></svg></td></tr>
+      <tr class=""><td>Workers</td><td><span class="status"><i>●</i>Healthy</span></td><td>100%</td><td>86 ms</td>
+        <td><svg viewBox="0 0 152 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M1 17 L11 18 L21 14 L31 11 L41 14 L51 17 L61 13 L71 14 L81 15 L91 14 L101 16 L111 13 L121 14 L131 16 L141 13 L151 16"/></svg></td></tr>
+      <tr class=""><td>Search</td><td><span class="status"><i>●</i>Healthy</span></td><td>99.99%</td><td>103 ms</td>
+        <td><svg viewBox="0 0 152 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M1 13 L11 14 L21 11 L31 14 L41 15 L51 13 L61 14 L71 11 L81 10 L91 6 L101 8 L111 11 L121 14 L131 15 L141 14 L151 13"/></svg></td></tr>
+      <tr class=""><td>Gateway</td><td><span class="status"><i>●</i>Healthy</span></td><td>100%</td><td>38 ms</td>
+        <td><svg viewBox="0 0 152 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M1 17 L11 14 L21 16 L31 14 L41 16 L51 17 L61 15 L71 16 L81 17 L91 13 L101 16 L111 17 L121 14 L131 13 L141 15 L151 16"/></svg></td></tr>
+    </tbody>
+  </table>
+  <footer>Latency trends use a separate scale per service. Compare the values for absolute times.</footer>
+</main>
+</body>
+</html>
