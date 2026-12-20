@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Folio · Which document is open?</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;width:760px;padding:20px;background:#dfe4e6;color:#1d2d35;font:15px/20px -apple-system,BlinkMacSystemFont,Arial,sans-serif}
+section{margin-bottom:18px}
+section:last-of-type{margin-bottom:0}
+.window{background:#fff;border:1px solid #bcc7ca;border-radius:9px;overflow:hidden}
+.strip{display:flex;gap:6px;padding:7px 8px;background:#edf1f3}
+.strip div{flex:1;text-align:center;padding:6px 10px;border-radius:7px;background:#e2e8ea}
+.strip .open{background:#d3dbde}
+.page{padding:14px 20px;color:#485b64}
+[data-tie=joined] .strip{padding:7px 8px 0;gap:2px}
+[data-tie=joined] .strip div{background:none;border-radius:7px 7px 0 0;padding-bottom:9px}
+[data-tie=joined] .strip .open{background:#fff;font-weight:600}
+</style>
+<body><script>
+// The page text never names the document, so the strip alone must answer.
+const four=['Budget','Minutes','Plan','Rota'],two=['Minutes','Plan'];
+for(const [tie,names] of [['tint',four],['tint',two],['joined',two]]){
+ const s=document.createElement('section');s.dataset.tie=tie;
+ s.innerHTML='<div class="window"><div class="strip"></div><div class="page">Agreed with the trustees on Thursday. Two items remain open.</div></div>';
+ for(const name of names){const t=document.createElement('div');t.textContent=name;if(name==='Plan')t.className='open';s.querySelector('.strip').append(t)}
+ document.body.append(s);
+}
+</script></body></html>
