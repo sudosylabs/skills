@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harbour · Which difference matters?</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#1d2d35;background:#edf1f3;font:16px/1.45 -apple-system,BlinkMacSystemFont,Arial,sans-serif}
+[hidden]{display:none!important}
+main,aside{max-width:720px;margin:20px auto}
+main{background:#fff;border:1px solid #d5ddde;border-radius:12px}
+header{display:flex;justify-content:space-between;align-items:center;background:#193b3c;color:#fff;padding:14px 26px;border-radius:11px 11px 0 0}
+header b{font-size:19px}
+header span{font-size:14px}
+article{padding:22px 26px}
+h1,h2,p,ul{margin:0}
+h1{font-size:25px;letter-spacing:-.5px}
+h2{font-size:17px}
+p{color:#485b64}
+button,select{font:inherit;background:#fff;border:1px solid #85979b;color:#006955;padding:7px 13px;border-radius:7px}
+button{font-weight:600;cursor:pointer}
+.primary{background:#006955;border-color:#006955;color:#fff}
+[aria-disabled=true]{opacity:.6;cursor:default}
+:focus-visible{outline:3px solid #395bc3;outline-offset:3px}
+.line{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.spread{justify-content:space-between}
+aside{padding:0 12px 18px;font-size:15px}
+aside h2{font-size:13px;text-transform:uppercase;letter-spacing:1px;color:#435761}
+aside .line,aside p{margin-top:12px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.5 Menlo,monospace;margin:12px 0 0}
+main{height:440px}
+ul{padding:0;list-style:none;margin-top:18px}
+li{border-top:1px solid #dce3e4;padding:13px 0}
+.trip{display:grid;grid-template-columns:250px 1fr auto;gap:18px;align-items:center}
+.who{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.notice{color:#8a3a00;font-size:15px;line-height:22px;margin:4px 0 0}
+li.flagged{padding-bottom:33px}
+[data-view=shifted] article{padding-top:28px}
+[data-view=detached] li.flagged{padding-bottom:5px}
+[data-view=detached] .notice{margin-top:32px}
+li.after{border-top-color:transparent}
+[data-view=revised] .who{white-space:normal}
+[data-view=revised] li.flagged{padding-bottom:13px}
+[data-view=revised] li.after{border-top-color:#dce3e4}
+</style>
+<main><header><b>Harbour</b><span>Check-in desk</span></header>
+<article><h1>Boarding at 14:20</h1><ul id="trips"></ul></article></main>
+<script>
+// Views: approved, shifted, detached, demanding, revised. Set one as the fragment and reload.
+const view=location.hash.slice(1)||'approved';
+document.body.dataset.view=view;
+const demanding=view==='demanding'||view==='revised';
+const trips=demanding?[
+ ['Margarethe Lindqvist-Andersson, bicycle','Deck 2'],
+ ['Margarethe Lindqvist-Andersson, car and trailer','Deck 1','Trailer length is missing. Measure it before boarding.'],
+ ['Ife Bello','Deck 3']
+]:[
+ ['Ana Duarte','Deck 2'],
+ ['Tom Reyes','Deck 1','Trailer length is missing. Measure it before boarding.'],
+ ['Ife Bello','Deck 3']
+];
+trips.forEach(([who,deck,notice],i)=>{
+ const row=document.createElement('li');
+ if(notice)row.className='flagged';
+ if(trips[i-1]?.[2])row.className='after';
+ row.innerHTML='<div class="trip"><span class="who"></span><span class="deck"></span><button>Open</button></div>';
+ row.querySelector('.who').textContent=who;
+ row.querySelector('.deck').textContent=deck;
+ if(notice){const p=document.createElement('p');p.className='notice';p.textContent=notice;row.append(p)}
+ document.getElementById('trips').append(row);
+});
+</script></html>
