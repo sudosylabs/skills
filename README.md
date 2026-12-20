@@ -103,7 +103,15 @@ Each skill addresses one decision and includes worked examples. Start with the q
 | [Accessible Interaction](skills/accessible-interaction/SKILL.md) | How can people perceive, understand, operate and recover the task through different supported methods? | [Try the studies](skills/accessible-interaction/references/specimens.md) |
 | [Design Systems](skills/design-systems/SKILL.md) | Which visual and interaction decisions should be reusable, who should enforce them and how should they evolve? | [Try the studies](skills/design-systems/references/specimens.md) |
 
-The [UI foundation](ui-foundation.md) also describes planned skills. Each available package carries its own examples. See the authoring notes for [Visual Organization](authoring/ui/README.md), [Information and Meaning](authoring/ui/information-and-meaning.md), [Visual Expression](authoring/ui/visual-expression.md), [Interaction and Product Behavior](authoring/ui/interaction.md) and [Platform and Implementation](authoring/ui/platform.md) to reproduce the studies.
+### Independent UI Criticism
+
+| Skill | Decision | Examples |
+| --- | --- | --- |
+| [Visual Review](skills/visual-review/SKILL.md) | Does the rendered result achieve the intended visual relationships, character and quality? | [Compare](skills/visual-review/references/specimens.md) |
+| [Interaction Review](skills/interaction-review/SKILL.md) | Does the complete interaction fulfill what someone can reasonably expect, including through interruption and recovery? | [Try the study](skills/interaction-review/references/specimens.md) |
+| [Accessibility Review](skills/accessibility-review/SKILL.md) | What evidence establishes that the supported accessible experience actually works? | [Try the study](skills/accessibility-review/references/specimens.md) |
+
+The [UI foundation](ui-foundation.md) helps choose among these skills. Each package carries its own examples. See the authoring notes for [Visual Organization](authoring/ui/README.md), [Information and Meaning](authoring/ui/information-and-meaning.md), [Visual Expression](authoring/ui/visual-expression.md), [Interaction and Product Behavior](authoring/ui/interaction.md), [Platform and Implementation](authoring/ui/platform.md) and [Independent UI Criticism](authoring/ui/review.md) to reproduce the studies.
 
 ## How to evaluate a skill
 
