@@ -108,10 +108,10 @@ Each skill addresses one decision and includes worked examples. Start with the q
 | Skill | Decision | Examples |
 | --- | --- | --- |
 | [Visual Review](skills/visual-review/SKILL.md) | Does the rendered result achieve the intended visual relationships, character and quality? | [Compare](skills/visual-review/references/specimens.md) |
-| [Interaction Review](skills/interaction-review/SKILL.md) | Does the complete interaction fulfill what someone can reasonably expect, including through interruption and recovery? | [Try the study](skills/interaction-review/references/specimens.md) |
+| [Interaction Review](skills/interaction-review/SKILL.md) | Does the complete interaction fulfill what someone can reasonably expect, including through interruption and recovery? | [Trials](research/README.md#trials-of-the-review-skills) |
 | [Accessibility Review](skills/accessibility-review/SKILL.md) | What evidence establishes that the supported accessible experience actually works? | [Try the study](skills/accessibility-review/references/specimens.md) |
 
-The [UI foundation](ui-foundation.md) helps choose among these skills. Each package carries its own examples. See the authoring notes for [Visual Organization](authoring/ui/README.md), [Information and Meaning](authoring/ui/information-and-meaning.md), [Visual Expression](authoring/ui/visual-expression.md), [Interaction and Product Behavior](authoring/ui/interaction.md), [Platform and Implementation](authoring/ui/platform.md) and [Independent UI Criticism](authoring/ui/review.md) to reproduce the studies.
+The [UI foundation](ui-foundation.md) helps choose among these skills. Each package except Interaction Review carries its own examples. See the authoring notes for [Visual Organization](authoring/ui/README.md), [Information and Meaning](authoring/ui/information-and-meaning.md), [Visual Expression](authoring/ui/visual-expression.md), [Interaction and Product Behavior](authoring/ui/interaction.md), [Platform and Implementation](authoring/ui/platform.md) and [Independent UI Criticism](authoring/ui/review.md) to reproduce the studies.
 
 ## How to evaluate a skill
 

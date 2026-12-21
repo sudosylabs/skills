@@ -78,10 +78,6 @@ Several worked examples are adapted from public records. Names of individuals ar
 | --- | --- | --- |
 | [A pale Delete button](../skills/visual-review/references/examples.md#a-pale-delete-button) | [Modrinth](https://github.com/modrinth/code/issues/4423), [Zedis](https://github.com/vicanso/zedis/issues/162), [Krypton Toolkit](https://github.com/Krypton-Suite/Standard-Toolkit/issues/1806) | Working commands drawn as unavailable, and one report that could not be reproduced |
 | [Two tabs and no answer](../skills/visual-review/references/specimens.md#two-tabs-and-no-answer) | [Daring Fireball on Safari 15](https://daringfireball.net/2021/10/the_tragedy_of_safari_15_quote_unquote_tabs) | The objection that two tabs remove the comparison. It is one writer's critique. |
-| [Two presses and twelve holds](../skills/interaction-review/references/examples.md#two-presses-and-twelve-holds) | [Trac 10138](https://trac.edgewall.org/ticket/10138), [Evergreen 1780298](https://bugs.launchpad.net/bugs/1780298) | Duplicate records from repeated submission, including a browser difference |
-| [Three approvals of one belief](../skills/interaction-review/references/examples.md#three-approvals-of-one-belief) | [Findings of fact, In re Citibank, 16 February 2021](https://www.nysd.uscourts.gov/sites/default/files/2021-02/20cv6539%20Citibank%20Opinion.pdf), pages 10 to 15 | The fields, the approvals and the warning. The example takes no position on who was entitled to the money. |
-| [The same question for a rehearsal](../skills/interaction-review/references/examples.md#the-same-question-for-a-rehearsal) | [FCC report, April 2018](https://docs.fcc.gov/public/attachments/DOC-350119A1.pdf) | The prompt, the shared screen, the timeline and the stated causes |
-| [An offer to close nothing](../skills/interaction-review/references/examples.md#an-offer-to-close-nothing) | [Firefox for iOS 26413](https://github.com/mozilla-mobile/firefox-ios/issues/26413) | A command offered with nothing to act on |
 | [The address that kept its old name](../skills/accessibility-review/references/examples.md#the-address-that-kept-its-old-name) | [Thunderbird 1671261](https://bugzilla.mozilla.org/show_bug.cgi?id=1671261) | A stale accessible name after editing |
 | [An invalid attribute that helped](../skills/accessibility-review/references/examples.md#an-invalid-attribute-that-helped) | [govuk-frontend 979](https://github.com/alphagov/govuk-frontend/issues/979) and the [2021 update](https://accessibility.blog.gov.uk/2021/09/21/an-update-on-the-accessibility-of-conditionally-revealed-questions/) | How a correct tool report led to a different finding |
 | [An audit and fourteen colleagues](../skills/accessibility-review/references/examples.md#an-audit-and-fourteen-colleagues) | [Crown Prosecution Service, 2018](https://accessibility.blog.gov.uk/2018/03/20/why-accessibility-testing-with-real-users-is-so-important/) | What sessions added to a specialist audit |
@@ -101,3 +97,15 @@ They examined people, older guidelines and particular pages. None of them measur
 W3C guidance on [selecting evaluation tools](https://www.w3.org/WAI/test-evaluate/tools/selecting/), [evaluating a whole site](https://www.w3.org/WAI/test-evaluate/conformance/wcag-em/) and [conformance](https://www.w3.org/WAI/WCAG22/Understanding/conformance.html) informs the limits placed on a claim. In a 2017 exercise the [UK Government Digital Service](https://accessibility.blog.gov.uk/2017/02/24/what-we-found-when-we-tested-tools-on-the-worlds-least-accessible-webpage/) built a page with 143 deliberate barriers. Ten automated tools together missed 42 of them. That describes one constructed page and the tools of that time.
 
 The [review studies](../authoring/ui/review.md) use original fictional products with deliberate faults. They supply no evidence about how well a person or model reviews.
+
+### Trials of the review skills
+
+In December 2026 fresh agents of one model reviewed unseen fictional products, with and without a skill. Each trial used the same task and model for both groups, a key written before any run and a grader who did not know which reviews had the skill. The products and the skills had the same author, and each group had three or four runs.
+
+| Trial | Result |
+| --- | --- |
+| Visual review of a weekly calendar against an approved design | Every review found all four faults, attributed both design flaws correctly and flagged no harmless difference. The task was too easy to show an effect. |
+| An earlier, longer interaction review of a reservation page | 27 of 32 planted faults found with the skill and 26 without. No consistent difference. |
+| This interaction review on a notice page | All found the faults its checks target. Elsewhere 17 of 24 with the skill and 17.5 without. False or too-broad claims that something works: 3 with the skill, 10 without. |
+
+The longer interaction review was replaced by this one because only the short version showed any effect. Every agent in the last trial missed that messages over 160 characters were stored and sent cut short. No check was added for it, because none has been tested. Accessibility review has not been tried this way.
