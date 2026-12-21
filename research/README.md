@@ -111,3 +111,15 @@ In December 2026 fresh agents of one model reviewed unseen fictional products, w
 | Accessibility review of a clinic booking form | Every review found all eight faults. WCAG criteria cited for the wrong fault: none with the skill, 13 without, with 3 or 4 in every review without it. False claims that something works: 0 with the skill, 3 without. The skill used about 10% more tokens and half as long again. |
 
 The longer interaction review was replaced by this one because only the short version showed any effect. Every agent in the notice-page trial missed that messages over 160 characters were stored and sent cut short. No check was added for it, because none has been tested. Only the harder visual trial showed a skill raising the number of faults found; elsewhere that number was at or near the maximum for both groups, and the measured effects were on the accuracy of what reviews claimed. Three of its faults test what Visual Review teaches, so a product drawn by someone else would show whether that gain holds. Visual Review and Accessibility Review were kept in full because both measurably helped. Whether shorter versions would keep that has not been tested.
+
+### Trials of design and build skills
+
+Fresh agents of one model then built three fictional pages from a brief, three with a skill and three without, and a grader who did not know which pages had the skill operated and measured them against a key written before any run.
+
+| Skill and page | Result |
+| --- | --- |
+| Perceptual Grouping, a courier run sheet | Every page met all eight points: each note, warning and action stayed with its stop and the whole run fitted the tablet. Every builder chose one bordered card per stop. |
+| Adaptive Layout, a German helpdesk inbox | Every page kept the open ticket and draft across sizes and avoided horizontal scrolling. Two points were partly missed with the skill and one without. The one page with no problem had the skill; three runs cannot separate that from chance. |
+| Feedback and Progress, notes saved to an unreliable server | Every page met all eight points: saves were sent one at a time, so a late reply never left older text stored, and a failed create never left a silent duplicate. The pages without the skill each had a status message that was briefly or partly wrong; those with it had one minor slip between them. |
+
+Each brief named the conditions the key tested, such as replies arriving out of order or text at 200%, so careful builders handled them without help. These trials show no harm and no measurable gain in what was built. A brief that leaves the hazards unstated would show whether the skills help builders notice them.
