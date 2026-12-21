@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.2.0
+
+Prepared 21 December 2026.
+
+- Added a UI collection of 22 skills: 19 for designing and building interfaces, from visual organization to platform conventions, and three for reviewing visual work, interaction and accessibility.
+- Added a standalone UI foundation for choosing among them, and authoring notes with the studies behind their examples.
+- Included 254 worked reference sections for the UI skills, bringing the total to 430. Interaction Review is deliberately short and carries none.
+- Recorded trials of the three review skills and three design and build skills in the research notes, with three or four runs per group. The skills made reviews and the pages' own messages more accurate, and helped builders handle conditions a request left unstated. They did not otherwise improve what agents built.
+- The 16 engineering packages, the engineering foundation and their names are unchanged.
+
 ## 1.1.0
 
 Prepared 18 December 2026.
