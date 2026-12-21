@@ -122,4 +122,13 @@ Fresh agents of one model then built three fictional pages from a brief, three w
 | Adaptive Layout, a German helpdesk inbox | Every page kept the open ticket and draft across sizes and avoided horizontal scrolling. Two points were partly missed with the skill and one without. The one page with no problem had the skill; three runs cannot separate that from chance. |
 | Feedback and Progress, notes saved to an unreliable server | Every page met all eight points: saves were sent one at a time, so a late reply never left older text stored, and a failed create never left a silent duplicate. The pages without the skill each had a status message that was briefly or partly wrong; those with it had one minor slip between them. |
 
-Each brief named the conditions the key tested, such as replies arriving out of order or text at 200%, so careful builders handled them without help. These trials show no harm and no measurable gain in what was built. A brief that leaves the hazards unstated would show whether the skills help builders notice them.
+Each brief named the conditions the key tested, such as replies arriving out of order or text at 200%, so careful builders handled them without help. These trials show no harm and no measurable gain in what was built.
+
+The inbox and notes page were then built again from briefs that named only the task, against the same keys, and for the notes page from a server file without the comment describing its network.
+
+| Skill and page | Result |
+| --- | --- |
+| Adaptive Layout, the inbox from a plain request | 21 of 21 points with the skill and 19 without. Every page with the skill scaled with a doubled text size; none without it did, two because their text was fixed in pixels and one because its message thread shrank to a strip 40 to 68 pixels tall. One page without the skill dropped a reply draft when another ticket was opened. |
+| Feedback and Progress, the notes page from a plain request | 23.5 of 24 points with the skill and 23 without. Every builder serialised saves and checked before recreating a note, unprompted. Each group had one page that could leave the wrong result: a live Create button that made a silent duplicate with the skill, and a disabled Save button that left older text stored without it. While a save was pending, every page with the skill said newer edits would follow; none without it did. |
+
+Across these trials the skills changed what was built only when the brief left a condition unstated, and most clearly for text enlargement. Where both groups built the same protections, the skill made the page's own statements more accurate.
